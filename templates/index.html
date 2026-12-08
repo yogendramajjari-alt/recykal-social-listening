@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · Social Listening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2;           /* warm cream canvas */
+      --bg-side:#efe7d7;      /* sidebar, slightly deeper */
+      --card:#fffdf8;         /* warm white */
+      --ink:#2b2620;          /* warm near-black */
+      --ink-soft:#6c6456;     /* muted brown */
+      --muted:#9a9280;
+      --muted2:#a39a86;       /* warm grey */
+      --line:#e7ddc9;         /* warm hairline */
+      --line-soft:#efe8d9;
+      --accent:#d4571f;       /* rust orange */
+      --accent-soft:#f7e9dc;
+      --btn:#2e2a22;          /* dark brown button */
+      --ok:#4a9c6d;
+      --li:#0A66C2; --ig:#d62976; --fb:#1877F2; --yt:#FF0000; --tw:#2b2620;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+
+    /* ---------- sidebar ---------- */
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
+    .brand{display:flex;align-items:center;padding:2px 8px}
+    .brand .wordmark{height:30px;width:auto;display:block}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-14px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-8px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;transition:.15s;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .nav a .ic{width:25px;height:25px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .nav a .ic svg{width:14px;height:14px;fill:#fff}
+    .nav a .ct{margin-left:auto;font-size:11.5px;background:#eadfcb;color:var(--ink-soft);padding:1px 9px;border-radius:20px;font-weight:600}
+    .nav a.active .ct{background:#fff;color:var(--accent)}
+    .nav a .dot{margin-left:auto;width:8px;height:8px;border-radius:50%}
+    .d-live{background:var(--ok);box-shadow:0 0 0 3px rgba(74,156,109,.16)}
+    .d-mock{background:var(--accent);box-shadow:0 0 0 3px rgba(212,87,31,.14)}
+    .d-off{background:#cdc3ad}
+    .ic-linkedin{background:var(--li)} .ic-instagram{background:var(--ig)} .ic-facebook{background:var(--fb)} .ic-youtube{background:var(--yt)} .ic-twitter{background:var(--tw)} .ic-all{background:var(--accent)}
+    .ic-all b{color:#fff;font-size:13px;line-height:1}
+    .side .foot{margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px;line-height:1.7}
+    .chan{display:flex;gap:7px;flex-wrap:wrap}
+    .chan .c{font-size:11px;padding:4px 10px;border-radius:20px;background:#f6efe1;border:1px solid var(--line);color:var(--ink-soft);display:flex;gap:6px;align-items:center;font-weight:500}
+    .chan .c i{width:6px;height:6px;border-radius:50%;background:#cdc3ad;display:inline-block}
+    .chan .c.ok{border-color:#cfe6d8;color:var(--ok)} .chan .c.ok i{background:var(--ok)}
+
+    /* ---------- main ---------- */
+    .main{padding:30px 38px 70px;max-width:1120px}
+    .top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+    .top h1{font-size:28px;font-weight:700;margin:0;letter-spacing:-.02em}
+    .top .meta{font-size:13px;color:var(--ink-soft);font-weight:400;margin-top:6px}
+    .mode{margin-left:auto;font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:30px;letter-spacing:.02em;border:1px solid}
+    .mode.live{background:#e8f4ec;color:#2f7a52;border-color:#cfe6d8}
+    .mode.mock{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6}
+
+    .btn{font-family:inherit;border:0;cursor:pointer;font-weight:600;font-size:13px;padding:11px 20px;border-radius:30px;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+    .btn.primary{background:var(--btn);color:#f7f1e6} .btn.primary:hover{background:#000}
+    .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)} .btn.ghost:hover{background:var(--ink);color:#f7f1e6}
+    .toolbar{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:16px;margin-bottom:34px}
+    .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .stat .lab{font-size:12px;color:var(--ink-soft);font-weight:500;display:flex;align-items:center;gap:8px}
+    .stat .lab .pic{width:23px;height:23px;border-radius:7px;display:flex;align-items:center;justify-content:center}
+    .stat .lab .pic svg{width:13px;height:13px;fill:#fff}
+    .stat .num{font-size:34px;font-weight:800;margin-top:8px;letter-spacing:-.03em}
+    .stat.total{background:var(--btn);border:0}
+    .stat.total .lab{color:#c9bfa8} .stat.total .num{color:#fff}
+    .stat.total .num .u{color:var(--accent)}
+
+    .sec{font-size:12.5px;font-weight:700;color:var(--ink);margin:0 0 16px;display:flex;align-items:center;gap:9px;letter-spacing:.01em}
+    .sec .count{font-size:11.5px;color:var(--muted2);font-weight:500}
+
+    .feed{display:flex;flex-direction:column;gap:14px}
+    .m{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;transition:.15s}
+    .m:hover{box-shadow:0 2px 4px rgba(80,60,30,.05),0 14px 36px rgba(120,90,40,.09);transform:translateY(-1px)}
+    .m .rail{width:4px;flex-shrink:0}
+    .rail-linkedin{background:var(--li)} .rail-instagram{background:var(--ig)} .rail-facebook{background:var(--fb)} .rail-youtube{background:var(--yt)} .rail-twitter{background:var(--tw)}
+    .m .body{padding:18px 22px;flex:1;min-width:0}
+    .m .head{display:flex;align-items:center;gap:13px}
+    .m .av{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .m .av svg{width:21px;height:21px;fill:#fff}
+    .m .who{flex:1;min-width:0}
+    .m .who .n{font-weight:600;font-size:15px;letter-spacing:-.01em}
+    .m .who .h{font-size:12.5px;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .m .when{font-size:12px;color:var(--muted2);white-space:nowrap;font-weight:500}
+    .m .kind{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:20px;margin:13px 8px 11px 0}
+    .m .sent{display:inline-block;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;margin:13px 0 11px}
+    .sent-positive{background:#13301f;color:#7fd3a0} .sent-neutral{background:#2a2410;color:#c6bb9d} .sent-negative{background:#3a1410;color:#f0a98c}
+    .m .prio{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:20px;margin:13px 8px 11px 0;text-transform:capitalize}
+    .prio-P1{background:#4a0f0f;color:#ff8a8a;box-shadow:0 0 0 1px #7a1f1f} .prio-P2{background:#4a2a0a;color:#ffbd6b} .prio-P3{background:#403610;color:#e6d27a} .prio-P4{background:#13301f;color:#7fd3a0}
+    .sp-p1{background:#4a0f0f;color:#ff8a8a;border-color:#7a1f1f} .sp-p2{background:#4a2a0a;color:#ffbd6b;border-color:#6a3f1a} .sp-p3{background:#403610;color:#e6d27a;border-color:#5a4d1a} .sp-p4{background:#13301f;color:#7fd3a0;border-color:#1f5a3a}
+    .m .why{font-size:12.5px;color:var(--ink-soft);margin-top:10px;font-style:italic}
+    .sentrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+    .sentlab{font-size:12.5px;font-weight:700;color:var(--ink)}
+    .sentpill{font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:30px;border:1px solid var(--line)}
+    .sp-pos{background:#13301f;color:#7fd3a0;border-color:#1f5a3a} .sp-neu{background:var(--card);color:var(--ink-soft)} .sp-neg{background:#3a1410;color:#f0a98c;border-color:#5a2a1f} .sp-unr{background:var(--card);color:var(--muted2)}
+    .m .text{font-size:14px;line-height:1.65;color:#39332b}
+    .m .links{display:flex;gap:18px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line-soft)}
+    .m .links a{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+    .m .links a:hover{text-decoration:underline}
+    .m .nocontent{font-size:13px;color:var(--muted2);font-style:italic;margin-top:12px}
+
+    .empty{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:54px;text-align:center;color:var(--muted2)}
+    .empty b{color:var(--ink)}
+    .err{background:#fdf1ec;border:1px solid #f1d2c2;color:#b4451f;padding:11px 15px;border-radius:12px;margin-bottom:12px;font-size:12.5px}
+
+    .stat.today{background:#fff;border:1px solid var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    .stat.today .num{color:var(--accent)}
+
+    .analytics{display:grid;grid-template-columns:auto 1fr;gap:16px;margin-bottom:34px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+    .panel h3{font-size:12.5px;font-weight:700;margin:0 0 14px;letter-spacing:.01em}
+    .panel h3 span{color:var(--muted2);font-weight:500}
+
+    .cal{border-collapse:separate;border-spacing:5px}
+    .cal th{font-size:10px;color:var(--muted2);font-weight:600;padding-bottom:2px;text-transform:uppercase;letter-spacing:.05em}
+    .cal td{width:34px;height:34px;text-align:center;vertical-align:middle;border-radius:9px;font-size:12px;color:var(--ink-soft);background:#f6efe1;position:relative}
+    .cal td.empty{background:transparent}
+    .cal td .cnt{display:block;font-size:9px;font-weight:700;line-height:1}
+    .cal td.has{color:#fff;font-weight:600}
+    .cal td.today-cell{outline:2px solid var(--ink);outline-offset:1px}
+
+    .daybars{display:flex;flex-direction:column;gap:7px}
+    .daybar{display:grid;grid-template-columns:78px 1fr 28px;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-soft)}
+    .daybar .track{height:16px;background:#f3ecdd;border-radius:6px;overflow:hidden;display:flex}
+    .daybar .seg{height:100%}
+    .daybar .n{text-align:right;font-weight:700;color:var(--ink)}
+    .seg-linkedin{background:var(--li)} .seg-instagram{background:var(--ig)} .seg-facebook{background:var(--fb)} .seg-youtube{background:var(--yt)} .seg-twitter{background:var(--tw)}
+
+    @media(max-width:820px){
+      .analytics{grid-template-columns:1fr}
+      .app{grid-template-columns:1fr}
+      .side{position:static;height:auto}
+      .main{padding:22px 16px 50px}
+      .top h1{font-size:23px}
+    }
+  </style>
+  <link rel="stylesheet" href="/static/premium.css">
+</head>
+<body>
+{% macro picon(name) %}
+  {% if name=='linkedin' %}<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+  {% elif name=='instagram' %}<svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  {% elif name=='facebook' %}<svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/></svg>
+  {% elif name=='youtube' %}<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>
+  {% elif name=='twitter' %}<svg viewBox="0 0 24 24"><path d="M18.9 1.6h3.68l-8.04 9.19L24 22.4h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.6h7.59l5.24 6.93zM17.6 20.2h2.04L6.49 3.69H4.3z"/></svg>
+  {% endif %}
+{% endmacro %}
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="side">
+      <div class="brand">
+        <img class="wordmark" src="/static/recykal-logo-black.svg" alt="Recykal">
+      </div>
+      <div class="brand-sub">Social Listening</div>
+
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="/" class="active">🔔 Mentions</a>
+        <a href="/cases">🗂️ Cases</a>
+        <a href="/leads">🤝 Leads</a>
+        <a href="/responses">💬 Response bank</a>
+        <a href="/content">📈 Content performance</a>
+      </nav>
+
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="/" class="{{ 'active' if not active_source else '' }}">
+          <span class="ic ic-all"><b>◎</b></span> All mentions
+          <span class="ct">{{ stats.total }}</span>
+        </a>
+        {% for s in sources %}
+        <a href="/platform/{{ s.name }}">
+          <span class="ic ic-{{ s.name }}">{{ picon(s.name) }}</span>
+          {{ s.label }}
+          {% if s.enabled and health.mode=='LIVE' %}<span class="dot d-live" title="live"></span>
+          {% elif s.enabled %}<span class="dot d-mock" title="enabled (mock)"></span>
+          {% else %}<span class="dot d-off" title="off"></span>{% endif %}
+        </a>
+        {% endfor %}
+      </nav>
+
+      <div class="navlabel">Delivery</div>
+      <div class="chan">
+        <span class="c {{ 'ok' if health.slack else '' }}"><i></i>Slack</span>
+        <span class="c {{ 'ok' if health.email else '' }}"><i></i>Email</span>
+        <span class="c {{ 'ok' if health.ai else '' }}"><i></i>AI</span>
+      </div>
+
+      <div class="foot">
+        Polls every {{ health.interval }}s<br>
+        Last run · {{ health.last_run }}
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="top">
+        <div>
+          <h1>Social Listening</h1>
+          <div class="meta">Tracking “Recykal” across LinkedIn · Instagram · Facebook · YouTube · X</div>
+        </div>
+        <span class="mode {{ 'live' if health.mode=='LIVE' else 'mock' }}">{{ '● LIVE' if health.mode=='LIVE' else '◐ Mock data' }}</span>
+      </div>
+
+      <div class="toolbar">
+        <form method="post" action="/run-now"><button class="btn primary" type="submit">⟳ Poll now</button></form>
+        <form method="post" action="/test-delivery"><button class="btn ghost" type="submit">Send test to Slack</button></form>
+      </div>
+
+      {% for s in sources if s.error %}
+        <div class="err"><b>{{ s.label }}:</b> {{ s.error }}</div>
+      {% endfor %}
+
+      <!-- STAT TILES -->
+      <div class="stats">
+        <div class="stat total">
+          <div class="lab">Total mentions</div>
+          <div class="num">{{ stats.total }}</div>
+        </div>
+        <div class="stat today">
+          <div class="lab">New today</div>
+          <div class="num">{{ analytics.today.total }}</div>
+        </div>
+        {% for s in sources if s.name != 'twitter' or stats.by_source.get('twitter') %}
+        <div class="stat">
+          <div class="lab"><span class="pic ic-{{ s.name }}">{{ picon(s.name) }}</span>{{ s.label }}</div>
+          <div class="num">{{ stats.by_source.get(s.name, 0) }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- PRIORITY breakdown (AI triage, per SOP) -->
+      <div class="sentrow">
+        <span class="sentlab">🎯 Priority:</span>
+        <span class="sentpill sp-p1">🔴 P1 {{ stats.by_priority.get('P1', 0) }}</span>
+        <span class="sentpill sp-p2">🟠 P2 {{ stats.by_priority.get('P2', 0) }}</span>
+        <span class="sentpill sp-p3">🟡 P3 {{ stats.by_priority.get('P3', 0) }}</span>
+        <span class="sentpill sp-p4">🟢 P4 {{ stats.by_priority.get('P4', 0) }}</span>
+      </div>
+
+      <!-- SENTIMENT breakdown (AI) -->
+      <div class="sentrow">
+        <span class="sentlab">🧠 AI sentiment:</span>
+        <span class="sentpill sp-pos">🟢 Positive {{ stats.by_sentiment.get('positive', 0) }}</span>
+        <span class="sentpill sp-neu">⚪ Neutral {{ stats.by_sentiment.get('neutral', 0) }}</span>
+        <span class="sentpill sp-neg">🔴 Negative {{ stats.by_sentiment.get('negative', 0) }}</span>
+        {% if stats.by_sentiment.get('unrated') %}<span class="sentpill sp-unr">Unrated {{ stats.by_sentiment.get('unrated') }}</span>{% endif %}
+      </div>
+
+      <!-- ANALYTICS: calendar + day-wise -->
+      <div class="analytics">
+        <div class="panel">
+          <h3>Activity calendar <span>· {{ analytics.cal_label }}</span></h3>
+          <table class="cal">
+            <thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead>
+            <tbody>
+              {% for week in analytics.cal_weeks %}
+              <tr>
+                {% for day in week %}
+                  {% if day == 0 %}
+                    <td class="empty"></td>
+                  {% else %}
+                    {% set c = analytics.cal_counts.get(day, 0) %}
+                    {% set op = (c / analytics.cal_max) if analytics.cal_max else 0 %}
+                    <td class="{{ 'has' if c else '' }}"
+                        style="{% if c %}background:rgba(217,178,78,{{ 0.25 + 0.75*op }});color:#1b1712{% endif %}"
+                        title="{{ c }} mention(s)">
+                      {{ day }}{% if c %}<span class="cnt">{{ c }}</span>{% endif %}
+                    </td>
+                  {% endif %}
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h3>Day-wise <span>· last 14 days, split by platform</span></h3>
+          <div class="daybars">
+            {% for d in analytics.days %}
+            <div class="daybar">
+              <span>{{ d.date[5:] }}</span>
+              <span class="track">
+                {% for name, v in d.by_source.items() %}
+                  <span class="seg seg-{{ name }}" style="width:{{ v * 18 }}px" title="{{ meta.get(name,{}).get('label', name) }}: {{ v }}"></span>
+                {% endfor %}
+              </span>
+              <span class="n">{{ d.total }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- FEED -->
+      <div class="sec">
+        {% if active_source %}{{ meta.get(active_source,{}).get('label', active_source) }} mentions{% else %}Latest mentions{% endif %}
+        <span class="count">· {{ mentions|length }} shown</span>
+      </div>
+
+      {% if mentions %}
+      <div class="feed">
+        {% for m in mentions %}
+        <div class="m">
+          <div class="rail rail-{{ m.source }}"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-{{ m.source }}">{{ picon(m.source) }}</div>
+              <div class="who">
+                <div class="n">{{ m.actor_name }}</div>
+                <div class="h">{{ m.actor_headline or meta.get(m.source,{}).get('label', m.source) }}</div>
+              </div>
+              <div class="when">{{ m.occurred_at }}</div>
+            </div>
+            <span class="kind">
+              {% if m.kind=='post_mention' %}Mentioned in a post
+              {% elif m.kind=='comment_mention' %}Mentioned in a comment
+              {% elif m.kind=='comment' %}Commented on our post
+              {% elif m.kind=='share' %}Reshared our post
+              {% elif m.kind=='like' %}Reacted to our post
+              {% else %}Activity{% endif %}
+            </span>
+            {% if m.priority %}<span class="prio prio-{{ m.priority }}">{{ m.priority }}{% if m.category %} · {{ m.category }}{% endif %}</span>{% endif %}
+            {% if m.sentiment %}<span class="sent sent-{{ m.sentiment }}">
+              {% if m.sentiment=='positive' %}🟢 Positive{% elif m.sentiment=='negative' %}🔴 Negative{% else %}⚪ Neutral{% endif %}
+            </span>{% endif %}
+            {% if m.text %}<div class="text">{{ m.text }}</div>{% else %}<div class="nocontent">No text content (reaction / reshare)</div>{% endif %}
+            {% if m.why %}<div class="why">🧠 {{ m.why }}</div>{% endif %}
+            {% if m.permalink or m.actor_url %}
+            <div class="links">
+              {% if m.permalink %}<a href="{{ m.permalink }}" target="_blank">↗ Open original</a>{% endif %}
+              {% if m.actor_url %}<a href="{{ m.actor_url }}" target="_blank">View profile</a>{% endif %}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty">
+        No mentions{% if active_source %} for {{ meta.get(active_source,{}).get('label', active_source) }}{% endif %} yet.<br>
+        Click <b>Poll now</b> to run a pass.
+      </div>
+      {% endif %}
+    </main>
+  </div>
+
+  <script>
+    setTimeout(function(){ location.reload(); }, 90000);
+  </script>
+</body>
+</html>

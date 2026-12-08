@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: recykal-social-listening
+    runtime: python
+    plan: starter            # "free" also works (sleeps when idle); starter keeps it awake
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn dashboard:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /
+    disk:
+      name: data             # persistent disk so mentions.db survives restarts/redeploys
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+      - key: DATA_DIR
+        value: /var/data
+      - key: RUN_POLLER        # run the mention poller inside the web process
+        value: "1"
+      # --- secrets: set these in the Render dashboard (Environment tab) ---
+      - key: SLACK_WEBHOOK_URL
+        sync: false
+      - key: SLACK_URGENT_WEBHOOK
+        sync: false
+      - key: SLACK_LEADS_WEBHOOK
+        sync: false
+      - key: IG_ACCESS_TOKEN
+        sync: false
+      - key: FB_PAGE_TOKEN
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LINKEDIN_ACCESS_TOKEN
+        sync: false

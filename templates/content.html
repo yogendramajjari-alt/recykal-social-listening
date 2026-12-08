@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · Content Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2; --bg-side:#efe7d7; --card:#fffdf8; --ink:#2b2620; --ink-soft:#6c6456;
+      --muted2:#a39a86; --line:#e7ddc9; --line-soft:#efe8d9; --accent:#d4571f; --accent-soft:#f7e9dc;
+      --btn:#2e2a22; --li:#0A66C2; --ig:#d62976; --fb:#1877F2;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+    .brand img{height:30px}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-10px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-6px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .side .foot{margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px;line-height:1.7}
+    .btn{font-family:inherit;border:0;cursor:pointer;font-weight:600;font-size:13px;padding:10px 16px;border-radius:30px;background:var(--btn);color:#f7f1e6}
+    .main{padding:30px 38px 70px;max-width:1120px}
+    .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+    .top h1{font-size:28px;font-weight:700;margin:0;letter-spacing:-.02em}
+    .top .meta{font-size:13px;color:var(--ink-soft);margin-top:6px}
+    .mode{margin-left:auto;font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:30px;border:1px solid;background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6}
+    .mode.live{background:#e8f4ec;color:#2f7a52;border-color:#cfe6d8}
+
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 26px}
+    .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+    .tile .lab{font-size:12px;color:var(--ink-soft);font-weight:500}
+    .tile .num{font-size:28px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+    .tile.hero{background:var(--btn)} .tile.hero .lab{color:#c9bfa8} .tile.hero .num{color:#fff}
+    .tile.li{border-color:var(--li);box-shadow:0 0 0 3px #e7f0fa} .tile.li .num{color:var(--li)}
+
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+    .panel h3{font-size:12.5px;font-weight:700;margin:0 0 16px}
+    .panel h3 small{color:var(--muted2);font-weight:500}
+    .bars{display:flex;flex-direction:column;gap:10px}
+    .brow{display:grid;grid-template-columns:90px 1fr 42px;align-items:center;gap:10px;font-size:12px;color:var(--ink-soft)}
+    .brow .tk{height:14px;background:#f3ecdd;border-radius:5px;overflow:hidden}
+    .brow .fill{height:100%;background:var(--ig);border-radius:5px}
+    .brow .v{text-align:right;font-weight:700;color:var(--ink)}
+
+    .sec{font-size:12.5px;font-weight:700;margin:0 0 14px}
+    table.posts{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    table.posts th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+    table.posts td{padding:13px 14px;font-size:13px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+    table.posts tr:last-child td{border-bottom:0}
+    .pb{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;padding:2px 8px;border-radius:5px}
+    .pb-linkedin{background:var(--li)} .pb-instagram{background:var(--ig)} .pb-facebook{background:var(--fb)}
+    .ptext{max-width:320px;color:#39332b;line-height:1.45}
+    .num td, td.num{text-align:right;font-variant-numeric:tabular-nums}
+    .r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+    .when{color:var(--muted2);white-space:nowrap;font-size:12px}
+    a.open{color:var(--accent);text-decoration:none;font-weight:600;font-size:12px}
+    @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:20px 16px}.grid2{grid-template-columns:1fr}table.posts{display:block;overflow-x:auto}}
+  </style>
+  <link rel="stylesheet" href="/static/premium.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><img src="/static/recykal-logo-black.svg" alt="Recykal"></div>
+      <div class="brand-sub">Social Listening</div>
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="/">🔔 Mentions</a>
+        <a href="/cases">🗂️ Cases</a>
+        <a href="/leads">🤝 Leads</a>
+        <a href="/responses">💬 Response bank</a>
+        <a href="/content" class="active">📈 Content performance</a>
+      </nav>
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="/platform/linkedin">LinkedIn</a>
+        <a href="/platform/instagram">Instagram</a>
+        <a href="/platform/facebook">Facebook</a>
+        <a href="/platform/youtube">YouTube</a>
+      </nav>
+      <div class="navlabel">Refresh</div>
+      <form method="post" action="/content/refresh"><button class="btn" type="submit">⟳ Refresh now</button></form>
+      <div class="foot">Auto-refreshes every 24h<br>Last: {{ health.last_refresh }}</div>
+    </aside>
+
+    <main class="main">
+      <div class="top">
+        <div>
+          <h1>Content Performance</h1>
+          <div class="meta">Our own posts across LinkedIn · Instagram · Facebook — updated every 24h</div>
+        </div>
+        <span class="mode {{ 'live' if health.mode=='LIVE' else '' }}">{{ '● LIVE' if health.mode=='LIVE' else '◐ Mock data' }}</span>
+      </div>
+
+      <div class="tiles">
+        <div class="tile hero"><div class="lab">Posts tracked</div><div class="num">{{ totals.posts }}</div></div>
+        <div class="tile"><div class="lab">Views</div><div class="num">{{ '{:,}'.format(totals.impressions) }}</div></div>
+        <div class="tile li"><div class="lab">LinkedIn views</div><div class="num">{{ '{:,}'.format(li_impressions) }}</div></div>
+        <div class="tile"><div class="lab">Likes</div><div class="num">{{ '{:,}'.format(totals.likes) }}</div></div>
+        <div class="tile"><div class="lab">Comments</div><div class="num">{{ '{:,}'.format(totals.comments) }}</div></div>
+        <div class="tile"><div class="lab">Shares / reposts</div><div class="num">{{ '{:,}'.format(totals.shares) }}</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h3>Instagram audience — Age <small>· % of followers</small></h3>
+          <div class="bars">
+            {% set amax = (ig_age|map(attribute=1)|max) if ig_age else 1 %}
+            {% for bucket, val in ig_age %}
+            <div class="brow">
+              <span>{{ bucket }}</span>
+              <span class="tk"><span class="fill" style="width:{{ (val/amax*100)|round(0,'floor') }}%"></span></span>
+              <span class="v">{{ val }}%</span>
+            </div>
+            {% else %}<div class="when">No audience data yet (needs Instagram insights).</div>{% endfor %}
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Instagram audience — Location <small>· top cities</small></h3>
+          <div class="bars">
+            {% set cmax = (ig_city|map(attribute=1)|max) if ig_city else 1 %}
+            {% for bucket, val in ig_city %}
+            <div class="brow">
+              <span>{{ bucket }}</span>
+              <span class="tk"><span class="fill" style="width:{{ (val/cmax*100)|round(0,'floor') }}%;background:var(--accent)"></span></span>
+              <span class="v">{{ val }}%</span>
+            </div>
+            {% else %}<div class="when">No location data yet (needs Instagram insights).</div>{% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">Posts — what we published &amp; how it performed</div>
+      {% if posts %}
+      <table class="posts">
+        <thead><tr>
+          <th>Platform</th><th>Posted</th><th>Post</th>
+          <th style="text-align:right">Views</th><th style="text-align:right">Likes</th>
+          <th style="text-align:right">Comments</th><th style="text-align:right">Shares</th><th></th>
+        </tr></thead>
+        <tbody>
+          {% for p in posts %}
+          <tr>
+            <td><span class="pb pb-{{ p.platform }}">{{ meta.get(p.platform,{}).get('label', p.platform) }}</span></td>
+            <td class="when">{{ p.posted_at.replace('T',' ')[:16] if p.posted_at else '—' }}</td>
+            <td><div class="ptext">{{ p.text[:140] }}{% if p.text|length > 140 %}…{% endif %}</div></td>
+            <td class="r">{{ '{:,}'.format(p.impressions) }}</td>
+            <td class="r">{{ '{:,}'.format(p.likes) }}</td>
+            <td class="r">{{ '{:,}'.format(p.comments) }}</td>
+            <td class="r">{{ '{:,}'.format(p.shares) }}</td>
+            <td>{% if p.permalink %}<a class="open" href="{{ p.permalink }}" target="_blank">Open ↗</a>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="panel"><div class="when">No posts tracked yet. Click <b>Refresh now</b> — real data appears once the Instagram/LinkedIn apps are live.</div></div>
+      {% endif %}
+    </main>
+  </div>
+  <script>setTimeout(function(){ location.reload(); }, 300000);</script>
+</body>
+</html>

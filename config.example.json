@@ -1,0 +1,65 @@
+{
+  "linkedin": {
+    "organization_id": "PASTE_RECYKAL_PAGE_NUMERIC_ID",
+    "organization_urn": "urn:li:organization:PASTE_RECYKAL_PAGE_NUMERIC_ID",
+    "client_id": "PASTE_FROM_LINKEDIN_DEVELOPER_APP",
+    "client_secret": "PASTE_FROM_LINKEDIN_DEVELOPER_APP",
+    "access_token": "",
+    "refresh_token": "",
+    "token_expires_at": 0,
+    "api_version": "202410",
+    "enabled": true
+  },
+  "instagram": {
+    "enabled": false,
+    "ig_user_id": "PASTE_IG_BUSINESS_ACCOUNT_ID",
+    "access_token": "PASTE_META_LONG_LIVED_TOKEN",
+    "api_version": "v21.0"
+  },
+  "facebook": {
+    "enabled": false,
+    "page_id": "PASTE_RECYKAL_FB_PAGE_ID",
+    "page_access_token": "PASTE_PAGE_ACCESS_TOKEN",
+    "api_version": "v21.0"
+  },
+  "youtube": {
+    "enabled": false,
+    "api_key": "PASTE_YOUTUBE_DATA_API_KEY",
+    "keywords": ["Recykal"],
+    "lookback_days": 3,
+    "include_comments": false
+  },
+  "twitter": {
+    "enabled": false,
+    "_note": "X/Twitter mention tracking needs a paid API tier (~$200/mo) or a paid scraper. Off by choice.",
+    "bearer_token": "",
+    "keywords": ["Recykal", "@recykal"]
+  },
+  "poller": {
+    "interval_seconds": 180,
+    "lookback_hours_on_first_run": 48,
+    "mock_mode": true
+  },
+  "slack": {
+    "enabled": true,
+    "webhook_url": "",
+    "channel_hint": "#recykal-mentions"
+  },
+  "email": {
+    "enabled": false,
+    "provider": "resend",
+    "resend_api_key": "",
+    "from": "LinkedIn Mentions <mentions@recykal.com>",
+    "to": ["yogendra.majjari@recykal.com"],
+    "digest_mode": false
+  },
+  "ai": {
+    "enabled": false,
+    "gemini_api_key": "",
+    "model": "gemini-2.0-flash"
+  },
+  "dashboard": {
+    "host": "127.0.0.1",
+    "port": 8660
+  }
+}

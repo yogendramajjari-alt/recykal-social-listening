@@ -1,0 +1,81 @@
+{
+  "_note": "Pre-approved reply templates for the Social Media Monitoring SOP response bank. Edit freely — the dashboard reads this file live. {name} is replaced with the person's handle/name when known. Keep Recykal's tone: warm, accountable, concise.",
+  "categories": [
+    {
+      "key": "appreciation",
+      "label": "Appreciation / positive",
+      "priority": "P4",
+      "templates": [
+        {"id": "appr-thanks", "title": "Thank you", "text": "Thank you so much, {name}! 🙌 It genuinely means a lot to the Recykal team. We're committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️"},
+        {"id": "appr-share", "title": "Thanks + invite to follow", "text": "Really appreciate the kind words, {name}! 💚 If you'd like to keep up with what we're building in the circular economy, do follow along here — we share impact stories and updates every week."},
+        {"id": "appr-repost", "title": "Thanks for amplifying", "text": "Thank you for sharing this, {name}! Amplifying the circular-economy message helps more businesses recycle responsibly. Grateful for your support. ♻️"}
+      ]
+    },
+    {
+      "key": "query",
+      "label": "Query / information request",
+      "priority": "P3",
+      "templates": [
+        {"id": "query-info", "title": "General info", "text": "Hi {name}, thanks for reaching out! We'd be happy to help. Could you share a little more about what you're looking for? You can also write to us at connect@recykal.com and our team will get back to you quickly."},
+        {"id": "query-how", "title": "How it works", "text": "Great question, {name}! Recykal connects waste generators, recyclers and brands on one digital platform — covering EPR compliance, scrap trading and recycling traceability. Happy to walk you through the part that's relevant to you; just let us know."},
+        {"id": "query-dm", "title": "Move to DM", "text": "Thanks for your interest, {name}! So we can help you properly, we've dropped you a DM — or feel free to message us directly and we'll take it from there. 📩"}
+      ]
+    },
+    {
+      "key": "business",
+      "label": "Business / partnership lead",
+      "priority": "P3",
+      "templates": [
+        {"id": "biz-lead", "title": "Partnership enquiry", "text": "Hi {name}, thank you for your interest in partnering with Recykal! We'd love to explore this. Our team will reach out shortly — or you can share your details at connect@recykal.com and we'll fast-track it. 🤝"},
+        {"id": "biz-epr", "title": "EPR / compliance enquiry", "text": "Hi {name}, happy to help with your EPR/compliance needs. Recykal manages end-to-end EPR fulfilment with full traceability. We've noted your query and someone from our team will connect with you — meanwhile, connect@recykal.com reaches us directly."},
+        {"id": "biz-seller", "title": "Sell scrap / recycler onboarding", "text": "Hi {name}, thanks for reaching out! Whether you generate scrap or recycle it, we can get you onboarded on our marketplace. We'll DM you the next steps — or write to connect@recykal.com and we'll help you set up."}
+      ]
+    },
+    {
+      "key": "complaint",
+      "label": "Complaint acknowledgement",
+      "priority": "P2",
+      "templates": [
+        {"id": "comp-ack", "title": "First acknowledgement", "text": "Hi {name}, we're sorry to hear about this and we truly appreciate you flagging it. 🙏 This isn't the experience we want for you. Our team is looking into it right away — could you DM us your registered details so we can resolve this quickly?"},
+        {"id": "comp-dm", "title": "Ask to move to DM", "text": "Hi {name}, apologies for the trouble. We'd like to make this right. Please share your contact/order details via DM or at connect@recykal.com, and we'll personally follow up until it's sorted."},
+        {"id": "comp-update", "title": "Holding update", "text": "Hi {name}, just to keep you posted — your issue is with our team and being worked on. Thank you for your patience; we'll update you as soon as we have a resolution. 🙏"}
+      ]
+    },
+    {
+      "key": "payment",
+      "label": "Payment / settlement issue",
+      "priority": "P2",
+      "templates": [
+        {"id": "pay-ack", "title": "Payment concern", "text": "Hi {name}, we completely understand how important this is, and we're sorry for the concern. Payments and settlements are something we take seriously. Please DM us your registered details so our finance team can check and resolve this on priority. 🙏"},
+        {"id": "pay-escalate", "title": "Escalated to finance", "text": "Hi {name}, thank you for your patience — we've escalated this to our finance team for a priority check. We'll come back to you with a clear update shortly. If urgent, connect@recykal.com reaches us directly."}
+      ]
+    },
+    {
+      "key": "technical",
+      "label": "Technical / platform issue",
+      "priority": "P2",
+      "templates": [
+        {"id": "tech-ack", "title": "Technical issue", "text": "Hi {name}, sorry you're running into this! 🛠️ Our product team would like to take a closer look. Could you DM us a screenshot and the device/browser you're using? We'll get it fixed as fast as we can."},
+        {"id": "tech-workaround", "title": "Working on it", "text": "Hi {name}, thanks for reporting this — we've logged it with our tech team and they're on it. We'll let you know the moment it's resolved. Really appreciate your patience. 🙏"}
+      ]
+    },
+    {
+      "key": "negative",
+      "label": "Negative / crisis holding reply",
+      "priority": "P1",
+      "templates": [
+        {"id": "neg-hold", "title": "Immediate holding reply", "text": "Hi {name}, we hear you and we take this seriously. 🙏 We don't want to brush this aside — our senior team is being looped in right now. Please DM us your details so we can address this directly and personally."},
+        {"id": "neg-safety", "title": "Safety / serious allegation", "text": "Hi {name}, thank you for raising this — concerns like this are a priority for us. We've escalated it internally for an urgent review. Please share any details privately via DM or connect@recykal.com so we can act on it properly."},
+        {"id": "neg-misinfo", "title": "Correct misinformation (gentle)", "text": "Hi {name}, thanks for engaging on this. We'd like to share some context that may help clarify things — we've sent you a DM. Our aim is always transparency, and we're happy to answer any questions directly."}
+      ]
+    },
+    {
+      "key": "offtopic",
+      "label": "Off-topic / not us",
+      "priority": "P4",
+      "templates": [
+        {"id": "off-skip", "title": "Not Recykal-related (internal note)", "text": "[Internal: likely off-topic / different 'Recykal' reference — no public reply needed. Mark the case Closed-no-response if confirmed irrelevant.]"}
+      ]
+    }
+  ]
+}

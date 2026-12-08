@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · Cases</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2;--bg-side:#efe7d7;--card:#fffdf8;--ink:#2b2620;--ink-soft:#6c6456;
+      --muted2:#a39a86;--line:#e7ddc9;--line-soft:#efe8d9;--accent:#d4571f;--accent-soft:#f7e9dc;
+      --btn:#2e2a22;--li:#0A66C2;--ig:#d62976;--fb:#1877F2;--yt:#FF0000;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box}html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+    .brand img{height:30px}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-10px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-6px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;gap:9px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .main{padding:28px 34px 70px;max-width:1120px}
+    .top{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+    .top h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.02em}
+    .kpis{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;box-shadow:var(--shadow);min-width:110px}
+    .kpi .lab{font-size:11.5px;color:var(--ink-soft)} .kpi .num{font-size:24px;font-weight:800;margin-top:3px}
+    .kpi.open .num{color:var(--accent)} .kpi.over .num{color:#c0362c}
+    .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+    .filters a{font-size:12.5px;text-decoration:none;padding:6px 12px;border-radius:30px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+    .filters a.on{background:#111;color:#fff;border-color:#111}
+    .case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow);border-left:5px solid var(--line)}
+    .case.P1{border-left-color:#c0362c} .case.P2{border-left-color:#e08a1e} .case.P3{border-left-color:#c9a227} .case.P4{border-left-color:#4a9c6d}
+    .case.overdue{box-shadow:0 0 0 2px #f1c0c0,var(--shadow)}
+    .crow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .cid{font-weight:700;font-size:13.5px} .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+    .pP1{background:#f6dcdc;color:#a11} .pP2{background:#fae6cf;color:#8a5200} .pP3{background:#f3ecc9;color:#6a5a00} .pP4{background:#d9f0e2;color:#1a7f46}
+    .pb{font-size:11px;font-weight:700;color:#fff;padding:2px 8px;border-radius:5px}
+    .pb-linkedin{background:var(--li)} .pb-instagram{background:var(--ig)} .pb-facebook{background:var(--fb)} .pb-youtube{background:var(--yt)}
+    .stat-badge{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:20px;background:#eee7d7;color:var(--ink-soft)}
+    .over-badge{background:#fde2e2;color:#b4232a;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+    .kpi.sla .num{color:#1a7f46}
+    .sla-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+    .sla-responded{background:#d9f0e2;color:#1a7f46} .sla-due{background:#e7eefb;color:#1b4fa0} .sla-breached{background:#fde2e2;color:#b4232a}
+    .ctext{font-size:13.5px;color:#39332b;line-height:1.5;margin:10px 0}
+    .meta-line{font-size:12px;color:var(--muted2);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+    .meta-line b{color:var(--ink-soft);font-weight:600}
+    form.upd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line-soft);align-items:end}
+    form.upd label{font-size:10.5px;color:var(--muted2);display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+    form.upd input,form.upd select,form.upd textarea{width:100%;font-family:inherit;font-size:12.5px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+    form.upd .save{background:var(--btn);color:#f7f1e6;border:0;border-radius:8px;padding:8px 14px;font-weight:600;font-size:12.5px;cursor:pointer}
+    a.open{color:var(--accent);text-decoration:none;font-weight:600;font-size:12px}
+    .sugg{margin-top:10px;border-top:1px solid var(--line-soft);padding-top:8px}
+    .sugg summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--accent);list-style:none}
+    .sugg summary::-webkit-details-marker{display:none}
+    .sg{background:#fbf6ea;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+    .sg-h{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+    .sg-t{font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+    .sg-text{font-size:12.5px;color:#39332b;line-height:1.5;white-space:pre-wrap}
+    .sg-copy{margin-left:auto;background:var(--btn);color:#f7f1e6;border:0;border-radius:7px;padding:5px 11px;font-weight:600;font-size:11.5px;cursor:pointer;font-family:inherit}
+    .sg-copy.ok{background:#1a7f46}
+    .assign-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+    .asg{font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px}
+    .asg.accepted{background:#d9f0e2;color:#1a7f46} .asg.awaiting{background:#e7eefb;color:#1b4fa0}
+    .asg.over{background:#fde2e2;color:#b4232a} .asg.none{background:#eee7d7;color:var(--ink-soft)}
+    .iform{display:inline-flex;gap:5px;align-items:center;margin:0}
+    .iform select{font-family:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+    .mini{background:var(--btn);color:#f7f1e6;border:0;border-radius:7px;padding:5px 11px;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit}
+    .mini.ghost{background:#fff;color:var(--ink-soft);border:1px solid var(--line)}
+    .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:44px;text-align:center;color:var(--muted2)}
+    @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:20px 16px}}
+  </style>
+  <link rel="stylesheet" href="/static/premium.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><img src="/static/recykal-logo-black.svg" alt="Recykal"></div>
+      <div class="brand-sub">Social Listening</div>
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="/">🔔 Mentions</a>
+        <a href="/cases" class="active">🗂️ Cases</a>
+        <a href="/leads">🤝 Leads</a>
+        <a href="/responses">💬 Response bank</a>
+        <a href="/content">📈 Content performance</a>
+      </nav>
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="/platform/linkedin">LinkedIn</a>
+        <a href="/platform/instagram">Instagram</a>
+        <a href="/platform/facebook">Facebook</a>
+        <a href="/platform/youtube">YouTube</a>
+      </nav>
+      <div style="margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px">SOP case tracker</div>
+    </aside>
+
+    <main class="main">
+      <div class="top"><h1>🗂️ Cases</h1></div>
+      <div class="kpis">
+        <div class="kpi"><div class="lab">Total</div><div class="num">{{ stats.total }}</div></div>
+        <div class="kpi open"><div class="lab">Open</div><div class="num">{{ stats.open }}</div></div>
+        <div class="kpi over"><div class="lab">Overdue</div><div class="num">{{ stats.overdue }}</div></div>
+        <div class="kpi"><div class="lab">P1</div><div class="num">{{ stats.by_priority.get('P1',0) }}</div></div>
+        <div class="kpi sla"><div class="lab">SLA met</div><div class="num">{{ (stats.sla_compliance ~ '%') if stats.sla_compliance is not none else '—' }}</div><div class="lab" style="margin-top:2px">{{ stats.sla_ok }}/{{ stats.sla_due }} on time</div></div>
+      </div>
+
+      <div class="filters">
+        <a href="/cases" class="{{ 'on' if not active_status and not active_priority }}">All</a>
+        <a href="/cases?status=open" class="{{ 'on' if active_status=='open' }}">Open</a>
+        {% for p in ['P1','P2','P3','P4'] %}<a href="/cases?priority={{p}}" class="{{ 'on' if active_priority==p }}">{{ p }}</a>{% endfor %}
+        {% for s in ['New','Acknowledged','Assigned','In progress','Awaiting','Resolved','Closed'] %}
+          <a href="/cases?status={{ s }}" class="{{ 'on' if active_status==s }}">{{ s }}</a>
+        {% endfor %}
+      </div>
+
+      {% if cases %}
+      {% for c in cases %}
+      <div class="case {{ c.priority }}{{ ' overdue' if c.overdue }}">
+        <div class="crow">
+          <span class="cid">{{ c.case_id }}</span>
+          {% if c.priority %}<span class="pill p{{ c.priority }}">{{ c.priority }}</span>{% endif %}
+          <span class="pb pb-{{ c.platform }}">{{ meta.get(c.platform,{}).get('label', c.platform) }}</span>
+          <span class="stat-badge">{{ c.status }}</span>
+          {% if c.sla_state == 'responded' %}<span class="sla-badge sla-responded">✅ Responded</span>
+          {% elif c.sla_state == 'breached' %}<span class="sla-badge sla-breached">🔴 SLA breached {{ c.sla_label }}</span>
+          {% elif c.sla_state == 'due' %}<span class="sla-badge sla-due">⏱ Respond in {{ c.sla_label }}</span>{% endif %}
+          {% if c.overdue and c.sla_state != 'breached' %}<span class="over-badge">⏰ OVERDUE</span>{% endif %}
+          {% if c.category %}<span style="font-size:12px;color:var(--muted2)">· {{ c.category }}</span>{% endif %}
+          {% if c.url %}<a class="open" style="margin-left:auto" href="{{ c.url }}" target="_blank">Open original ↗</a>{% endif %}
+        </div>
+        <div class="ctext">{{ c.text[:240] }}{% if c.text and c.text|length>240 %}…{% endif %}</div>
+        <div class="meta-line">
+          <span><b>From:</b> {{ c.handle or '—' }}</span>
+          <span><b>Team:</b> {{ c.team or '—' }}</span>
+          <span><b>Owner:</b> {{ c.owner or 'unassigned' }}</span>
+          <span><b>Opened:</b> {{ (c.created_at or '')[:16].replace('T',' ') }}</span>
+          {% if c.next_update_due %}<span><b>Next update:</b> {{ c.next_update_due[:16].replace('T',' ') }}</span>{% endif %}
+          {% if c.first_response_time %}<span><b>First response:</b> {{ c.first_response_time[:16].replace('T',' ') }}</span>{% endif %}
+        </div>
+
+        <div class="assign-row">
+          {% if c.owner %}
+            {% if c.accept_state == 'accepted' %}
+              <span class="asg accepted">✅ {{ c.owner }} · accepted{% if c.owner_acceptance_time %} {{ c.owner_acceptance_time[:16].replace('T',' ') }}{% endif %}</span>
+            {% elif c.accept_state == 'overdue' %}
+              <span class="asg over">⏳ {{ c.owner }} · acceptance overdue{% if c.accept_label %} ({{ c.accept_label }} late){% endif %}</span>
+              <form class="iform" method="post" action="/cases/accept"><input type="hidden" name="case_id" value="{{ c.case_id }}"><input type="hidden" name="by" value="{{ c.owner }}"><input type="hidden" name="back" value="{{ request.full_path }}"><button class="mini" type="submit">Accept</button></form>
+            {% else %}
+              <span class="asg awaiting">⏳ {{ c.owner }} · awaiting acceptance{% if c.accept_label %} ({{ c.accept_label }} left){% endif %}</span>
+              <form class="iform" method="post" action="/cases/accept"><input type="hidden" name="case_id" value="{{ c.case_id }}"><input type="hidden" name="by" value="{{ c.owner }}"><input type="hidden" name="back" value="{{ request.full_path }}"><button class="mini" type="submit">Accept</button></form>
+            {% endif %}
+            <form class="iform" method="post" action="/cases/assign"><input type="hidden" name="case_id" value="{{ c.case_id }}"><input type="hidden" name="back" value="{{ request.full_path }}"><select name="owner">{% for m in roster %}<option>{{ m }}</option>{% endfor %}</select><button class="mini ghost" type="submit">Reassign</button></form>
+          {% else %}
+            <span class="asg none">Unassigned</span>
+            <form class="iform" method="post" action="/cases/assign"><input type="hidden" name="case_id" value="{{ c.case_id }}"><input type="hidden" name="back" value="{{ request.full_path }}"><select name="owner">{% for m in roster %}<option>{{ m }}</option>{% endfor %}</select><button class="mini" type="submit">Assign</button></form>
+            <form class="iform" method="post" action="/cases/accept"><input type="hidden" name="case_id" value="{{ c.case_id }}"><input type="hidden" name="back" value="{{ request.full_path }}"><select name="by">{% for m in roster %}<option>{{ m }}</option>{% endfor %}</select><button class="mini" type="submit">Claim</button></form>
+          {% endif %}
+        </div>
+
+        {% if c.suggestions %}
+        <details class="sugg">
+          <summary>💬 Suggested replies ({{ c.suggestions|length }})</summary>
+          {% for s in c.suggestions %}
+          <div class="sg">
+            <div class="sg-h"><span class="sg-t">{{ s.title }}</span>
+              <button class="sg-copy" type="button" data-text="{{ s.text|e }}" onclick="cp(this)">Copy</button></div>
+            <div class="sg-text">{{ s.text }}</div>
+          </div>
+          {% endfor %}
+        </details>
+        {% endif %}
+        <form class="upd" method="post" action="/cases/update">
+          <input type="hidden" name="case_id" value="{{ c.case_id }}">
+          <input type="hidden" name="back" value="{{ request.full_path }}">
+          <div><label>Status</label><select name="status">
+            {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if c.status==s }}>{{ s }}</option>{% endfor %}
+          </select></div>
+          <div><label>Owner</label><input name="owner" value="{{ c.owner or '' }}" placeholder="name"></div>
+          <div><label>Team</label><input name="team" value="{{ c.team or '' }}"></div>
+          <div><label>Next update due</label><input name="next_update_due" value="{{ c.next_update_due or '' }}" placeholder="YYYY-MM-DD HH:MM"></div>
+          <div><label>Resolution estimate</label><input name="resolution_estimate" value="{{ c.resolution_estimate or '' }}"></div>
+          <div><label>Notes / action</label><input name="notes" value="{{ c.notes or '' }}"></div>
+          <div><label>Closure reason</label><input name="closure_reason" value="{{ c.closure_reason or '' }}"></div>
+          <div><button class="save" type="submit">Save</button></div>
+        </form>
+      </div>
+      {% endfor %}
+      {% else %}
+      <div class="empty">No cases{% if active_status or active_priority %} for this filter{% endif %} yet.<br>Cases open automatically from actionable mentions (P1–P3 or complaints).</div>
+      {% endif %}
+    </main>
+  </div>
+  <script>
+    function cp(btn){
+      const t = btn.getAttribute('data-text');
+      navigator.clipboard.writeText(t).then(()=>{
+        const o = btn.textContent; btn.textContent='✓ Copied'; btn.classList.add('ok');
+        setTimeout(()=>{btn.textContent=o; btn.classList.remove('ok');}, 1400);
+      }).catch(()=>{ btn.textContent='Ctrl+C'; });
+    }
+  </script>
+</body>
+</html>

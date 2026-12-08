@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · {{ label }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2; --bg-side:#efe7d7; --card:#fffdf8; --ink:#2b2620; --ink-soft:#6c6456;
+      --muted2:#a39a86; --line:#e7ddc9; --line-soft:#efe8d9; --accent:#d4571f; --accent-soft:#f7e9dc;
+      --btn:#2e2a22; --li:#0A66C2; --ig:#d62976; --fb:#1877F2; --yt:#FF0000;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+    .brand img{height:30px}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-10px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-6px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;gap:9px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .foot{margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px;line-height:1.7}
+
+    .main{padding:30px 38px 70px;max-width:1120px}
+    .hero{display:flex;align-items:center;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+    .hero .back{font-size:12.5px;color:var(--muted2);text-decoration:none}
+    .hero h1{font-size:30px;font-weight:700;margin:4px 0 2px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+    .pm{width:40px;height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+    .pm svg{width:21px;height:21px;fill:#fff}
+    .pm-linkedin{background:var(--li)} .pm-instagram{background:var(--ig)} .pm-facebook{background:var(--fb)}
+    .hero .sub{color:var(--ink-soft);font-size:13px}
+    .circle{margin-left:auto;width:148px;height:148px;border-radius:50%;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+    .c-linkedin{background:var(--li);box-shadow:0 10px 30px rgba(10,102,194,.25)}
+    .c-instagram{background:var(--ig);box-shadow:0 10px 30px rgba(214,41,118,.25)}
+    .c-facebook{background:var(--fb);box-shadow:0 10px 30px rgba(24,119,242,.25)}
+    .circle .big{font-size:36px;font-weight:800;line-height:1;letter-spacing:-.02em}
+    .circle .lbl{font-size:10.5px;font-weight:600;opacity:.92;margin-top:6px;letter-spacing:.04em}
+    .circle .full{font-size:10px;opacity:.8;margin-top:2px}
+
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:28px}
+    .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+    .tile .lab{font-size:12px;color:var(--ink-soft);font-weight:500}
+    .tile .num{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+    .tile.hero-t{background:var(--btn)} .tile.hero-t .lab{color:#c9bfa8} .tile.hero-t .num{color:#fff}
+
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+    .panel h3{font-size:12.5px;font-weight:700;margin:0 0 14px}
+    .bars{display:flex;flex-direction:column;gap:9px}
+    .brow{display:grid;grid-template-columns:86px 1fr 42px;align-items:center;gap:10px;font-size:12px;color:var(--ink-soft)}
+    .brow .tk{height:13px;background:#f3ecdd;border-radius:5px;overflow:hidden}
+    .brow .fill{height:100%;border-radius:5px}
+    .brow .v{text-align:right;font-weight:700;color:var(--ink)}
+
+    .sec{font-size:12.5px;font-weight:700;margin:22px 0 12px}
+    table.v{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    table.v th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+    table.v td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+    table.v tr:last-child td{border-bottom:0}
+    .vt{max-width:360px;color:#39332b;line-height:1.4}
+    .r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+    .when{color:var(--muted2);white-space:nowrap;font-size:12px}
+    a.open{color:var(--accent);text-decoration:none;font-weight:600;font-size:12px}
+    .row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:9px;box-shadow:var(--shadow)}
+    .row .meta{font-size:12px;color:var(--muted2);margin-bottom:4px}
+    .row .txt{font-size:13px;color:#39332b;line-height:1.45}
+    .empty{color:var(--muted2);font-size:13px;padding:14px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+    .mode{font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:30px;border:1px solid #f0d9c6;background:var(--accent-soft);color:var(--accent);align-self:flex-start;margin-top:8px}
+    .notice{background:#fbf6ea;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin-bottom:24px;font-size:13px;line-height:1.6;color:#4a4335}
+    .notice b{color:var(--ink)} .notice code{background:#efe7d5;padding:1px 6px;border-radius:5px;font-size:12px}
+    .locked{color:var(--muted2);font-size:19px}
+    .locknote{font-size:10px;color:var(--muted2);font-weight:500;margin-top:3px}
+    @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:20px 16px}.grid2{grid-template-columns:1fr}.circle{margin:0}table.v{display:block;overflow-x:auto}}
+  </style>
+  <link rel="stylesheet" href="/static/premium.css">
+</head>
+<body>
+{% macro sh(n) -%}
+{%- if n >= 1000000 -%}{{ '%g'|format((n/1000000)|round(1)) }}M
+{%- elif n >= 1000 -%}{{ '%g'|format((n/1000)|round(1)) }}K
+{%- else -%}{{ n }}{%- endif -%}
+{%- endmacro %}
+{% macro picon(name) %}
+  {% if name=='linkedin' %}<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+  {% elif name=='instagram' %}<svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/></svg>
+  {% elif name=='facebook' %}<svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/></svg>
+  {% endif %}
+{% endmacro %}
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><img src="/static/recykal-logo-black.svg" alt="Recykal"></div>
+      <div class="brand-sub">Social Listening</div>
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="/">🔔 Mentions</a>
+        <a href="/cases">🗂️ Cases</a>
+        <a href="/leads">🤝 Leads</a>
+        <a href="/responses">💬 Response bank</a>
+        <a href="/content">📈 Content performance</a>
+      </nav>
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="/platform/linkedin" class="{{ 'active' if name=='linkedin' }}">LinkedIn</a>
+        <a href="/platform/instagram" class="{{ 'active' if name=='instagram' }}">Instagram</a>
+        <a href="/platform/facebook" class="{{ 'active' if name=='facebook' }}">Facebook</a>
+        <a href="/platform/youtube">YouTube</a>
+      </nav>
+      <div class="foot">Live when this platform's<br>API keys are added</div>
+    </aside>
+
+    <main class="main">
+      <div class="hero">
+        <div>
+          <a class="back" href="/content">← Content performance</a>
+          <h1><span class="pm pm-{{ name }}">{{ picon(name) }}</span>Recykal on {{ label }}</h1>
+          <div class="sub">{{ stats.posts }} posts tracked · {{ '{:,}'.format(stats.impressions) }} impressions</div>
+          {% if sample %}<div class="mode">◐ Sample data — live when {{ label }} keys are added</div>{% endif %}
+        </div>
+        <div class="circle c-{{ name }}">
+          <div class="big">{{ sh(stats.followers) }}</div>
+          <div class="lbl">FOLLOWERS</div>
+          <div class="full">{{ '{:,}'.format(stats.followers) }}</div>
+        </div>
+      </div>
+
+      {% set fb_locked = (name=='facebook' and (stats.likes or 0)==0 and (stats.comments or 0)==0) %}
+      {% if fb_locked %}
+      <div class="notice">
+        <b>ℹ️ Why likes, comments &amp; views are blank here.</b> Facebook now gates Page post engagement behind extra permissions. This token can read <b>posts &amp; shares</b> (both live below), but <b>likes &amp; comments</b> need <code>pages_read_engagement</code> + <code>read_insights</code>, and Meta has <b>deprecated per-post view/impression</b> metrics for Pages &amp; Reels. ✅ <b>To light these up:</b> add a Meta <b>System User token</b> with those scopes to <code>config.json → facebook.page_access_token</code> (one-time; see <code>META_FACEBOOK_ACCESS.md</code>). Not a dashboard bug — the data is blocked at Meta.
+      </div>
+      {% endif %}
+      {% if name=='linkedin' %}
+      <div class="notice">
+        <b>🔌 LinkedIn isn't connected yet — this page is empty by design, not a bug.</b> Org post analytics need a LinkedIn <b>Community Management API</b> access token, which is partner-gated and currently disabled on the admin app. ✅ <b>To light this up:</b> add an access token to <code>config.json → linkedin.access_token</code> and set <code>linkedin.enabled: true</code> (see <code>LINKEDIN_COMMUNITY_API_SETUP.md</code>). Followers, posts, reposts &amp; mentions will then populate here automatically.
+      </div>
+      {% endif %}
+
+      <div class="tiles">
+        <div class="tile hero-t"><div class="lab">Posts tracked</div><div class="num">{{ stats.posts }}</div></div>
+        <div class="tile"><div class="lab">Views{% if name=='facebook' %} <span style="font-size:10px;color:var(--muted2)">· Meta deprecated</span>{% endif %}</div><div class="num">{% if name=='facebook' %}<span style="color:var(--muted2)">—</span>{% else %}{{ sh(stats.impressions) }}{% endif %}</div></div>
+        <div class="tile"><div class="lab">Likes</div><div class="num">{% if fb_locked %}<span class="locked">🔒</span><div class="locknote">needs permission</div>{% else %}{{ sh(stats.likes) }}{% endif %}</div></div>
+        <div class="tile"><div class="lab">Comments</div><div class="num">{% if fb_locked %}<span class="locked">🔒</span><div class="locknote">needs permission</div>{% else %}{{ sh(stats.comments) }}{% endif %}</div></div>
+        <div class="tile"><div class="lab">{{ 'Reposts' if name=='linkedin' else 'Shares' }}</div><div class="num">{{ sh(stats.shares) }}</div></div>
+        {% if name=='instagram' %}<div class="tile"><div class="lab">Saves</div><div class="num">{{ sh(stats.saves) }}</div></div>{% endif %}
+      </div>
+
+      {% if name=='instagram' and (ig_age or ig_city) %}
+      <div class="grid2">
+        <div class="panel"><h3>Audience — Age <small style="color:var(--muted2);font-weight:500">· % of followers</small></h3><div class="bars">
+          {% set amax=(ig_age|map(attribute=1)|max) if ig_age else 1 %}
+          {% for b,v in ig_age %}<div class="brow"><span>{{ b }}</span><span class="tk"><span class="fill" style="width:{{(v/amax*100)|round(0,'floor')}}%;background:var(--ig)"></span></span><span class="v">{{ v }}%</span></div>{% endfor %}
+        </div></div>
+        <div class="panel"><h3>Audience — Location <small style="color:var(--muted2);font-weight:500">· top cities</small></h3><div class="bars">
+          {% set cmax=(ig_city|map(attribute=1)|max) if ig_city else 1 %}
+          {% for b,v in ig_city %}<div class="brow"><span>{{ b }}</span><span class="tk"><span class="fill" style="width:{{(v/cmax*100)|round(0,'floor')}}%;background:var(--accent)"></span></span><span class="v">{{ v }}%</span></div>{% endfor %}
+        </div></div>
+      </div>
+      {% endif %}
+
+      <div class="sec">Posts — what we published &amp; how it performed
+        <span style="color:var(--muted2);font-weight:500">· {{ posts|length }} most recent of {{ stats.posts }} (newest first)</span></div>
+      {% if posts %}
+      <table class="v">
+        <thead><tr><th>Post</th><th>Posted</th><th style="text-align:right">Views</th>
+          <th style="text-align:right">Likes</th><th style="text-align:right">Comments</th>
+          <th style="text-align:right">{{ 'Reposts' if name=='linkedin' else 'Shares' }}</th><th></th></tr></thead>
+        <tbody>
+          {% for p in posts %}
+          <tr>
+            <td><div class="vt">{{ p.text[:130] }}{% if p.text|length>130 %}…{% endif %}</div></td>
+            <td class="when">{{ p.posted_at.replace('T',' ')[:16] }}</td>
+            <td class="r">{% if name=='facebook' %}<span style="color:var(--muted2)">—</span>{% else %}{{ '{:,}'.format(p.impressions) }}{% endif %}</td>
+            <td class="r">{% if fb_locked %}<span style="color:var(--muted2)">🔒</span>{% else %}{{ '{:,}'.format(p.likes) }}{% endif %}</td>
+            <td class="r">{% if fb_locked %}<span style="color:var(--muted2)">🔒</span>{% else %}{{ '{:,}'.format(p.comments) }}{% endif %}</td>
+            <td class="r">{{ '{:,}'.format(p.shares) }}</td>
+            <td>{% if p.permalink %}<a class="open" href="{{ p.permalink }}" target="_blank">Open ↗</a>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}<div class="empty">No posts yet — live once {{ label }}'s API keys are added.</div>{% endif %}
+
+      <div class="sec">Recent mentions on {{ label }}</div>
+      {% for m in mentions %}
+      <div class="row">
+        <div class="meta">{{ m.occurred_at }} · {{ m.actor_name }}{% if m.actor_headline %} — {{ m.actor_headline }}{% endif %}</div>
+        <div class="txt">{{ m.text[:220] }}{% if m.text and m.text|length>220 %}…{% endif %}</div>
+        {% if m.permalink %}<div style="margin-top:7px"><a class="open" href="{{ m.permalink }}" target="_blank">Open original ↗</a></div>{% endif %}
+      </div>
+      {% else %}<div class="empty">No mentions captured on {{ label }} yet.</div>{% endfor %}
+    </main>
+  </div>
+</body>
+</html>

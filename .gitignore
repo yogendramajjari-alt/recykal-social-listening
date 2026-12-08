@@ -1,0 +1,24 @@
+# SECRETS — never commit real tokens
+config.json
+
+# local databases / state
+*.db
+mentions.db
+
+# logs
+*.log
+logs/
+dashboard.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# os
+.DS_Store
+Thumbs.db
+
+# playwright / linkedin session
+li_profile/
