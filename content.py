@@ -540,8 +540,11 @@ def refresh_all(cfg):
                 upsert_post(p)
         except Exception as e:  # noqa: BLE001
             log(f"LinkedIn content refresh failed: {e}", "ERROR")
-    else:
+    elif mock_mode:
         set_channel_followers("linkedin", folls["linkedin"])
+    else:
+        # LIVE but not connected (no token) — show nothing, never the mock number
+        set_channel_followers("linkedin", 0)
 
 
 def maybe_refresh_scheduled(cfg):
