@@ -86,6 +86,25 @@ def normalize(raw, client=None):
     }
 
 
+def gemini_text(cfg, prompt, timeout=40):
+    """Shared Gemini text call. Returns '' if AI disabled or the call fails."""
+    ai = cfg.get("ai", {})
+    if not ai.get("enabled") or not ai.get("gemini_api_key"):
+        return ""
+    try:
+        import requests
+        model = ai.get("model", "gemini-2.0-flash")
+        url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
+               f"{model}:generateContent?key={ai['gemini_api_key']}")
+        resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=timeout)
+        if resp.status_code == 200:
+            return resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+        log(f"Gemini {resp.status_code}: {resp.text[:160]}", "WARN")
+    except Exception as e:  # noqa: BLE001
+        log(f"Gemini call failed: {e}", "WARN")
+    return ""
+
+
 def enrich_with_ai(mention, cfg):
     """Optional: ask Gemini for a one-line interpretation + sentiment.
     No-op (returns mention unchanged) if AI is disabled or the call fails."""

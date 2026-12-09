@@ -54,6 +54,43 @@ def _fill(text, name=None):
     return text.replace("{name}", handle)
 
 
+BRAND_GUIDE = (
+    "You are the social media manager for Recykal, India's leading circular-economy "
+    "B2B platform (EPR compliance, plastic/e-waste recycling, scrap marketplace, DRS). "
+    "Voice: warm, human, accountable, concise, professional. Never defensive. "
+    "Rules: acknowledge the person by name if known; never invent facts, figures, "
+    "offers, refunds or commitments; for complaints, apologise sincerely and move to "
+    "DM/email (connect@recykal.com) rather than resolving publicly; for leads, express "
+    "interest and route to the team; keep it 1-3 short sentences; at most one tasteful "
+    "emoji; no hashtags unless it's pure appreciation. Output ONLY the reply text."
+)
+
+
+def draft_reply(case, cfg):
+    """AI-draft a tailored public reply for a case/mention. Returns '' if AI off/fails.
+    This is a DRAFT for human approval — it is never auto-sent."""
+    from summarizer import gemini_text
+    name = (case.get("handle") or case.get("actor_name") or "").lstrip("@")
+    platform = case.get("platform") or case.get("source") or "social media"
+    examples = for_case(category=case.get("category"), sentiment=case.get("sentiment"),
+                        name=name or None, limit=2)
+    style = "\n".join(f"- {e['text']}" for e in examples) if examples else ""
+    prompt = (
+        BRAND_GUIDE + "\n\n"
+        f"Platform: {platform}\n"
+        f"Person: {name or 'unknown'}\n"
+        f"Priority: {case.get('priority') or '-'}  Category: {case.get('category') or '-'}  "
+        f"Sentiment: {case.get('sentiment') or '-'}\n"
+        f"Their post/comment:\n\"\"\"{(case.get('text') or '')[:1200]}\"\"\"\n\n"
+        "Approved reply templates for this situation (match their tone, but tailor to "
+        f"what this person actually said — do NOT copy verbatim):\n{style}\n\n"
+        "Write the single best reply now."
+    )
+    draft = gemini_text(cfg, prompt, timeout=30)
+    # strip accidental wrapping quotes/markdown
+    return draft.strip().strip('"').strip()
+
+
 def for_case(category=None, sentiment=None, name=None, limit=4):
     """Suggested templates for a case, matched by category then sentiment.
     Returns a flat list of {id, title, text} with {name} filled in."""

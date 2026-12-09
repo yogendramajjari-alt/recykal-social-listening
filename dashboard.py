@@ -213,6 +213,22 @@ def responses_page():
     return render_template("responses.html", categories=responses_mod.all_categories(), meta=META)
 
 
+@app.route("/cases/ai-draft", methods=["POST"])
+def cases_ai_draft():
+    cid = request.form.get("case_id") or (request.json or {}).get("case_id")
+    c = cases_mod.get_case(cid) if cid else None
+    if not c:
+        return jsonify({"ok": False, "error": "case not found"}), 404
+    try:
+        draft = responses_mod.draft_reply(c, load_config())
+    except Exception as e:  # noqa: BLE001
+        log(f"AI draft failed: {e}", "ERROR")
+        return jsonify({"ok": False, "error": str(e)}), 500
+    if not draft:
+        return jsonify({"ok": False, "error": "AI unavailable or returned nothing"}), 200
+    return jsonify({"ok": True, "draft": draft})
+
+
 @app.route("/cases/update", methods=["POST"])
 def cases_update():
     cid = request.form.get("case_id")

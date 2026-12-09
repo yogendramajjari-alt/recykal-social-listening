@@ -64,6 +64,13 @@
     .sg-text{font-size:12.5px;color:#39332b;line-height:1.5;white-space:pre-wrap}
     .sg-copy{margin-left:auto;background:var(--btn);color:#f7f1e6;border:0;border-radius:7px;padding:5px 11px;font-weight:600;font-size:11.5px;cursor:pointer;font-family:inherit}
     .sg-copy.ok{background:#1a7f46}
+    .airow{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+    .ai-btn{background:linear-gradient(135deg,#7b4bd4,#d4571f);color:#fff;border:0;border-radius:9px;padding:7px 14px;font-weight:600;font-size:12.5px;cursor:pointer;font-family:inherit}
+    .ai-btn:disabled{opacity:.6;cursor:wait}
+    .ai-hint{font-size:11px;color:var(--muted2)}
+    .ai-out{margin-top:9px}
+    .ai-text{width:100%;font-family:inherit;font-size:13px;line-height:1.5;padding:10px 12px;border:1px solid #d9c6ef;border-radius:10px;background:#faf7ff;color:#2b2620;resize:vertical}
+    .ai-actions{display:flex;gap:8px;margin-top:7px}
     .assign-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
     .asg{font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px}
     .asg.accepted{background:#d9f0e2;color:#1a7f46} .asg.awaiting{background:#e7eefb;color:#1b4fa0}
@@ -163,9 +170,21 @@
           {% endif %}
         </div>
 
+        <div class="airow">
+          <button type="button" class="ai-btn" onclick="aiDraft(this,'{{ c.case_id }}')">✨ AI draft reply</button>
+          <span class="ai-hint">context-aware · review before sending</span>
+        </div>
+        <div class="ai-out" id="aiout-{{ c.case_id }}" style="display:none">
+          <textarea class="ai-text" id="aitext-{{ c.case_id }}" rows="3"></textarea>
+          <div class="ai-actions">
+            <button type="button" class="sg-copy" onclick="cpText('aitext-{{ c.case_id }}',this)">Copy</button>
+            <button type="button" class="mini ghost" onclick="aiDraft(this,'{{ c.case_id }}')">↻ Regenerate</button>
+          </div>
+        </div>
+
         {% if c.suggestions %}
         <details class="sugg">
-          <summary>💬 Suggested replies ({{ c.suggestions|length }})</summary>
+          <summary>💬 Suggested replies ({{ c.suggestions|length }}) · pre-approved templates</summary>
           {% for s in c.suggestions %}
           <div class="sg">
             <div class="sg-h"><span class="sg-t">{{ s.title }}</span>
@@ -203,6 +222,27 @@
         const o = btn.textContent; btn.textContent='✓ Copied'; btn.classList.add('ok');
         setTimeout(()=>{btn.textContent=o; btn.classList.remove('ok');}, 1400);
       }).catch(()=>{ btn.textContent='Ctrl+C'; });
+    }
+    function cpText(id, btn){
+      const el = document.getElementById(id); if(!el) return;
+      navigator.clipboard.writeText(el.value).then(()=>{
+        const o = btn.textContent; btn.textContent='✓ Copied'; btn.classList.add('ok');
+        setTimeout(()=>{btn.textContent=o; btn.classList.remove('ok');}, 1400);
+      }).catch(()=>{ el.select(); });
+    }
+    function aiDraft(btn, cid){
+      const out = document.getElementById('aiout-'+cid);
+      const ta = document.getElementById('aitext-'+cid);
+      const o = btn.textContent; btn.disabled=true; btn.textContent='✨ Drafting…';
+      const body = new URLSearchParams(); body.append('case_id', cid);
+      fetch('/cases/ai-draft', {method:'POST', body})
+        .then(r=>r.json())
+        .then(d=>{
+          if(d.ok){ out.style.display='block'; ta.value=d.draft; }
+          else { out.style.display='block'; ta.value='⚠ '+(d.error||'AI unavailable'); }
+        })
+        .catch(()=>{ out.style.display='block'; ta.value='⚠ Request failed'; })
+        .finally(()=>{ btn.disabled=false; btn.textContent=o; });
     }
   </script>
 </body>

@@ -111,14 +111,25 @@ def run_once(cfg):
                 log(f"NEW MENTION [{mention['source']}]:\n" + plain_text_summary(mention))
                 _dispatch(mention, cfg)
                 new_count += 1
-                # SOP: open a case for actionable mentions (not routine appreciation)
+                # SOP: open a case for actionable mentions (not routine appreciation).
+                # Only case CONFIRMED-RECENT content: we must have a parseable date that
+                # is at/after go-live AND within max_age_days. Undated or old content
+                # (e.g. a 3-year-old video resurfacing) shows on the dashboard but never
+                # opens a case.
+                max_age_days = cfg.get("cases", {}).get("max_age_days", 30)
+                recent = (occ is not None and occ >= cutoff
+                          and (time.time() - occ) <= max_age_days * 86400)
                 try:
                     from cases import create_case, is_lead, mark_lead_routed, get_case
-                    cid = create_case(mention)
+                    cid = create_case(mention) if recent else None
+                    if not recent:
+                        log(f"No case (not confirmed-recent) [{mention['source']}] "
+                            f"occurred={mention.get('occurred_at') or 'unknown'}")
                     if cid:
                         log(f"Case {cid} opened [{mention.get('priority')}/{mention.get('category')}] {mention['source']}")
-                    # SOP §7: auto-route business/partnership leads to Sales (once)
-                    if is_lead(mention):
+                    # SOP §7: auto-route business/partnership leads to Sales (once) —
+                    # only for confirmed-recent mentions, never old resurfaced content.
+                    if recent and is_lead(mention):
                         already = get_case(cid).get("lead_routed_at") if cid else None
                         if not already:
                             from notifiers.slack import send_lead
@@ -143,6 +154,11 @@ def run_forever(cfg):
         f"(every {interval}s). Ctrl+C to stop.")
     while True:
         run_once(cfg)
+        try:
+            from spike import check_spike
+            check_spike(cfg)
+        except Exception as e:  # noqa: BLE001
+            log(f"Spike check failed: {e}", "WARN")
         try:
             from digest import maybe_send_scheduled
             maybe_send_scheduled(cfg)
