@@ -17,7 +17,7 @@ sentiment) for free. No server, no credit card, no keep-alive pinger.
 ## One-time setup (≈10 minutes)
 
 ### 1. Push the repo to GitHub
-The remote is already set to `purvamehta-ship-it/recykal-social-listening`.
+The remote is already set to `yogendramajjari-alt/recykal-social-listening`.
 ```powershell
 git add .
 git commit -m "Add GitHub Pages snapshot (Actions + build_static.py)"
@@ -46,7 +46,7 @@ GitHub repo → **Settings → Pages → Build and deployment → Source: “Git
 After it finishes, your dashboard is live at:
 
 ```
-https://purvamehta-ship-it.github.io/recykal-social-listening/
+https://yogendramajjari-alt.github.io/recykal-social-listening/
 ```
 
 ---
