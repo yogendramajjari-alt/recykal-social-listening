@@ -2,7 +2,12 @@
   http://127.0.0.1:8660
 Shows mention history, delivery status, poller health, and a button to run a
 single poll pass on demand."""
-from flask import Flask, render_template, jsonify, redirect, url_for, request
+import os
+import secrets as _secrets
+from datetime import timedelta
+from functools import wraps
+from flask import (Flask, render_template, render_template_string, jsonify,
+                   redirect, url_for, request, session)
 
 from common import load_config, log
 from store import (init_db, recent_mentions, stats, get_meta,
@@ -18,6 +23,77 @@ app = Flask(__name__)
 # pick up template edits without a full process restart
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.jinja_env.auto_reload = True
+
+# --- access control (for public exposure, e.g. via Cloudflare Tunnel) ----------
+# A passcode gate turns ON automatically whenever dashboard.access_passcode (or the
+# DASH_PASSCODE env var) is set. With no passcode set, the dashboard stays open
+# (local-only use). The session cookie is signed with a persistent secret_key.
+_cfg_boot = load_config()
+app.secret_key = (_cfg_boot.get("dashboard", {}).get("secret_key")
+                  or os.environ.get("DASH_SECRET") or _secrets.token_hex(32))
+app.permanent_session_lifetime = timedelta(days=7)
+
+
+def _passcode():
+    cfg = load_config()
+    return os.environ.get("DASH_PASSCODE") or cfg.get("dashboard", {}).get("access_passcode") or ""
+
+
+_OPEN_PATHS = {"/login", "/logout", "/healthz"}
+
+
+@app.before_request
+def _auth_gate():
+    if not _passcode():
+        return  # no passcode configured -> open (local use)
+    p = request.path or "/"
+    if p in _OPEN_PATHS or p.startswith("/static"):
+        return
+    if session.get("authed"):
+        return
+    if p.startswith("/api") or request.headers.get("Accept", "").startswith("application/json"):
+        return jsonify({"error": "unauthorized"}), 401
+    return redirect(url_for("login", next=p))
+
+
+_LOGIN_HTML = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Recykal · Social Listening</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#faf8f2;color:#111;
+display:flex;min-height:100vh;align-items:center;justify-content:center}.card{background:#fff;border:1px solid #e7e2d6;
+border-radius:18px;padding:34px 30px;width:340px;box-shadow:0 10px 40px rgba(0,0,0,.06)}h1{font-size:19px;margin:0 0 4px;
+font-weight:700}.sub{color:#6b665a;font-size:13px;margin:0 0 20px}label{font-size:12px;color:#6b665a;font-weight:600}
+input{width:100%;margin-top:6px;padding:11px 13px;border:1px solid #d9d3c6;border-radius:10px;font-family:inherit;font-size:14px}
+button{width:100%;margin-top:16px;padding:11px;background:#111;color:#fff;border:0;border-radius:10px;font-weight:600;
+font-size:14px;cursor:pointer;font-family:inherit}.err{color:#c0392b;font-size:12.5px;margin-top:10px}.dot{color:#1a7f46}</style>
+</head><body><form class="card" method="post">
+<h1>Recykal <span class="dot">·</span> Social Listening</h1><p class="sub">Enter the team passcode to continue.</p>
+<label>Passcode</label><input type="password" name="passcode" autofocus autocomplete="current-password">
+<button type="submit">Sign in</button>{% if error %}<div class="err">{{ error }}</div>{% endif %}</form></body></html>"""
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    error = ""
+    if request.method == "POST":
+        if request.form.get("passcode") and request.form.get("passcode") == _passcode():
+            session["authed"] = True
+            session.permanent = True
+            nxt = request.args.get("next")
+            return redirect(nxt if nxt and nxt.startswith("/") else url_for("index"))
+        error = "Incorrect passcode."
+    return render_template_string(_LOGIN_HTML, error=error)
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
+
+
+@app.route("/healthz")
+def healthz():
+    return "ok", 200
 
 
 def _maybe_start_poller():
