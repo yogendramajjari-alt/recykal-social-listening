@@ -147,6 +147,23 @@
       .main{padding:22px 16px 50px}
       .top h1{font-size:23px}
     }
+
+    /* ---------- reply assist ---------- */
+    .reply{margin-top:13px;padding-top:13px;border-top:1px solid var(--line-soft)}
+    .reply-toggle{font-family:inherit;cursor:pointer;font-weight:600;font-size:12.5px;color:#17130a;
+      background:var(--accent);border:0;padding:7px 15px;border-radius:20px;display:inline-flex;align-items:center;gap:6px}
+    .reply-toggle:hover{filter:brightness(1.08)}
+    .reply-box{display:none;margin-top:12px}
+    .reply-box.open{display:block}
+    .reply-tpl{font-family:inherit;font-size:12.5px;padding:7px 11px;border:1px solid var(--line);
+      border-radius:9px;background:var(--card);color:var(--ink);margin-bottom:8px;max-width:340px}
+    .reply-text{width:100%;font-family:inherit;font-size:13.5px;line-height:1.55;padding:11px 13px;
+      border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);resize:vertical}
+    .reply-actions{display:flex;align-items:center;gap:12px;margin-top:9px;flex-wrap:wrap}
+    .reply-copy{font-family:inherit;cursor:pointer;font-weight:600;font-size:12.5px;color:#17130a;
+      background:var(--btn);border:0;padding:8px 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px}
+    .reply-copy:hover{filter:brightness(1.08)}
+    .reply-hint{font-size:12px;color:var(--ok);font-weight:600}
   </style>
   <link rel="stylesheet" href="static/premium.css">
 </head>
@@ -308,16 +325,16 @@
         <span class="sentpill sp-p1">🔴 P1 0</span>
         <span class="sentpill sp-p2">🟠 P2 0</span>
         <span class="sentpill sp-p3">🟡 P3 1</span>
-        <span class="sentpill sp-p4">🟢 P4 5</span>
+        <span class="sentpill sp-p4">🟢 P4 6</span>
       </div>
 
       <!-- SENTIMENT breakdown (AI) -->
       <div class="sentrow">
         <span class="sentlab">🧠 AI sentiment:</span>
-        <span class="sentpill sp-pos">🟢 Positive 4</span>
+        <span class="sentpill sp-pos">🟢 Positive 5</span>
         <span class="sentpill sp-neu">⚪ Neutral 2</span>
         <span class="sentpill sp-neg">🔴 Negative 0</span>
-        <span class="sentpill sp-unr">Unrated 1</span>
+        
       </div>
 
       <!-- ANALYTICS: calendar + day-wise -->
@@ -842,11 +859,28 @@ FACT CHECK (checked on web, Dec 2026):
 - $23M bridge round, June 2026 ($17.6M primary, $5.4M secondary); uses: technology, Deposit Return System, international expansion. (Saur Energy, IAMRenew, StartupResearcher)
 - 650+ brands and 30,00,000+ MT channelised: Recykal&#39;s own EPR page. 5,000+ aggregators/service providers: company statements.
 - Abhay Deshpande: co-founder and CEO (Business Connect India).</div>
-            <div class="why">🧠 The user is sharing a business breakdown and educational summary about Recykal&#39;s recent financial and investment milestones on Instagram.</div>
+            <div class="why">🧠 The post discusses Recykal&#39;s recent financial growth, funding, and Sachin Tendulkar&#39;s investment to educate entrepreneurs about the waste management sector.</div>
             
             <div class="links">
               <a href="https://www.instagram.com/reel/Dgv_VFlSzps/" target="_blank">↗ Open original</a>
               <a href="https://www.instagram.com/reel/Dgv_VFlSzps/" target="_blank">View profile</a>
+            </div>
+            
+            
+            <div class="reply">
+              <button type="button" class="reply-toggle" data-i="0">💬 Reply</button>
+              <div class="reply-box" id="rb0">
+                
+                <select class="reply-tpl" data-i="0" title="Pick a response-bank reply">
+                  <option value="Thank you so much, there! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️">Thank you (Appreciation / positive)</option><option value="Really appreciate the kind words, there! 💚 If you&#39;d like to keep up with what we&#39;re building in the circular economy, do follow along here — we share impact stories and updates every week.">Thanks + invite to follow (Appreciation / positive)</option><option value="Thank you for sharing this, there! Amplifying the circular-economy message helps more businesses recycle responsibly. Grateful for your support. ♻️">Thanks for amplifying (Appreciation / positive)</option>
+                </select>
+                
+                <textarea class="reply-text" id="rt0" rows="3">Thank you so much, there! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️</textarea>
+                <div class="reply-actions">
+                  <button type="button" class="reply-copy" data-i="0" data-link="https://www.instagram.com/reel/Dgv_VFlSzps/">📋 Copy &amp; open post</button>
+                  <span class="reply-hint" id="rh0"></span>
+                </div>
+              </div>
             </div>
             
           </div>
@@ -870,8 +904,10 @@ FACT CHECK (checked on web, Dec 2026):
               Mentioned in a post
               
             </span>
-            
-            
+            <span class="prio prio-P4">P4 · general</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
             <div class="text">Sachin Tendulkar&#39;s Next Big Play Is in Technology! 
 
 The cricket legend is strengthening his presence in India&#39;s startup and technology ecosystem.
@@ -889,11 +925,28 @@ THE BIG PICTURE: The opportunities of tomorrow are not limited to traditional in
 Can Indian technology companies become global leaders?
 
 #sachintendulkar #JetSynthesys #Recykal #Hitwicket #TechnologyInvestments #Gaming #Sustainability #TheGrowthReporter</div>
-            
+            <div class="why">🧠 The post mentions Recykal as an example of Sachin Tendulkar&#39;s technology investments in sustainability and the circular economy.</div>
             
             <div class="links">
               <a href="https://www.instagram.com/p/Dgu26aHxdSn/" target="_blank">↗ Open original</a>
               <a href="https://www.instagram.com/p/Dgu26aHxdSn/" target="_blank">View profile</a>
+            </div>
+            
+            
+            <div class="reply">
+              <button type="button" class="reply-toggle" data-i="1">💬 Reply</button>
+              <div class="reply-box" id="rb1">
+                
+                <select class="reply-tpl" data-i="1" title="Pick a response-bank reply">
+                  <option value="Thank you so much, there! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️">Thank you (Appreciation / positive)</option><option value="Really appreciate the kind words, there! 💚 If you&#39;d like to keep up with what we&#39;re building in the circular economy, do follow along here — we share impact stories and updates every week.">Thanks + invite to follow (Appreciation / positive)</option><option value="Thank you for sharing this, there! Amplifying the circular-economy message helps more businesses recycle responsibly. Grateful for your support. ♻️">Thanks for amplifying (Appreciation / positive)</option>
+                </select>
+                
+                <textarea class="reply-text" id="rt1" rows="3">Thank you so much, there! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️</textarea>
+                <div class="reply-actions">
+                  <button type="button" class="reply-copy" data-i="1" data-link="https://www.instagram.com/p/Dgu26aHxdSn/">📋 Copy &amp; open post</button>
+                  <span class="reply-hint" id="rh1"></span>
+                </div>
+              </div>
             </div>
             
           </div>
@@ -931,6 +984,23 @@ Sachin Tendulkar&#39;s New Innings Against Plastic Pollution! ♻️ #SachinTend
               <a href="https://www.youtube.com/channel/UC60U1OtwT9Y6Buecc6P0L5g" target="_blank">View profile</a>
             </div>
             
+            
+            <div class="reply">
+              <button type="button" class="reply-toggle" data-i="2">💬 Reply</button>
+              <div class="reply-box" id="rb2">
+                
+                <select class="reply-tpl" data-i="2" title="Pick a response-bank reply">
+                  <option value="Thank you so much, iDream Media! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️">Thank you (Appreciation / positive)</option><option value="Really appreciate the kind words, iDream Media! 💚 If you&#39;d like to keep up with what we&#39;re building in the circular economy, do follow along here — we share impact stories and updates every week.">Thanks + invite to follow (Appreciation / positive)</option><option value="Thank you for sharing this, iDream Media! Amplifying the circular-economy message helps more businesses recycle responsibly. Grateful for your support. ♻️">Thanks for amplifying (Appreciation / positive)</option>
+                </select>
+                
+                <textarea class="reply-text" id="rt2" rows="3">Thank you so much, iDream Media! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️</textarea>
+                <div class="reply-actions">
+                  <button type="button" class="reply-copy" data-i="2" data-link="https://www.youtube.com/watch?v=KOGqEDB2xLA">📋 Copy &amp; open post</button>
+                  <span class="reply-hint" id="rh2"></span>
+                </div>
+              </div>
+            </div>
+            
           </div>
         </div>
         
@@ -959,11 +1029,28 @@ Sachin Tendulkar&#39;s New Innings Against Plastic Pollution! ♻️ #SachinTend
             <div class="text">Sachin Tendulkar&amp;#39;s big investment on sustainable business #recykal #sachintendulkar#wastemanagement
 
 What if waste could become wealth? ♻️ Sachin Tendulkar backs Recykal , showing how technology and sustainability can ...</div>
-            <div class="why">🧠 The user is discussing Sachin Tendulkar&#39;s investment in Recykal and highlighting its sustainable waste management mission.</div>
+            <div class="why">🧠 The user is discussing Sachin Tendulkar&#39;s investment in Recykal and its impact on sustainable business and waste management.</div>
             
             <div class="links">
               <a href="https://www.youtube.com/watch?v=QNgkFflSb_M" target="_blank">↗ Open original</a>
               <a href="https://www.youtube.com/channel/UC-f4kvpZ29shpycuIJFgFDQ" target="_blank">View profile</a>
+            </div>
+            
+            
+            <div class="reply">
+              <button type="button" class="reply-toggle" data-i="3">💬 Reply</button>
+              <div class="reply-box" id="rb3">
+                
+                <select class="reply-tpl" data-i="3" title="Pick a response-bank reply">
+                  <option value="Thank you so much, The Business Decode! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️">Thank you (Appreciation / positive)</option><option value="Really appreciate the kind words, The Business Decode! 💚 If you&#39;d like to keep up with what we&#39;re building in the circular economy, do follow along here — we share impact stories and updates every week.">Thanks + invite to follow (Appreciation / positive)</option><option value="Thank you for sharing this, The Business Decode! Amplifying the circular-economy message helps more businesses recycle responsibly. Grateful for your support. ♻️">Thanks for amplifying (Appreciation / positive)</option>
+                </select>
+                
+                <textarea class="reply-text" id="rt3" rows="3">Thank you so much, The Business Decode! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️</textarea>
+                <div class="reply-actions">
+                  <button type="button" class="reply-copy" data-i="3" data-link="https://www.youtube.com/watch?v=QNgkFflSb_M">📋 Copy &amp; open post</button>
+                  <span class="reply-hint" id="rh3"></span>
+                </div>
+              </div>
             </div>
             
           </div>
@@ -987,18 +1074,35 @@ What if waste could become wealth? ♻️ Sachin Tendulkar backs Recykal , showi
               Mentioned in a post
               
             </span>
-            <span class="prio prio-P3">P3 · business</span>
+            <span class="prio prio-P3">P3 · media</span>
             <span class="sent sent-neutral">
               ⚪ Neutral
             </span>
             <div class="text">SachinTendulkar Investment | హైదరాబాద్ Recycle సంస్థలో సచిన్ పెట్టుబడి | Strategic Investment | YKTV
 
 YK TV Network brings you fast, factual, and unbiased journalism from Andhra Pradesh, Telangana, and across India. We report ...</div>
-            <div class="why">🧠 The video discusses a strategic investment by Sachin Tendulkar in a Hyderabad-based recycling company, which refers to Recykal.</div>
+            <div class="why">🧠 The video discusses Sachin Tendulkar&#39;s strategic investment in Recykal, a prominent Indian circular-economy platform.</div>
             
             <div class="links">
               <a href="https://www.youtube.com/watch?v=0Fyu8zvroMs" target="_blank">↗ Open original</a>
               <a href="https://www.youtube.com/channel/UCWal-RiRDJpvvK1_nDvwRaw" target="_blank">View profile</a>
+            </div>
+            
+            
+            <div class="reply">
+              <button type="button" class="reply-toggle" data-i="4">💬 Reply</button>
+              <div class="reply-box" id="rb4">
+                
+                <select class="reply-tpl" data-i="4" title="Pick a response-bank reply">
+                  <option value="Hi YK Tv Network, thanks for reaching out! We&#39;d be happy to help. Could you share a little more about what you&#39;re looking for? You can also write to us at connect@recykal.com and our team will get back to you quickly.">General info (Query / information request)</option><option value="Great question, YK Tv Network! Recykal connects waste generators, recyclers and brands on one digital platform — covering EPR compliance, scrap trading and recycling traceability. Happy to walk you through the part that&#39;s relevant to you; just let us know.">How it works (Query / information request)</option><option value="Thanks for your interest, YK Tv Network! So we can help you properly, we&#39;ve dropped you a DM — or feel free to message us directly and we&#39;ll take it from there. 📩">Move to DM (Query / information request)</option>
+                </select>
+                
+                <textarea class="reply-text" id="rt4" rows="3">Hi YK Tv Network, thanks for reaching out! We&#39;d be happy to help. Could you share a little more about what you&#39;re looking for? You can also write to us at connect@recykal.com and our team will get back to you quickly.</textarea>
+                <div class="reply-actions">
+                  <button type="button" class="reply-copy" data-i="4" data-link="https://www.youtube.com/watch?v=0Fyu8zvroMs">📋 Copy &amp; open post</button>
+                  <span class="reply-hint" id="rh4"></span>
+                </div>
+              </div>
             </div>
             
           </div>
@@ -1029,11 +1133,28 @@ YK TV Network brings you fast, factual, and unbiased journalism from Andhra Prad
             <div class="text">Sachin Tendulkar&amp;#39;s BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07
 
 Sachin Tendulkar&#39;s BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07 Sachin tendulkar (The God ...</div>
-            <div class="why">🧠 The video discusses Sachin Tendulkar making a business investment in the recycling company Recykal.</div>
+            <div class="why">🧠 The video discusses Sachin Tendulkar making a business investment in the recycling platform Recykal.</div>
             
             <div class="links">
               <a href="https://www.youtube.com/watch?v=OAo8NY1ydgc" target="_blank">↗ Open original</a>
               <a href="https://www.youtube.com/channel/UC_wZh8_HpA5JtEe79U6TdAg" target="_blank">View profile</a>
+            </div>
+            
+            
+            <div class="reply">
+              <button type="button" class="reply-toggle" data-i="5">💬 Reply</button>
+              <div class="reply-box" id="rb5">
+                
+                <select class="reply-tpl" data-i="5" title="Pick a response-bank reply">
+                  <option value="Hi All Star Sports 07, thank you for your interest in partnering with Recykal! We&#39;d love to explore this. Our team will reach out shortly — or you can share your details at connect@recykal.com and we&#39;ll fast-track it. 🤝">Partnership enquiry (Business / partnership lead)</option><option value="Hi All Star Sports 07, happy to help with your EPR/compliance needs. Recykal manages end-to-end EPR fulfilment with full traceability. We&#39;ve noted your query and someone from our team will connect with you — meanwhile, connect@recykal.com reaches us directly.">EPR / compliance enquiry (Business / partnership lead)</option><option value="Hi All Star Sports 07, thanks for reaching out! Whether you generate scrap or recycle it, we can get you onboarded on our marketplace. We&#39;ll DM you the next steps — or write to connect@recykal.com and we&#39;ll help you set up.">Sell scrap / recycler onboarding (Business / partnership lead)</option>
+                </select>
+                
+                <textarea class="reply-text" id="rt5" rows="3">Hi All Star Sports 07, thank you for your interest in partnering with Recykal! We&#39;d love to explore this. Our team will reach out shortly — or you can share your details at connect@recykal.com and we&#39;ll fast-track it. 🤝</textarea>
+                <div class="reply-actions">
+                  <button type="button" class="reply-copy" data-i="5" data-link="https://www.youtube.com/watch?v=OAo8NY1ydgc">📋 Copy &amp; open post</button>
+                  <span class="reply-hint" id="rh5"></span>
+                </div>
+              </div>
             </div>
             
           </div>
@@ -1064,11 +1185,28 @@ Sachin Tendulkar&#39;s BIG Business Move! New Investment in Recykal | Cricket Ne
             <div class="text">రీసైకల్ సంస్థతో క్రికెట్ దిగ్గజం సచిన్ భాగస్వామ్యం! | Sachin Tendulkar Partners with Recykal
 
 రీసైకల్ సంస్థతో క్రికెట్ దిగ్గజం సచిన్ భాగస్వామ్యం! | Cricket Legend Sachin ...</div>
-            <div class="why">🧠 The news video discusses cricket legend Sachin Tendulkar partnering with Recykal, which directly relates to the Indian circular-economy platform.</div>
+            <div class="why">🧠 The video discusses cricket legend Sachin Tendulkar partnering with Recykal, which is directly about the company.</div>
             
             <div class="links">
               <a href="https://www.youtube.com/watch?v=ZwdB0BJvx5E" target="_blank">↗ Open original</a>
               <a href="https://www.youtube.com/channel/UCNZOrs1QBt8cJnv9ud96qRA" target="_blank">View profile</a>
+            </div>
+            
+            
+            <div class="reply">
+              <button type="button" class="reply-toggle" data-i="6">💬 Reply</button>
+              <div class="reply-box" id="rb6">
+                
+                <select class="reply-tpl" data-i="6" title="Pick a response-bank reply">
+                  <option value="Thank you so much, hmtv Telugu News! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️">Thank you (Appreciation / positive)</option><option value="Really appreciate the kind words, hmtv Telugu News! 💚 If you&#39;d like to keep up with what we&#39;re building in the circular economy, do follow along here — we share impact stories and updates every week.">Thanks + invite to follow (Appreciation / positive)</option><option value="Thank you for sharing this, hmtv Telugu News! Amplifying the circular-economy message helps more businesses recycle responsibly. Grateful for your support. ♻️">Thanks for amplifying (Appreciation / positive)</option>
+                </select>
+                
+                <textarea class="reply-text" id="rt6" rows="3">Thank you so much, hmtv Telugu News! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️</textarea>
+                <div class="reply-actions">
+                  <button type="button" class="reply-copy" data-i="6" data-link="https://www.youtube.com/watch?v=ZwdB0BJvx5E">📋 Copy &amp; open post</button>
+                  <span class="reply-hint" id="rh6"></span>
+                </div>
+              </div>
             </div>
             
           </div>
@@ -1081,6 +1219,27 @@ Sachin Tendulkar&#39;s BIG Business Move! New Investment in Recykal | Cricket Ne
 
   <script>
     setTimeout(function(){ void 0; }, 90000);
+
+    // Reply assist: toggle the box, swap template, copy the reply + open the real post.
+    document.addEventListener('click', function(e){
+      var tog = e.target.closest('.reply-toggle');
+      if (tog){ document.getElementById('rb'+tog.dataset.i).classList.toggle('open'); return; }
+      var cp = e.target.closest('.reply-copy');
+      if (cp){
+        var ta = document.getElementById('rt'+cp.dataset.i);
+        var hint = document.getElementById('rh'+cp.dataset.i);
+        var ok = function(){ if(hint) hint.textContent = 'Copied ✓ — paste it in the post'; };
+        var fallback = function(){ try{ ta.focus(); ta.select(); document.execCommand('copy'); }catch(err){} ok(); };
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(ta.value).then(ok, fallback);
+        } else { fallback(); }
+        if (cp.dataset.link){ window.open(cp.dataset.link, '_blank', 'noopener'); }
+      }
+    });
+    document.addEventListener('change', function(e){
+      var sel = e.target.closest('.reply-tpl');
+      if (sel){ document.getElementById('rt'+sel.dataset.i).value = sel.value; }
+    });
   </script>
 <div style="position:fixed;bottom:14px;right:14px;z-index:9999;background:#2e2a22;color:#f7f1e6;font:600 12px Poppins,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only snapshot · live actions run in the app</div></body>
 </html>

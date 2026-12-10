@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T12:39:26+00:00",
+  "generated_at": "2026-12-10T12:58:27+00:00",
   "followers": {
-    "instagram": 29687,
+    "instagram": 29689,
     "youtube": 138000,
     "facebook": 2686,
     "linkedin": 0
@@ -14,13 +14,11 @@
     },
     "by_sentiment": {
       "neutral": 2,
-      "positive": 4,
-      "unrated": 1
+      "positive": 5
     },
     "by_priority": {
-      "?": 1,
       "P3": 1,
-      "P4": 5
+      "P4": 6
     }
   },
   "new_today": {
@@ -45,8 +43,8 @@
       "source": "instagram",
       "actor_name": "Instagram · #Recykal",
       "text": "Sachin Tendulkar's Next Big Play Is in Technology! \n\nThe cricket legend is strengthening his presence in India's startup and technology ecosystem.\n\nHis investment journey includes:\n\n JetSynthesys – Digital entertainment, gaming and technology. Sachin is expected to increase his total investment to approximately $5 million, according to company chairman Rajan Navani.\n\nMetasports Interactive – The company behind the cricket strategy game Hitwicket.\n\nRecycle – A technology platform focused on recycling and the circular economy.\n\nTHE BIG PICTURE: The opportunities of tomorrow are not limited to traditional industries. Technology and sustainability are creating entirely new business possibilities.\n\nCan Indian technology companies become global leaders?\n\n#sachintendulkar #JetSynthesys #Recykal #Hitwicket #TechnologyInvestments #Gaming #Sustainability #TheGrowthReporter",
-      "sentiment": null,
-      "priority": null,
+      "sentiment": "positive",
+      "priority": "P4",
       "occurred_at": "2026-12-09T15:04:15+0000",
       "permalink": "https://www.instagram.com/p/Dgu26aHxdSn/"
     },
