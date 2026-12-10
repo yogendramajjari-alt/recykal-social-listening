@@ -1,33 +1,55 @@
 {
-  "generated_at": "2026-12-10T12:29:14+00:00",
+  "generated_at": "2026-12-10T12:39:26+00:00",
   "followers": {
-    "instagram": 29686,
+    "instagram": 29687,
     "youtube": 138000,
     "facebook": 2686,
     "linkedin": 0
   },
   "stats": {
-    "total": 5,
+    "total": 7,
     "by_source": {
-      "youtube": 5
+      "youtube": 5,
+      "instagram": 2
     },
     "by_sentiment": {
-      "neutral": 1,
-      "positive": 4
+      "neutral": 2,
+      "positive": 4,
+      "unrated": 1
     },
     "by_priority": {
+      "?": 1,
       "P3": 1,
-      "P4": 4
+      "P4": 5
     }
   },
   "new_today": {
-    "total": 5,
+    "total": 7,
     "by_source": {
+      "instagram": 2,
       "youtube": 5
     },
     "date": "2026-12-10"
   },
   "mentions": [
+    {
+      "source": "instagram",
+      "actor_name": "Instagram · #Recykal",
+      "text": "A cricket legend backed a Hyderabad waste company. Recykal reported about ₹1,498 crore gross revenue in FY26 (up 53%), closed a $23M bridge round in June 2026, and added Sachin Tendulkar as a strategic investor on 12 Nov 2026. Gross revenue, not profit. What recycling entrepreneurs can learn from it, in 90 seconds. We're also building in waste management and recycling: recyclers, business owners, entrepreneurs, investors, DM me.\n#Recykal #WasteManagement #Hyderabad #CircularEconomy #StartupIndia\n\nFACT CHECK (checked on web, Dec 2026):\n- Sachin Tendulkar joined as strategic investor, announced 12 Nov 2026, extending the $23M bridge round; amount and valuation undisclosed. (Entrepreneur India, MediaNews4U, Business Connect India)\n- FY26 gross revenue Rs 1,498 crore, +53.2% over Rs 978 crore in FY25; company press release, June 2026. (Indianweb2, Lapaas)\n- $23M bridge round, June 2026 ($17.6M primary, $5.4M secondary); uses: technology, Deposit Return System, international expansion. (Saur Energy, IAMRenew, StartupResearcher)\n- 650+ brands and 30,00,000+ MT channelised: Recykal's own EPR page. 5,000+ aggregators/service providers: company statements.\n- Abhay Deshpande: co-founder and CEO (Business Connect India).",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-10T01:38:29+0000",
+      "permalink": "https://www.instagram.com/reel/Dgv_VFlSzps/"
+    },
+    {
+      "source": "instagram",
+      "actor_name": "Instagram · #Recykal",
+      "text": "Sachin Tendulkar's Next Big Play Is in Technology! \n\nThe cricket legend is strengthening his presence in India's startup and technology ecosystem.\n\nHis investment journey includes:\n\n JetSynthesys – Digital entertainment, gaming and technology. Sachin is expected to increase his total investment to approximately $5 million, according to company chairman Rajan Navani.\n\nMetasports Interactive – The company behind the cricket strategy game Hitwicket.\n\nRecycle – A technology platform focused on recycling and the circular economy.\n\nTHE BIG PICTURE: The opportunities of tomorrow are not limited to traditional industries. Technology and sustainability are creating entirely new business possibilities.\n\nCan Indian technology companies become global leaders?\n\n#sachintendulkar #JetSynthesys #Recykal #Hitwicket #TechnologyInvestments #Gaming #Sustainability #TheGrowthReporter",
+      "sentiment": null,
+      "priority": null,
+      "occurred_at": "2026-12-09T15:04:15+0000",
+      "permalink": "https://www.instagram.com/p/Dgu26aHxdSn/"
+    },
     {
       "source": "youtube",
       "actor_name": "iDream Media",
@@ -59,7 +81,7 @@
       "source": "youtube",
       "actor_name": "All Star Sports 07",
       "text": "Sachin Tendulkar&#39;s BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07\n\nSachin Tendulkar's BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07 Sachin tendulkar (The God ...",
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "priority": "P4",
       "occurred_at": "2026-11-13T12:57:16Z",
       "permalink": "https://www.youtube.com/watch?v=OAo8NY1ydgc"
