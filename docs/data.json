@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T12:02:16+00:00",
+  "generated_at": "2026-12-10T12:06:00+00:00",
   "followers": {
-    "instagram": 29685,
+    "instagram": 29686,
     "youtube": 138000,
     "facebook": 2686,
     "linkedin": 0
@@ -13,11 +13,13 @@
       "youtube": 4
     },
     "by_sentiment": {
-      "neutral": 10,
-      "positive": 15
+      "neutral": 6,
+      "positive": 10,
+      "unrated": 9
     },
     "by_priority": {
-      "P4": 25
+      "?": 9,
+      "P4": 16
     }
   },
   "new_today": {
@@ -69,7 +71,7 @@
       "source": "instagram",
       "actor_name": "recykaldotcom",
       "text": "The Full episode is now LIVE on YouTube! Don’t miss it!",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "priority": "P4",
       "occurred_at": "2024-08-23T12:40:15+0000",
       "permalink": "https://www.instagram.com/reel/C_A0QaAOR9X/"
@@ -159,8 +161,8 @@
       "source": "instagram",
       "actor_name": "manasapamar",
       "text": "👯👯\nRecykal 7th Anniversary\n#recykal7thanniversary #recykal #teamrecykal",
-      "sentiment": "positive",
-      "priority": "P4",
+      "sentiment": null,
+      "priority": null,
       "occurred_at": "2022-11-29T13:29:44+0000",
       "permalink": "https://www.instagram.com/p/Cli-xWyKTtE/"
     },
@@ -168,8 +170,8 @@
       "source": "instagram",
       "actor_name": "manasapamar",
       "text": "A Memorable Day 😃\nRecykal 7th Anniversary\n#recykal7thanniversary #teamrecykal#recykal",
-      "sentiment": "positive",
-      "priority": "P4",
+      "sentiment": null,
+      "priority": null,
       "occurred_at": "2022-11-29T13:20:46+0000",
       "permalink": "https://www.instagram.com/p/Cli9vtxKOfi/"
     },
@@ -177,8 +179,8 @@
       "source": "instagram",
       "actor_name": "manasapamar",
       "text": "Love you Zindagiii ......🥰💃\n#recykal #teamrecykal #recykal7thanniversary#beautifulladies#instareels #instapost",
-      "sentiment": "positive",
-      "priority": "P4",
+      "sentiment": null,
+      "priority": null,
       "occurred_at": "2022-11-27T03:42:40+0000",
       "permalink": "https://www.instagram.com/reel/Clcxm11pTRd/"
     },
@@ -186,8 +188,8 @@
       "source": "instagram",
       "actor_name": "zaidan_akbar",
       "text": "The place where fairy tales comes to life. \n\nThe time where you no longer know whether this is a dream or reality.\n\n#B20 #G20 #indonesia",
-      "sentiment": "positive",
-      "priority": "P4",
+      "sentiment": null,
+      "priority": null,
       "occurred_at": "2022-11-15T05:36:35+0000",
       "permalink": "https://www.instagram.com/p/Ck-FfpzydcX/"
     },
@@ -195,8 +197,8 @@
       "source": "instagram",
       "actor_name": "samssocialmediaclub",
       "text": "~\n🇮🇳🇮🇳 THE BEST SOCIAL MEDIA JOBS TODAY INDIA! 🇮🇳🇮🇳 \n\nSee a job you like?! Don’t forget to save the post so you don’t lose it! ☺️\n\nAll these jobs and more are listed on our website, link in the bio! 👊",
-      "sentiment": "neutral",
-      "priority": "P4",
+      "sentiment": null,
+      "priority": null,
       "occurred_at": "2022-11-11T07:37:46+0000",
       "permalink": "https://www.instagram.com/p/Ck0ALwlMV_z/"
     },
@@ -213,8 +215,8 @@
       "source": "instagram",
       "actor_name": "upplasticathon2022",
       "text": "Get ready for the Pitching Session on 17th October 2022 from 10.30am to 1.30pm IST. All the best to all the shortlisted participants.\n\nThe Jury Members for Theme 1 (Redefine Packaging) are:\n1) Mr. Ashish Tiwari (IFS, Secretary, DoEF&CC, Government of UP)\n2) Mr. Lalit Sharma (Technical Expert, (GIZ) GmbH)\n3) Mr. Nikhil Mahajan (VP, Sales and Marketing, Empowera Technorganics)\n4) Mr. Karan Mehta (Principal, Peak Ventures Partner)\n\nThe Jury Members for Theme 2 (Sustainable Plastic Management) are:\n1) Mr. Mahendra Tanwar (IAS, Vice Chairman, Gorakhpur Development Authority)\n2) Mr. Vivek Jaisree Mohandas (Technical Expert, (GIZ) GmbH)\n3) Mr. Saurabh Shah (Managing Director, Landbell GreenForest Solutions)\n4) Mr. Matteo Chiampo (Director of Operations, SecondMuse)\n\n#upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement\n\nGovernment of Uttar Pradesh  UP CLIMATE CHANGE AUTHORITY MoEF&CC GIZ India German Federal Ministry for the Environment, Nature Conservation and Nuclear Safety (BMU) SUP Free UP Environmental Management Centre Pvt Ltd",
-      "sentiment": "neutral",
-      "priority": "P4",
+      "sentiment": null,
+      "priority": null,
       "occurred_at": "2022-10-16T20:23:57+0000",
       "permalink": "https://www.instagram.com/p/CjybMq6LEf2/"
     },
@@ -222,8 +224,8 @@
       "source": "instagram",
       "actor_name": "nasscomdeeptech",
       "text": "“At recykal_com we are accelerating sustainability through data.”\n\nThe inspiring Anirudha Jalan discusses more Recykal Foundation, our premier STARTUP SHOWCASE at the #NPC2022 Virtual Summit.\n\n#NPC2022 #IndiaProductified #WorldClassFromIndia #productconclave",
-      "sentiment": "positive",
-      "priority": "P4",
+      "sentiment": null,
+      "priority": null,
       "occurred_at": "2022-10-14T11:16:00+0000",
       "permalink": "https://www.instagram.com/p/CjsS5lMjNHs/"
     },
@@ -231,8 +233,8 @@
       "source": "instagram",
       "actor_name": "upplasticathon2022",
       "text": "Congratulations to the Top 10 shortlisted applicants under Theme 2- Sustainable Plastic Management: Development of decentralized and sustainable plastic waste management and monitoring system.\nWe wish you all the very best for the upcoming Pitching Session on 17th October 2022!\n\n#upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement\n\nGovernment of Uttar Pradesh UP CLIMATE CHANGE AUTHORITY MoEF&CC GIZ India German Federal Ministry for the Environment, Nature Conservation and Nuclear Safety (BMU) SUP Free UP Environmental Management Centre Pvt Ltd",
-      "sentiment": "neutral",
-      "priority": "P4",
+      "sentiment": null,
+      "priority": null,
       "occurred_at": "2022-10-13T11:49:34+0000",
       "permalink": "https://www.instagram.com/p/Cjpx8l4sGr1/"
     },
@@ -240,8 +242,8 @@
       "source": "instagram",
       "actor_name": "mrsbottleand_brush",
       "text": "Newspaper doll..,.....\n.\n.\n.\n.\n.\n.\ncraft#bestoutofwaste #newspaperart #newspapercraft #recycle #reuse #recyclereducereuse #homedecore #decoration #instacrafts #instagood #indianartist #indiancraft #instapic #instagood #instaartwork #instacrafts #basket #pink #reduce #reducewaste #workfromhome #beauty #happiness #pearl #instagramers #instagram #artforsalebyartist",
-      "sentiment": "positive",
-      "priority": "P4",
+      "sentiment": null,
+      "priority": null,
       "occurred_at": "2022-09-21T06:54:11+0000",
       "permalink": "https://www.instagram.com/p/Ciwmp4YMRxC/"
     },
