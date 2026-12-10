@@ -129,6 +129,16 @@ def index():
     init_db()
     source = request.args.get("source") or None
     mentions = recent_mentions(300, source=source)
+    # attach response-bank reply suggestions to each mention (for the Reply button).
+    # Use the actor's name only when it's a real handle (not a placeholder like
+    # "Instagram · #Recykal"), otherwise the reply greets with a neutral "there".
+    _placeholders = ("YouTube channel", "Instagram user", "Facebook user",
+                     "Someone", "Someone on LinkedIn", "LinkedIn member")
+    for m in mentions:
+        a = (m.get("actor_name") or "").strip()
+        name = None if (not a or a.startswith("Instagram · #") or a in _placeholders) else a
+        m["suggestions"] = responses_mod.for_case(
+            category=m.get("category"), sentiment=m.get("sentiment"), name=name)
 
     sources_status = []
     for name, module in REGISTRY:

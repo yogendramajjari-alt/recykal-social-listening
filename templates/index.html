@@ -147,6 +147,23 @@
       .main{padding:22px 16px 50px}
       .top h1{font-size:23px}
     }
+
+    /* ---------- reply assist ---------- */
+    .reply{margin-top:13px;padding-top:13px;border-top:1px solid var(--line-soft)}
+    .reply-toggle{font-family:inherit;cursor:pointer;font-weight:600;font-size:12.5px;color:#17130a;
+      background:var(--accent);border:0;padding:7px 15px;border-radius:20px;display:inline-flex;align-items:center;gap:6px}
+    .reply-toggle:hover{filter:brightness(1.08)}
+    .reply-box{display:none;margin-top:12px}
+    .reply-box.open{display:block}
+    .reply-tpl{font-family:inherit;font-size:12.5px;padding:7px 11px;border:1px solid var(--line);
+      border-radius:9px;background:var(--card);color:var(--ink);margin-bottom:8px;max-width:340px}
+    .reply-text{width:100%;font-family:inherit;font-size:13.5px;line-height:1.55;padding:11px 13px;
+      border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);resize:vertical}
+    .reply-actions{display:flex;align-items:center;gap:12px;margin-top:9px;flex-wrap:wrap}
+    .reply-copy{font-family:inherit;cursor:pointer;font-weight:600;font-size:12.5px;color:#17130a;
+      background:var(--btn);border:0;padding:8px 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px}
+    .reply-copy:hover{filter:brightness(1.08)}
+    .reply-hint{font-size:12px;color:var(--ok);font-weight:600}
   </style>
   <link rel="stylesheet" href="/static/premium.css">
 </head>
@@ -348,6 +365,23 @@
               {% if m.actor_url %}<a href="{{ m.actor_url }}" target="_blank">View profile</a>{% endif %}
             </div>
             {% endif %}
+            {% if m.permalink and m.suggestions %}
+            <div class="reply">
+              <button type="button" class="reply-toggle" data-i="{{ loop.index0 }}">💬 Reply</button>
+              <div class="reply-box" id="rb{{ loop.index0 }}">
+                {% if m.suggestions|length > 1 %}
+                <select class="reply-tpl" data-i="{{ loop.index0 }}" title="Pick a response-bank reply">
+                  {% for s in m.suggestions %}<option value="{{ s.text }}">{{ s.title }} ({{ s.label }})</option>{% endfor %}
+                </select>
+                {% endif %}
+                <textarea class="reply-text" id="rt{{ loop.index0 }}" rows="3">{{ m.suggestions[0].text }}</textarea>
+                <div class="reply-actions">
+                  <button type="button" class="reply-copy" data-i="{{ loop.index0 }}" data-link="{{ m.permalink }}">📋 Copy &amp; open post</button>
+                  <span class="reply-hint" id="rh{{ loop.index0 }}"></span>
+                </div>
+              </div>
+            </div>
+            {% endif %}
           </div>
         </div>
         {% endfor %}
@@ -363,6 +397,27 @@
 
   <script>
     setTimeout(function(){ location.reload(); }, 90000);
+
+    // Reply assist: toggle the box, swap template, copy the reply + open the real post.
+    document.addEventListener('click', function(e){
+      var tog = e.target.closest('.reply-toggle');
+      if (tog){ document.getElementById('rb'+tog.dataset.i).classList.toggle('open'); return; }
+      var cp = e.target.closest('.reply-copy');
+      if (cp){
+        var ta = document.getElementById('rt'+cp.dataset.i);
+        var hint = document.getElementById('rh'+cp.dataset.i);
+        var ok = function(){ if(hint) hint.textContent = 'Copied ✓ — paste it in the post'; };
+        var fallback = function(){ try{ ta.focus(); ta.select(); document.execCommand('copy'); }catch(err){} ok(); };
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(ta.value).then(ok, fallback);
+        } else { fallback(); }
+        if (cp.dataset.link){ window.open(cp.dataset.link, '_blank', 'noopener'); }
+      }
+    });
+    document.addEventListener('change', function(e){
+      var sel = e.target.closest('.reply-tpl');
+      if (sel){ document.getElementById('rt'+sel.dataset.i).value = sel.value; }
+    });
   </script>
 </body>
 </html>
