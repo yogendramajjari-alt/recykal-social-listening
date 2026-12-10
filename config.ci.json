@@ -1,0 +1,147 @@
+{
+  "linkedin": {
+    "organization_id": "13741809",
+    "organization_urn": "urn:li:organization:13741809",
+    "client_id": "864y0muwypuuyz",
+    "client_secret": "",
+    "access_token": "",
+    "refresh_token": "",
+    "token_expires_at": 0,
+    "api_version": "202410",
+    "enabled": false,
+    "mode": "api",
+    "keywords": [
+      "Recykal"
+    ]
+  },
+  "instagram": {
+    "enabled": true,
+    "ig_user_id": "17841408463598343",
+    "access_token": "",
+    "api_version": "v21.0"
+  },
+  "facebook": {
+    "enabled": true,
+    "page_id": "364934887333943",
+    "page_access_token": "",
+    "api_version": "v21.0"
+  },
+  "youtube": {
+    "enabled": true,
+    "api_key": "",
+    "channel_id": "UCFGamVylyr4Sq-gRyqUp0Mw",
+    "keywords": [
+      "Recykal"
+    ],
+    "lookback_days": 3,
+    "include_comments": false
+  },
+  "twitter": {
+    "enabled": false,
+    "_note": "X/Twitter mention tracking needs a paid API tier (~$200/mo) or a paid scraper. Off by choice.",
+    "bearer_token": "",
+    "keywords": [
+      "Recykal",
+      "@recykal"
+    ]
+  },
+  "poller": {
+    "interval_seconds": 180,
+    "lookback_hours_on_first_run": 48,
+    "mock_mode": false
+  },
+  "slack": {
+    "enabled": true,
+    "webhook_url": "",
+    "channel_hint": "#social-listening",
+    "urgent_webhook": "",
+    "leads_webhook": ""
+  },
+  "email": {
+    "enabled": false,
+    "provider": "resend",
+    "resend_api_key": "",
+    "from": "LinkedIn Mentions <mentions@recykal.com>",
+    "to": [
+      "yogendra.majjari@recykal.com"
+    ],
+    "digest_mode": false
+  },
+  "ai": {
+    "enabled": true,
+    "gemini_api_key": "",
+    "model": "gemini-flash-lite-latest"
+  },
+  "digest": {
+    "enabled": true,
+    "hour_local": 9,
+    "ai_summary": true
+  },
+  "dashboard": {
+    "host": "127.0.0.1",
+    "port": 8660
+  },
+  "sla": {
+    "enabled": true,
+    "tz_offset_hours": 5.5,
+    "first_response_minutes": {
+      "P1": 30,
+      "P2": 30,
+      "P3": 60,
+      "P4": 240
+    },
+    "accept_minutes": {
+      "P1": 15,
+      "P2": 30,
+      "P3": 60,
+      "P4": 120
+    },
+    "coverage": {
+      "0": [
+        9,
+        18
+      ],
+      "1": [
+        9,
+        18
+      ],
+      "2": [
+        9,
+        18
+      ],
+      "3": [
+        9,
+        18
+      ],
+      "4": [
+        9,
+        18
+      ],
+      "5": [
+        9,
+        13
+      ],
+      "6": null
+    },
+    "holidays": []
+  },
+  "team": {
+    "members": [
+      "Narendra",
+      "Ayesha"
+    ]
+  },
+  "cases": {
+    "max_age_days": 30
+  },
+  "spike": {
+    "enabled": true,
+    "window_minutes": 60,
+    "baseline_days": 7,
+    "volume_multiplier": 3.0,
+    "min_volume": 5,
+    "neg_min": 3,
+    "neg_share": 0.5,
+    "cooldown_minutes": 180
+  }
+}

@@ -14,6 +14,9 @@ except Exception:  # noqa: BLE001
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
+# Committed, secret-free config used in hosted/CI builds (GitHub Actions): real
+# channel IDs + live mode, with every token blank so secrets come from env vars.
+CI_CONFIG_PATH = os.path.join(BASE_DIR, "config.ci.json")
 EXAMPLE_CONFIG_PATH = os.path.join(BASE_DIR, "config.example.json")
 # DB lives next to the code locally; on a host (Render) point DATA_DIR at a
 # persistent disk so mentions.db survives restarts/redeploys.
@@ -46,7 +49,8 @@ def _overlay_env(cfg):
 def load_config():
     """Load config.json (falling back to config.example.json), then overlay any
     secret values provided via environment variables (used in hosted deploys)."""
-    path = CONFIG_PATH if os.path.exists(CONFIG_PATH) else EXAMPLE_CONFIG_PATH
+    path = next((p for p in (CONFIG_PATH, CI_CONFIG_PATH, EXAMPLE_CONFIG_PATH)
+                 if os.path.exists(p)), EXAMPLE_CONFIG_PATH)
     with open(path, "r", encoding="utf-8") as f:
         cfg = json.load(f)
     cfg = _overlay_env(cfg)
