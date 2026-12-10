@@ -164,6 +164,9 @@
       background:var(--btn);border:0;padding:8px 16px;border-radius:20px;display:inline-flex;align-items:center;gap:6px}
     .reply-copy:hover{filter:brightness(1.08)}
     .reply-hint{font-size:12px;color:var(--ok);font-weight:600}
+    .reply-note{margin-top:9px;font-size:11.5px;line-height:1.5;color:var(--ink-soft);
+      background:var(--accent-soft);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+    .reply-note b{color:var(--accent)}
   </style>
   <link rel="stylesheet" href="/static/premium.css">
 </head>
@@ -379,6 +382,7 @@
                   <button type="button" class="reply-copy" data-i="{{ loop.index0 }}" data-link="{{ m.permalink }}">📋 Copy &amp; open post</button>
                   <span class="reply-hint" id="rh{{ loop.index0 }}"></span>
                 </div>
+                <div class="reply-note">➜ Opens the post so you can paste &amp; send. The reply posts from the <b>Recykal account signed in on this device</b> — make sure you're logged in as Recykal (browser or the IG/YouTube app) before sending.</div>
               </div>
             </div>
             {% endif %}
