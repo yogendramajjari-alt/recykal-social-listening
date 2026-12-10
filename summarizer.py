@@ -30,6 +30,7 @@ ACTION_TO_KIND = {
     "LIKE": "like",
     # Meta / YouTube / X
     "TAG": "post_mention",
+    "HASHTAG_MENTION": "post_mention",
     "VIDEO_MENTION": "post_mention",
     "TWEET_MENTION": "post_mention",
 }

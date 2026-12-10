@@ -98,4 +98,53 @@ def fetch(cfg):
             set_meta("ig_last_comment_scan", time.time())
         except Exception as e:  # noqa: BLE001
             log(f"Instagram comment scan failed: {e}", "WARN")
+
+    # hashtag mentions: public posts using #recykal etc. (works with a basic token,
+    # no app review). ig_hashtag_search -> hashtag id, then {id}/recent_media.
+    hscan_interval = int(ig.get("hashtag_scan_interval", 3600))
+    hlast = get_meta("ig_last_hashtag_scan")
+    hdue = not (hlast and (time.time() - float(hlast)) < hscan_interval) if hlast else True
+    if hdue:
+        tags = ig.get("hashtags") or [k.lstrip("#") for k in ig.get("keywords", ["Recykal"])]
+        try:
+            base = f"{GRAPH}/{ver}"
+            # own-post permalinks, so our own #recykal posts don't count as mentions
+            own_links = set()
+            try:
+                md = requests.get(f"{base}/{ig_id}/media",
+                                  params={"fields": "permalink", "access_token": token, "limit": 50},
+                                  timeout=30).json()
+                own_links = {x.get("permalink") for x in md.get("data", []) if x.get("permalink")}
+            except Exception:  # noqa: BLE001
+                pass
+            for tag in tags:
+                q = tag.lstrip("#")
+                hs = requests.get(f"{base}/ig_hashtag_search",
+                                  params={"user_id": ig_id, "q": q, "access_token": token},
+                                  timeout=30).json()
+                hid = (hs.get("data") or [{}])[0].get("id")
+                if not hid:
+                    continue
+                rm = requests.get(f"{base}/{hid}/recent_media",
+                                  params={"user_id": ig_id,
+                                          "fields": "id,caption,permalink,timestamp,media_type",
+                                          "access_token": token,
+                                          "limit": int(ig.get("hashtag_limit", 25))},
+                                  timeout=40).json()
+                for m in rm.get("data", []):
+                    if m.get("permalink") in own_links:
+                        continue  # our own post
+                    out.append({
+                        "id": f"igh-{m.get('id')}",
+                        "source": "instagram",
+                        "action": "HASHTAG_MENTION",
+                        "actor_name": f"Instagram · #{q}",
+                        "actor_url": m.get("permalink", ""),
+                        "text": m.get("caption", ""),
+                        "permalink": m.get("permalink", ""),
+                        "occurred_at": m.get("timestamp", ""),
+                    })
+            set_meta("ig_last_hashtag_scan", time.time())
+        except Exception as e:  # noqa: BLE001
+            log(f"Instagram hashtag scan failed: {e}", "WARN")
     return out
