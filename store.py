@@ -6,7 +6,24 @@ from contextlib import contextmanager
 from collections import defaultdict
 from datetime import timedelta
 
-from common import DB_PATH, now_utc
+from common import DB_PATH, now_utc, load_config
+
+
+def _visible():
+    """SQL fragment + params limiting the dashboard to recent, on-topic mentions.
+    Driven by cfg['feed']: max_age_days (default 30) and hide_irrelevant (default True).
+    Keeps the full history in the table; only what the dashboard SHOWS is filtered."""
+    try:
+        feed = load_config().get("feed", {}) or {}
+    except Exception:  # noqa: BLE001
+        feed = {}
+    days = int(feed.get("max_age_days", 30))
+    cutoff = (now_utc() - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S")
+    clause = "occurred_at >= ?"
+    params = [cutoff]
+    if feed.get("hide_irrelevant", True):
+        clause += " AND (relevant IS NULL OR relevant = 1)"
+    return clause, params
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS mentions (
@@ -102,30 +119,33 @@ def mark_delivered(mention_id, slack=False, email=False):
 
 
 def recent_mentions(limit=200, source=None):
+    vis, vp = _visible()
     with _conn() as con:
         if source:
             rows = con.execute(
-                "SELECT * FROM mentions WHERE source = ? "
+                f"SELECT * FROM mentions WHERE source = ? AND {vis} "
                 "ORDER BY occurred_at DESC, captured_at DESC LIMIT ?",
-                (source, limit)).fetchall()
+                (source, *vp, limit)).fetchall()
         else:
             rows = con.execute(
-                "SELECT * FROM mentions ORDER BY occurred_at DESC, captured_at DESC LIMIT ?",
-                (limit,)).fetchall()
+                f"SELECT * FROM mentions WHERE {vis} "
+                "ORDER BY occurred_at DESC, captured_at DESC LIMIT ?",
+                (*vp, limit)).fetchall()
         return [dict(r) for r in rows]
 
 
 def stats():
+    vis, vp = _visible()
     with _conn() as con:
-        total = con.execute("SELECT COUNT(*) c FROM mentions").fetchone()["c"]
+        total = con.execute(f"SELECT COUNT(*) c FROM mentions WHERE {vis}", vp).fetchone()["c"]
         by_source = con.execute(
-            "SELECT source, COUNT(*) c FROM mentions GROUP BY source ORDER BY c DESC"
+            f"SELECT source, COUNT(*) c FROM mentions WHERE {vis} GROUP BY source ORDER BY c DESC", vp
         ).fetchall()
         by_sent = con.execute(
-            "SELECT COALESCE(sentiment,'unrated') s, COUNT(*) c FROM mentions GROUP BY s"
+            f"SELECT COALESCE(sentiment,'unrated') s, COUNT(*) c FROM mentions WHERE {vis} GROUP BY s", vp
         ).fetchall()
         by_pri = con.execute(
-            "SELECT COALESCE(priority,'?') p, COUNT(*) c FROM mentions GROUP BY p"
+            f"SELECT COALESCE(priority,'?') p, COUNT(*) c FROM mentions WHERE {vis} GROUP BY p", vp
         ).fetchall()
         return {"total": total,
                 "by_source": {r["source"]: r["c"] for r in by_source},
@@ -136,20 +156,23 @@ def stats():
 def new_today_counts():
     """Mentions first captured today (UTC), overall + split by source."""
     today = now_utc().strftime("%Y-%m-%d")
+    vis, vp = _visible()
     with _conn() as con:
         rows = con.execute(
-            "SELECT source, COUNT(*) c FROM mentions "
-            "WHERE substr(captured_at,1,10)=? GROUP BY source", (today,)).fetchall()
+            f"SELECT source, COUNT(*) c FROM mentions "
+            f"WHERE substr(captured_at,1,10)=? AND {vis} GROUP BY source",
+            (today, *vp)).fetchall()
     by = {r["source"]: r["c"] for r in rows}
     return {"total": sum(by.values()), "by_source": by, "date": today}
 
 
 def day_breakdown(days=14):
     """Per-day counts (most recent first), overall + split by source, for N days."""
+    vis, vp = _visible()
     with _conn() as con:
         rows = con.execute(
-            "SELECT substr(captured_at,1,10) d, source, COUNT(*) c "
-            "FROM mentions GROUP BY d, source").fetchall()
+            f"SELECT substr(captured_at,1,10) d, source, COUNT(*) c "
+            f"FROM mentions WHERE {vis} GROUP BY d, source", vp).fetchall()
     data = defaultdict(lambda: defaultdict(int))
     for r in rows:
         if r["d"]:
@@ -168,10 +191,12 @@ def calendar_counts(year=None, month=None):
     year = year or n.year
     month = month or n.month
     prefix = f"{year:04d}-{month:02d}"
+    vis, vp = _visible()
     with _conn() as con:
         rows = con.execute(
-            "SELECT CAST(substr(captured_at,9,2) AS INTEGER) d, COUNT(*) c "
-            "FROM mentions WHERE substr(captured_at,1,7)=? GROUP BY d", (prefix,)).fetchall()
+            f"SELECT CAST(substr(captured_at,9,2) AS INTEGER) d, COUNT(*) c "
+            f"FROM mentions WHERE substr(captured_at,1,7)=? AND {vis} GROUP BY d",
+            (prefix, *vp)).fetchall()
     return {r["d"]: r["c"] for r in rows}, year, month
 
 

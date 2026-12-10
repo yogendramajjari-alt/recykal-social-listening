@@ -72,10 +72,14 @@ def fetch(cfg):
             return []
         if resp.status_code != 200:
             raise RuntimeError(f"YouTube API {resp.status_code}: {resp.text[:300]}")
+        own_channel = yt.get("channel_id")
         for item in resp.json().get("items", []):
             sn = item.get("snippet", {})
             vid = item.get("id", {}).get("videoId")
             if not vid:
+                continue
+            # skip our own channel's videos — own content is not a "mention"
+            if own_channel and sn.get("channelId") == own_channel:
                 continue
             title = sn.get("title", "")
             desc = sn.get("description", "")

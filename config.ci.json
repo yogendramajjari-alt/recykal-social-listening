@@ -18,7 +18,8 @@
     "enabled": true,
     "ig_user_id": "17841408463598343",
     "access_token": "",
-    "api_version": "v21.0"
+    "api_version": "v21.0",
+    "own_username": "recykaldotcom"
   },
   "facebook": {
     "enabled": true,
@@ -33,7 +34,7 @@
     "keywords": [
       "Recykal"
     ],
-    "lookback_days": 3,
+    "lookback_days": 30,
     "include_comments": false
   },
   "twitter": {
@@ -143,5 +144,9 @@
     "neg_min": 3,
     "neg_share": 0.5,
     "cooldown_minutes": 180
+  },
+  "feed": {
+    "max_age_days": 30,
+    "hide_irrelevant": true
   }
 }

@@ -47,8 +47,12 @@ def fetch(cfg):
     if resp.status_code != 200:
         raise RuntimeError(f"Instagram API {resp.status_code}: {resp.text[:300]}")
 
+    own = (ig.get("own_username") or "recykaldotcom").lower()
     out = []
     for m in resp.json().get("data", []):
+        # skip our own account's posts — own content is not a "mention"
+        if (m.get("username") or "").lower() == own:
+            continue
         out.append({
             "id": f"ig-{m.get('id')}",
             "source": "instagram",
