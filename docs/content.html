@@ -1,0 +1,1619 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · Content Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2; --bg-side:#efe7d7; --card:#fffdf8; --ink:#2b2620; --ink-soft:#6c6456;
+      --muted2:#a39a86; --line:#e7ddc9; --line-soft:#efe8d9; --accent:#d4571f; --accent-soft:#f7e9dc;
+      --btn:#2e2a22; --li:#0A66C2; --ig:#d62976; --fb:#1877F2;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+    .brand img{height:30px}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-10px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-6px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .side .foot{margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px;line-height:1.7}
+    .btn{font-family:inherit;border:0;cursor:pointer;font-weight:600;font-size:13px;padding:10px 16px;border-radius:30px;background:var(--btn);color:#f7f1e6}
+    .main{padding:30px 38px 70px;max-width:1120px}
+    .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+    .top h1{font-size:28px;font-weight:700;margin:0;letter-spacing:-.02em}
+    .top .meta{font-size:13px;color:var(--ink-soft);margin-top:6px}
+    .mode{margin-left:auto;font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:30px;border:1px solid;background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6}
+    .mode.live{background:#e8f4ec;color:#2f7a52;border-color:#cfe6d8}
+
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 26px}
+    .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+    .tile .lab{font-size:12px;color:var(--ink-soft);font-weight:500}
+    .tile .num{font-size:28px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+    .tile.hero{background:var(--btn)} .tile.hero .lab{color:#c9bfa8} .tile.hero .num{color:#fff}
+    .tile.li{border-color:var(--li);box-shadow:0 0 0 3px #e7f0fa} .tile.li .num{color:var(--li)}
+
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+    .panel h3{font-size:12.5px;font-weight:700;margin:0 0 16px}
+    .panel h3 small{color:var(--muted2);font-weight:500}
+    .bars{display:flex;flex-direction:column;gap:10px}
+    .brow{display:grid;grid-template-columns:90px 1fr 42px;align-items:center;gap:10px;font-size:12px;color:var(--ink-soft)}
+    .brow .tk{height:14px;background:#f3ecdd;border-radius:5px;overflow:hidden}
+    .brow .fill{height:100%;background:var(--ig);border-radius:5px}
+    .brow .v{text-align:right;font-weight:700;color:var(--ink)}
+
+    .sec{font-size:12.5px;font-weight:700;margin:0 0 14px}
+    table.posts{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    table.posts th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+    table.posts td{padding:13px 14px;font-size:13px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+    table.posts tr:last-child td{border-bottom:0}
+    .pb{display:inline-block;font-size:10.5px;font-weight:700;color:#fff;padding:2px 8px;border-radius:5px}
+    .pb-linkedin{background:var(--li)} .pb-instagram{background:var(--ig)} .pb-facebook{background:var(--fb)}
+    .ptext{max-width:320px;color:#39332b;line-height:1.45}
+    .num td, td.num{text-align:right;font-variant-numeric:tabular-nums}
+    .r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+    .when{color:var(--muted2);white-space:nowrap;font-size:12px}
+    a.open{color:var(--accent);text-decoration:none;font-weight:600;font-size:12px}
+    @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:20px 16px}.grid2{grid-template-columns:1fr}table.posts{display:block;overflow-x:auto}}
+  </style>
+  <link rel="stylesheet" href="static/premium.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><img src="static/recykal-logo-black.svg" alt="Recykal"></div>
+      <div class="brand-sub">Social Listening</div>
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="index.html">🔔 Mentions</a>
+        <a href="cases.html">🗂️ Cases</a>
+        <a href="leads.html">🤝 Leads</a>
+        <a href="responses.html">💬 Response bank</a>
+        <a href="content.html" class="active">📈 Content performance</a>
+      </nav>
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="platform-linkedin.html">LinkedIn</a>
+        <a href="platform-instagram.html">Instagram</a>
+        <a href="platform-facebook.html">Facebook</a>
+        <a href="platform-youtube.html">YouTube</a>
+      </nav>
+      <div class="navlabel">Refresh</div>
+      <form method="post" onsubmit="return false" action="/content/refresh"><button class="btn" type="submit">⟳ Refresh now</button></form>
+      <div class="foot">Auto-refreshes every 24h<br>Last: never</div>
+    </aside>
+
+    <main class="main">
+      <div class="top">
+        <div>
+          <h1>Content Performance</h1>
+          <div class="meta">Our own posts across LinkedIn · Instagram · Facebook — updated every 24h</div>
+        </div>
+        <span class="mode live">● LIVE</span>
+      </div>
+
+      <div class="tiles">
+        <div class="tile hero"><div class="lab">Posts tracked</div><div class="num">876</div></div>
+        <div class="tile"><div class="lab">Views</div><div class="num">4,757,086</div></div>
+        <div class="tile li"><div class="lab">LinkedIn views</div><div class="num">0</div></div>
+        <div class="tile"><div class="lab">Likes</div><div class="num">87,052</div></div>
+        <div class="tile"><div class="lab">Comments</div><div class="num">867</div></div>
+        <div class="tile"><div class="lab">Shares / reposts</div><div class="num">5,776</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h3>Instagram audience — Age <small>· % of followers</small></h3>
+          <div class="bars">
+            
+            
+            <div class="brow">
+              <span>25-34</span>
+              <span class="tk"><span class="fill" style="width:100.0%"></span></span>
+              <span class="v">50.3%</span>
+            </div>
+            
+            <div class="brow">
+              <span>35-44</span>
+              <span class="tk"><span class="fill" style="width:56.0%"></span></span>
+              <span class="v">28.5%</span>
+            </div>
+            
+            <div class="brow">
+              <span>18-24</span>
+              <span class="tk"><span class="fill" style="width:20.0%"></span></span>
+              <span class="v">10.1%</span>
+            </div>
+            
+            <div class="brow">
+              <span>45-54</span>
+              <span class="tk"><span class="fill" style="width:15.0%"></span></span>
+              <span class="v">7.6%</span>
+            </div>
+            
+            <div class="brow">
+              <span>55-64</span>
+              <span class="tk"><span class="fill" style="width:4.0%"></span></span>
+              <span class="v">2.2%</span>
+            </div>
+            
+            <div class="brow">
+              <span>65+</span>
+              <span class="tk"><span class="fill" style="width:1.0%"></span></span>
+              <span class="v">0.8%</span>
+            </div>
+            
+            <div class="brow">
+              <span>13-17</span>
+              <span class="tk"><span class="fill" style="width:0.0%"></span></span>
+              <span class="v">0.4%</span>
+            </div>
+            
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Instagram audience — Location <small>· top cities</small></h3>
+          <div class="bars">
+            
+            
+            <div class="brow">
+              <span>Bengaluru, Karnataka</span>
+              <span class="tk"><span class="fill" style="width:100.0%;background:var(--accent)"></span></span>
+              <span class="v">11.0%</span>
+            </div>
+            
+            <div class="brow">
+              <span>Mumbai, Maharashtra</span>
+              <span class="tk"><span class="fill" style="width:90.0%;background:var(--accent)"></span></span>
+              <span class="v">9.9%</span>
+            </div>
+            
+            <div class="brow">
+              <span>Delhi, Delhi</span>
+              <span class="tk"><span class="fill" style="width:80.0%;background:var(--accent)"></span></span>
+              <span class="v">8.8%</span>
+            </div>
+            
+            <div class="brow">
+              <span>Hyderabad, Telangana</span>
+              <span class="tk"><span class="fill" style="width:57.0%;background:var(--accent)"></span></span>
+              <span class="v">6.3%</span>
+            </div>
+            
+            <div class="brow">
+              <span>Chennai, Tamil Nadu</span>
+              <span class="tk"><span class="fill" style="width:53.0%;background:var(--accent)"></span></span>
+              <span class="v">5.9%</span>
+            </div>
+            
+            <div class="brow">
+              <span>Pune, Maharashtra</span>
+              <span class="tk"><span class="fill" style="width:50.0%;background:var(--accent)"></span></span>
+              <span class="v">5.5%</span>
+            </div>
+            
+            <div class="brow">
+              <span>Ahmedabad, Gujarat</span>
+              <span class="tk"><span class="fill" style="width:48.0%;background:var(--accent)"></span></span>
+              <span class="v">5.3%</span>
+            </div>
+            
+            <div class="brow">
+              <span>Chanda Nagar, Telangana</span>
+              <span class="tk"><span class="fill" style="width:35.0%;background:var(--accent)"></span></span>
+              <span class="v">3.9%</span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">Posts — what we published &amp; how it performed</div>
+      
+      <table class="posts">
+        <thead><tr>
+          <th>Platform</th><th>Posted</th><th>Post</th>
+          <th style="text-align:right">Views</th><th style="text-align:right">Likes</th>
+          <th style="text-align:right">Comments</th><th style="text-align:right">Shares</th><th></th>
+        </tr></thead>
+        <tbody>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-10 06:45</td>
+            <td><div class="ptext">We are proud to take another meaningful step towards building a more sustainable and circular future for Telangana!
+
+At the Invest Telangana…</div></td>
+            <td class="r">3,467</td>
+            <td class="r">102</td>
+            <td class="r">0</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/p/Dgwimzwn76j/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-10 02:35</td>
+            <td><div class="ptext">Aaj ka scrap rate, aur doosre state mein scrap bechne ka GST sawaal 🧾
+
+📍 Top rates (10 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1158894380275029/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-10 02:35</td>
+            <td><div class="ptext">Aaj ka scrap rate, aur doosre state mein scrap bechne ka GST sawaal 🧾
+
+📍 Top rates (10 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle…</div></td>
+            <td class="r">1,001</td>
+            <td class="r">19</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgwF-vZzJOh/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-09 02:30</td>
+            <td><div class="ptext">Scrap rate today, and your GST questions on HSN, rate and e-way bill 🧾
+
+📍 Top rates (9 Dec, projection, ₹/kg)
+🟥 Uttar Pradesh · PET Bottle C…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1419948413549654/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-09 02:30</td>
+            <td><div class="ptext">Scrap rate today, and your GST questions on HSN, rate and e-way bill 🧾
+
+📍 Top rates (9 Dec, projection, ₹/kg)
+🟥 Uttar Pradesh · PET Bottle C…</div></td>
+            <td class="r">1,784</td>
+            <td class="r">18</td>
+            <td class="r">0</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgtgoN3zig5/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-08 11:38</td>
+            <td><div class="ptext">ये ट्रक आपके यार्ड में आ सकता था। 🚛 पर नीलामी कब हुई, पता ही नहीं चला।
+
+Scrap lots from different portals, one place: Recykal Auction
+
+✅ 500…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1808017577091771/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-08 11:37</td>
+            <td><div class="ptext">ये ट्रक आपके यार्ड में आ सकता था। 🚛 पर नीलामी कब हुई, पता ही नहीं चला।
+
+Scrap lots from different portals, one place: Recykal Auction
+
+✅ 500…</div></td>
+            <td class="r">2,778</td>
+            <td class="r">31</td>
+            <td class="r">0</td>
+            <td class="r">17</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Dgr6cYJTb6u/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-08 09:37</td>
+            <td><div class="ptext">Recykal is the Presenting Partner of the 2nd ESG, Climate Tech &amp; Circular Economy Summit &amp; Awards 2026. Find us at the Recykal stall!
+
+Most …</div></td>
+            <td class="r">971</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DgrstOazg6_/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-08 02:30</td>
+            <td><div class="ptext">📊 Scrap Price Projection · 8 Dec 2026 (₹/kg)
+
+Top rates today:
+• PET Bottle Clear — Uttar Pradesh ₹58.74–59.47 /kg
+• PET Bottle Green — Jamm…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2614779819041840/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-08 02:30</td>
+            <td><div class="ptext">📊 Scrap Price Projection · 8 Dec 2026 (₹/kg)
+
+Top rates today:
+• PET Bottle Clear — Uttar Pradesh ₹58.74–59.47 /kg
+• PET Bottle Green — Jamm…</div></td>
+            <td class="r">2,429</td>
+            <td class="r">29</td>
+            <td class="r">0</td>
+            <td class="r">13</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Dgq71D7Thm1/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-07 09:52</td>
+            <td><div class="ptext">Telangana roadways ki 24 purani gaadiyan, auction mein ♻️ Par har koi nahi kharid sakta 👇
+
+TGSRTC Zonal Workshop, Karimnagar · MSTC e-auctio…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1148226191521509/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-07 09:51</td>
+            <td><div class="ptext">Telangana roadways ki 24 purani gaadiyan, auction mein ♻️ Par har koi nahi kharid sakta 👇
+
+TGSRTC Zonal Workshop, Karimnagar · MSTC e-auctio…</div></td>
+            <td class="r">8,322</td>
+            <td class="r">87</td>
+            <td class="r">31</td>
+            <td class="r">136</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgpJftbTQXV/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-07 07:29</td>
+            <td><div class="ptext">Hindalco plans to triple its copper recycling ♻️
+
+📍 Hindalco&#39;s copper recycling plan
+🟥 Today: 50,000 tonnes a year
+🟥 Plan: 1,50,000 tonnes a…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2090061221653321/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-07 07:29</td>
+            <td><div class="ptext">Hindalco plans to triple its copper recycling ♻️
+
+📍 Hindalco&#39;s copper recycling plan
+🟥 Today: 50,000 tonnes a year
+🟥 Plan: 1,50,000 tonnes a…</div></td>
+            <td class="r">2,509</td>
+            <td class="r">29</td>
+            <td class="r">13</td>
+            <td class="r">18</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Dgo5NoOzJFx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-07 02:30</td>
+            <td><div class="ptext">🔝 Aaj ke top rates — 7 Dec 2026 (₹/kg)
+PET Clear · Jammu &amp; Kashmir ₹58.69–59.31
+PET Green · Jammu &amp; Kashmir ₹48.72–49.27
+MS Scrap · Tamil Na…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1640569504536828/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-07 02:30</td>
+            <td><div class="ptext">🔝 Aaj ke top rates — 7 Dec 2026 (₹/kg)
+PET Clear · Jammu &amp; Kashmir ₹58.69–59.31
+PET Green · Jammu &amp; Kashmir ₹48.72–49.27
+MS Scrap · Tamil Na…</div></td>
+            <td class="r">13,929</td>
+            <td class="r">205</td>
+            <td class="r">2</td>
+            <td class="r">95</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgoXAsHTBpn/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-04 02:30</td>
+            <td><div class="ptext">Scrap rate today, and the new GST rule for PET scrap 🧾
+
+📍 Top rates (4 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear: 58.66–59…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2106918196624385/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-04 02:30</td>
+            <td><div class="ptext">Scrap rate today, and the new GST rule for PET scrap 🧾
+
+📍 Top rates (4 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear: 58.66–59…</div></td>
+            <td class="r">1,103</td>
+            <td class="r">10</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DggotdjTve8/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-03 02:30</td>
+            <td><div class="ptext">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (3 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear: 58.66–59.26 …</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1878501280251059/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-03 02:30</td>
+            <td><div class="ptext">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (3 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear: 58.66–59.26 …</div></td>
+            <td class="r">860</td>
+            <td class="r">12</td>
+            <td class="r">0</td>
+            <td class="r">6</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgeD2NWTxpj/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-02 10:04</td>
+            <td><div class="ptext">SAIL ko chahiye 9,000 tonnes steel scrap 🏭 Par sharten dekhiye 👇
+
+Salem Steel Plant (SAIL) · GeM tender with reverse auction · Steel Scrap (…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1159124309959594/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-02 10:04</td>
+            <td><div class="ptext">SAIL ko chahiye 9,000 tonnes steel scrap 🏭 Par sharten dekhiye 👇
+
+Salem Steel Plant (SAIL) · GeM tender with reverse auction · Steel Scrap (…</div></td>
+            <td class="r">12,453</td>
+            <td class="r">143</td>
+            <td class="r">23</td>
+            <td class="r">154</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgcS8qnOE6A/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-02 02:30</td>
+            <td><div class="ptext">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (2 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear: 58.65–59.25 …</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/4202536180038682/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-02 02:30</td>
+            <td><div class="ptext">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (2 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear: 58.65–59.25 …</div></td>
+            <td class="r">1,823</td>
+            <td class="r">24</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgbfCeRTCXq/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-youtube">YouTube</span></td>
+            <td class="when">2026-12-01 11:33</td>
+            <td><div class="ptext">Recykal Turns 11 | Celebrating 11 Years of Progress, People &amp; Purpose</div></td>
+            <td class="r">73</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=Tr43Txh4JHs" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-01 11:14</td>
+            <td><div class="ptext">A milestone is never built in a day. And it is never built by one person.
+
+Behind Recykal&#39;s 11-year journey are countless ideas, conversatio…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2228991121335211/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-01 11:14</td>
+            <td><div class="ptext">A milestone is never built in a day. And it is never built by one person.
+
+Behind Recykal&#39;s 11-year journey are countless ideas, conversatio…</div></td>
+            <td class="r">4,421</td>
+            <td class="r">192</td>
+            <td class="r">0</td>
+            <td class="r">22</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgZ1zcUuZkU/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-12-01 02:30</td>
+            <td><div class="ptext">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (1 Dec, projection, ₹/kg)
+🟥 Uttarakhand · PET Bottle Clear: 57.61–58.39
+🟥 Ta…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2636030426899813/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-12-01 02:30</td>
+            <td><div class="ptext">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (1 Dec, projection, ₹/kg)
+🟥 Uttarakhand · PET Bottle Clear: 57.61–58.39
+🟥 Ta…</div></td>
+            <td class="r">2,377</td>
+            <td class="r">26</td>
+            <td class="r">1</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgY6WGBzduI/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-30 10:01</td>
+            <td><div class="ptext">सरकार हर हफ़्ते सैकड़ों चीज़ें नीलाम करती है… और आपको ख़बर तक नहीं होती 🔒
+
+As on 29 Nov: 347 auctions close this week on Recykal Auction, 21…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1448684136908395/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-30 10:00</td>
+            <td><div class="ptext">सरकार हर हफ़्ते सैकड़ों चीज़ें नीलाम करती है… और आपको ख़बर तक नहीं होती 🔒
+
+As on 29 Nov: 347 auctions close this week on Recykal Auction, 21…</div></td>
+            <td class="r">1,725</td>
+            <td class="r">15</td>
+            <td class="r">6</td>
+            <td class="r">8</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgXI1juOckH/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-27 07:33</td>
+            <td><div class="ptext">तांबा, पीतल, एल्युमिनियम ✨ The shiny scrap, up for auction in 4 states this week.
+
+🟠 Haryana (Gurgaon): copper bar &amp; copper wire scrap · Mat…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1171974752273514/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-27 07:33</td>
+            <td><div class="ptext">तांबा, पीतल, एल्युमिनियम ✨ The shiny scrap, up for auction in 4 states this week.
+
+🟠 Haryana (Gurgaon): copper bar &amp; copper wire scrap · Mat…</div></td>
+            <td class="r">2,907</td>
+            <td class="r">31</td>
+            <td class="r">2</td>
+            <td class="r">11</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgPJp1rOfmf/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-27 02:30</td>
+            <td><div class="ptext">Scrap rate today, and where to buy it 🔨
+
+📍 Top rates (27 Nov, projection, ₹/kg)
+🟥 Uttar Pradesh · PET Bottle Clear: 58.08–59.84 · PET Bottle…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/29235119406155088/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-27 02:30</td>
+            <td><div class="ptext">Scrap rate today, and where to buy it 🔨
+
+📍 Top rates (27 Nov, projection, ₹/kg)
+🟥 Uttar Pradesh · PET Bottle Clear: 58.08–59.84 · PET Bottle…</div></td>
+            <td class="r">5,078</td>
+            <td class="r">63</td>
+            <td class="r">4</td>
+            <td class="r">21</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgOnH-IzcA4/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-26 08:56</td>
+            <td><div class="ptext">आख़िरी सवारी: स्क्रैपयार्ड तक 🎫
+
+Roadways and city-bus companies in 7 states are auctioning their old vehicles (ELV) on MSTC: 19 auctions, a…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1856365788901191/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-26 08:56</td>
+            <td><div class="ptext">आख़िरी सवारी: स्क्रैपयार्ड तक 🎫
+
+Roadways and city-bus companies in 7 states are auctioning their old vehicles (ELV) on MSTC: 19 auctions, a…</div></td>
+            <td class="r">1,367</td>
+            <td class="r">14</td>
+            <td class="r">0</td>
+            <td class="r">6</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgMuTv4O0qX/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-26 02:30</td>
+            <td><div class="ptext">“भाई, आज का रेट?” 📲 Every scrap group, every morning. Here’s today’s answer (Thu 26 Nov, projection, ₹/kg):
+
+♻️ PET Bottle Clear: UP 58.05–5…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1170092562079097/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-26 02:30</td>
+            <td><div class="ptext">“भाई, आज का रेट?” 📲 Every scrap group, every morning. Here’s today’s answer (Thu 26 Nov, projection, ₹/kg):
+
+♻️ PET Bottle Clear: UP 58.05–5…</div></td>
+            <td class="r">1,092</td>
+            <td class="r">8</td>
+            <td class="r">0</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgMCUdoTLmr/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-25 09:52</td>
+            <td><div class="ptext">Delhi Police is auctioning its old vehicles 🔑 and so are 8 more Delhi govt offices, this week.
+
+🚓 Delhi Police (North District): closes 26 N…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1625684721922463/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-25 09:52</td>
+            <td><div class="ptext">Delhi Police is auctioning its old vehicles 🔑 and so are 8 more Delhi govt offices, this week.
+
+🚓 Delhi Police (North District): closes 26 N…</div></td>
+            <td class="r">2,927</td>
+            <td class="r">29</td>
+            <td class="r">1</td>
+            <td class="r">19</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgKP6rUOMQ2/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-25 02:30</td>
+            <td><div class="ptext">Top scrap rate today 📍 and where to buy it (Wed 25 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu · MS Scrap: 36.89–37.92 · HMS: 37.32–37.76
+🟥 Karnata…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1454647480188686/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-25 02:30</td>
+            <td><div class="ptext">Top scrap rate today 📍 and where to buy it (Wed 25 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu · MS Scrap: 36.89–37.92 · HMS: 37.32–37.76
+🟥 Karnata…</div></td>
+            <td class="r">2,933</td>
+            <td class="r">49</td>
+            <td class="r">0</td>
+            <td class="r">10</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgJdj11TfR0/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-24 09:13</td>
+            <td><div class="ptext">यात्रीगण कृपया ध्यान दें 🚆 9 railway scrap e-auctions close tomorrow (25 Nov)
+
+📍 Visakhapatnam 11:40 · Raipur 12:30 · Jhansi 13:00 · Halisah…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2103660983652288/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-24 09:13</td>
+            <td><div class="ptext">यात्रीगण कृपया ध्यान दें 🚆 9 railway scrap e-auctions close tomorrow (25 Nov)
+
+📍 Visakhapatnam 11:40 · Raipur 12:30 · Jhansi 13:00 · Halisah…</div></td>
+            <td class="r">1,471</td>
+            <td class="r">14</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgHmsO9uWU2/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-24 02:30</td>
+            <td><div class="ptext">Scrap rate today, and where to buy it 🔨
+
+📍 State rates (24 Nov, projection, ₹/kg)
+🟥 Uttarakhand · PET Bottle Clear: 56.79–59.17
+🟥Uttar Prade…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2534566510285334/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-24 02:30</td>
+            <td><div class="ptext">Scrap rate today, and where to buy it 🔨
+
+📍 State rates (24 Nov, projection, ₹/kg)
+🟥 Uttarakhand · PET Bottle Clear: 56.79–59.17
+🟥Uttar Prade…</div></td>
+            <td class="r">13,698</td>
+            <td class="r">226</td>
+            <td class="r">3</td>
+            <td class="r">94</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgG4tKNz9Mx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-23 10:20</td>
+            <td><div class="ptext">Karnataka: 5 scrap transformer tenders, one seller, last date tomorrow ⚡
+
+CESCOM (Chamundeshwari Electricity Supply Corporation) is selling …</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1146641407749918/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-23 10:20</td>
+            <td><div class="ptext">Karnataka: 5 scrap transformer tenders, one seller, last date tomorrow ⚡
+
+CESCOM (Chamundeshwari Electricity Supply Corporation) is selling …</div></td>
+            <td class="r">4,883</td>
+            <td class="r">66</td>
+            <td class="r">0</td>
+            <td class="r">38</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgFJio3Ocsn/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-23 02:30</td>
+            <td><div class="ptext">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Mon 23 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.80–38.20
+HM…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1834977124499906/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-23 02:30</td>
+            <td><div class="ptext">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Mon 23 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.80–38.20
+HM…</div></td>
+            <td class="r">1,475</td>
+            <td class="r">19</td>
+            <td class="r">0</td>
+            <td class="r">8</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgET98GT-yP/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-21 02:21</td>
+            <td><div class="ptext">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Sat 21 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.63–38.17
+HM…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1861620778188126/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-21 02:21</td>
+            <td><div class="ptext">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Sat 21 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.63–38.17
+HM…</div></td>
+            <td class="r">1,135</td>
+            <td class="r">11</td>
+            <td class="r">0</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df_JCT5OzgE/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-20 12:56</td>
+            <td><div class="ptext">Main character energy, everyday hero moments and hearts that make a difference! 💙✨
+
+From shared smiles to special shoutouts, here&#39;s a glimps…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1496539808959724/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-20 12:56</td>
+            <td><div class="ptext">Main character energy, everyday hero moments and hearts that make a difference! 💙✨
+
+From shared smiles to special shoutouts, here&#39;s a glimps…</div></td>
+            <td class="r">2,131</td>
+            <td class="r">90</td>
+            <td class="r">0</td>
+            <td class="r">21</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df9svE9uMEs/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-20 02:54</td>
+            <td><div class="ptext">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Fri 20 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.56–38.27
+HM…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2242365573825174/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-20 02:54</td>
+            <td><div class="ptext">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Fri 20 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.56–38.27
+HM…</div></td>
+            <td class="r">1,160</td>
+            <td class="r">7</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df8n50lO1WC/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-19 02:46</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Thu 19 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 57.13–59.…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2082565082445042/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-19 02:46</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Thu 19 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 57.13–59.…</div></td>
+            <td class="r">905</td>
+            <td class="r">11</td>
+            <td class="r">0</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df6CSdau7sG/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-18 13:07</td>
+            <td><div class="ptext">ISRO, CBI, CRPF and state roadways are selling their old vehicles 🚗 (as on 18 Nov)
+
+Comment your STATE 👇 we&#39;ll DM you the vehicle lots near …</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2312286199616753/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-18 13:07</td>
+            <td><div class="ptext">ISRO, CBI, CRPF and state roadways are selling their old vehicles 🚗 (as on 18 Nov)
+
+Comment your STATE 👇 we&#39;ll DM you the vehicle lots near …</div></td>
+            <td class="r">856</td>
+            <td class="r">7</td>
+            <td class="r">7</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df4koi3uEAu/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-18 02:36</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS and boring scrap price by state (Wed 18 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 57.30–58.77
+
+🟥…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1110308291830250/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-18 02:36</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS and boring scrap price by state (Wed 18 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 57.30–58.77
+
+🟥…</div></td>
+            <td class="r">1,120</td>
+            <td class="r">12</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df3cY43uu-R/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-17 09:24</td>
+            <td><div class="ptext">23 metal auctions close this week 🔩 (as on 16 Nov)
+
+Comment your METAL 👇 we&#39;ll DM you this week&#39;s lots.
+
+⏳ Closing 17 Nov (10 lots), includi…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2330059901159667/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-17 09:24</td>
+            <td><div class="ptext">23 metal auctions close this week 🔩 (as on 16 Nov)
+
+Comment your METAL 👇 we&#39;ll DM you this week&#39;s lots.
+
+⏳ Closing 17 Nov (10 lots), includi…</div></td>
+            <td class="r">4,677</td>
+            <td class="r">59</td>
+            <td class="r">8</td>
+            <td class="r">29</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df1maq2uZRS/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-17 02:33</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Tue 17 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 57.28–58.…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1494222099263377/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-17 02:33</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Tue 17 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 57.28–58.…</div></td>
+            <td class="r">1,354</td>
+            <td class="r">18</td>
+            <td class="r">0</td>
+            <td class="r">7</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df03PbYu--L/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-16 05:38</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Mon 16 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 57.32–58.…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1559252392675766/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-16 05:38</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Mon 16 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 57.32–58.…</div></td>
+            <td class="r">1,077</td>
+            <td class="r">21</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Dfym97yuu3c/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-13 10:42</td>
+            <td><div class="ptext">Can refundable deposits help India take the next step towards more effective packaging recovery? ♻️
+
+We started this conversation with Beyon…</div></td>
+            <td class="r">1,762</td>
+            <td class="r">13</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DfrcUj4uZ2F/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-12 05:54</td>
+            <td><div class="ptext"></div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/2523917604762938?substory_index=2523917604762938" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-youtube">YouTube</span></td>
+            <td class="when">2026-11-12 05:46</td>
+            <td><div class="ptext">Sachin Tendulkar Joins Recykal as Strategic Investor</div></td>
+            <td class="r">82,989</td>
+            <td class="r">19</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=zRvd0M-hfOQ" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-12 05:42</td>
+            <td><div class="ptext">India&#39;s cricketing legend joins Recykal&#39;s mission to make responsible waste behaviour a national habit. 🇮🇳
+
+We are honoured to welcome Sachi…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">7</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1667619231375483/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-11 04:41</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Wed 11 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 60.49–61.…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1834959021030544/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-10 11:26</td>
+            <td><div class="ptext">26 metal auctions close this week 🔩 (as on 10 Nov)
+
+⏳ Closing 11 Nov
+• HR plate · Roorkee, Uttarakhand
+• Rebar 8–32 mm · Karnataka · 3:30 PM…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1813467796624861/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-10 02:42</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Tue 10 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 60.41–61.…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1935464004093572/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-09 09:38</td>
+            <td><div class="ptext">Who&#39;s selling scrap today? 🔨 Air Force Station Sulur, India Post Bengaluru, THDC India Rishikesh and COD Agra. Their end-of-life vehicle auc…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1107207548852550/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-09 02:33</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Mon 9 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 60.38–61.7…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1121320513589894/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-08 04:46</td>
+            <td><div class="ptext">May the light of Diwali fill your homes with happiness, your hearts with warmth, and your lives with countless beautiful moments.
+
+Here&#39;s to…</div></td>
+            <td class="r">1,488</td>
+            <td class="r">15</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/Dfd7hzpOBC7/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-07 03:21</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Sat 7 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 62.76–64.3…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1710445693968984/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-06 09:18</td>
+            <td><div class="ptext">Just closed: CBI Mumbai, UPSRTC Lucknow, MSEDCL Nashik, MTNL Janpath. Did you see them? 🔨
+
+92 more lots close today (6 Nov), including Delhi…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1805122614060993/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-06 07:33</td>
+            <td><div class="ptext"></div></td>
+            <td class="r">1,551</td>
+            <td class="r">9</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DfZFG9rOiL8/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-06 03:01</td>
+            <td><div class="ptext">Scrap rate today 📍 PET bottle, MS and HMS scrap price by state (Fri 6 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 62.74–64.34
+PET Bo…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/3348694928651247/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-05 09:45</td>
+            <td><div class="ptext">A scrap auction just closed. Did you even know? 🔨
+
+India&#39;s scrap auctions. In one place. 📍
+Recykal Times Auction brings lots from 17 sources…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2116154799035562/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-05 09:44</td>
+            <td><div class="ptext">A scrap auction just closed. Did you even know? 🔨
+
+India&#39;s scrap auctions. In one place. 📍
+Recykal Times Auction brings lots from 17 sources…</div></td>
+            <td class="r">17,855</td>
+            <td class="r">286</td>
+            <td class="r">2</td>
+            <td class="r">421</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DfWvPyrOnAu/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-04 12:57</td>
+            <td><div class="ptext">Unregistered kabadiwale se scrap liya? GST aapko bharna hai. 😮
+
+Metal scrap pe GST ka rule (10 Oct 2024 se):
+▪ Seller unregistered → registe…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1838924380639870/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-04 09:49</td>
+            <td><div class="ptext">Gifts, giggles &amp; a whole lot of festive cheer! 🪔💛
+
+A little festive surprise to make our people feel extra special. Celebrating the season o…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">27</td>
+            <td><a class="open" href="https://www.facebook.com/reel/3455480084635405/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-11-04 09:49</td>
+            <td><div class="ptext">Gifts, giggles &amp; a whole lot of festive cheer! 🪔💛
+
+A little festive surprise to make our people feel extra special. Celebrating the season o…</div></td>
+            <td class="r">37,376</td>
+            <td class="r">475</td>
+            <td class="r">7</td>
+            <td class="r">243</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DfUK8RSuGbx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-04 07:24</td>
+            <td><div class="ptext">Today&#39;s scrap rates, state by state 📍 (Wed 4 Nov, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 62.21–63.71
+PET Bottle Green: 52.19–53.85
+
+🟥 Karnataka
+…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/997474143402294/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-03 12:49</td>
+            <td><div class="ptext">Diwali se pehle scrap rate kyun girta hai? 🪔
+
+Pichle 4 saal (2023, 2024, 2025, 2026): har baar Diwali se pehle rate neeche.
+Diwali ke baad r…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1765066864556540/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-03 10:31</td>
+            <td><div class="ptext">Local buyer nahi mil raha? No problem! 
+
+Recykal.Market ke sath poore India ke verified buyers tak apna material pahunchao!
+
+Simple 3 steps:…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2543297146191778/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-03 07:10</td>
+            <td><div class="ptext">Today&#39;s scrap rates, state by state 📍 (3 Nov, ₹/kg)
+
+🟥 PET Bottle Clear
+Gujarat: 62.30–63.64
+Maharashtra: 61.62–62.78
+West Bengal: 60.24–61.…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1493200552776898/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-11-02 13:49</td>
+            <td><div class="ptext">Today&#39;s scrap rates, state by state 📍 (2 Nov, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 60.32–61.68
+PET Bottle Green: 50.24–51.78
+
+🟥 Telangana
+MS S…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1083580321392968/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-10-27 10:22</td>
+            <td><div class="ptext">Kya apne scrap business ko online le jaana risky hai, ya offline rehne ki wajah se aapka profit kam ho raha hai? 
+
+Aaj bhi kayi scrap aggreg…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1659789472828182" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-10-27 10:22</td>
+            <td><div class="ptext">Kya apne scrap business ko online le jaana risky hai, ya offline rehne ki wajah se aapka profit kam ho raha hai? 
+
+Aaj bhi kayi scrap aggreg…</div></td>
+            <td class="r">1,862</td>
+            <td class="r">10</td>
+            <td class="r">1</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/p/De_ohbnH4_0/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-10-23 11:18</td>
+            <td><div class="ptext">Aaj ka scrap rate pata hai ya abhi bhi kal ke rate par business kar rahe ho?
+
+Recykal Times ke saath paayein daily scrap prices, market upda…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2145015223072353/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-10-23 11:17</td>
+            <td><div class="ptext">Aaj ka scrap rate pata hai ya abhi bhi kal ke rate par business kar rahe ho?
+
+Recykal Times ke saath paayein daily scrap prices, market upda…</div></td>
+            <td class="r">2,027</td>
+            <td class="r">20</td>
+            <td class="r">8</td>
+            <td class="r">8</td>
+            <td><a class="open" href="https://www.instagram.com/reel/De1bKHfOiPU/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-10-20 04:30</td>
+            <td><div class="ptext">This Dussehra, let’s conquer the evils within - wasteful habits, irresponsible consumption, and indifference towards our planet. 🏹
+
+Just as …</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1651595203647609" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-instagram">Instagram</span></td>
+            <td class="when">2026-10-20 04:30</td>
+            <td><div class="ptext">This Dussehra, let’s conquer the evils within - wasteful habits, irresponsible consumption, and indifference towards our planet. 🏹
+
+Just as …</div></td>
+            <td class="r">1,379</td>
+            <td class="r">27</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/p/DerxoXHOG2C/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><span class="pb pb-facebook">Facebook</span></td>
+            <td class="when">2026-10-05 11:36</td>
+            <td><div class="ptext">Saare plastic recyclers, aggregators aur sourcing teams ke liye!
+
+Kya aap apna buyer network local market se aage badhana chahte hain?
+
+Ya a…</div></td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1635378235269306" target="_blank">Open ↗</a></td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </main>
+  </div>
+  <script>setTimeout(function(){ void 0; }, 300000);</script>
+<div style="position:fixed;bottom:14px;right:14px;z-index:9999;background:#2e2a22;color:#f7f1e6;font:600 12px Poppins,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only snapshot · live actions run in the app</div></body>
+</html>

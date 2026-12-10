@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · Cases</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2;--bg-side:#efe7d7;--card:#fffdf8;--ink:#2b2620;--ink-soft:#6c6456;
+      --muted2:#a39a86;--line:#e7ddc9;--line-soft:#efe8d9;--accent:#d4571f;--accent-soft:#f7e9dc;
+      --btn:#2e2a22;--li:#0A66C2;--ig:#d62976;--fb:#1877F2;--yt:#FF0000;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box}html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+    .brand img{height:30px}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-10px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-6px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;gap:9px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .main{padding:28px 34px 70px;max-width:1120px}
+    .top{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+    .top h1{font-size:26px;font-weight:700;margin:0;letter-spacing:-.02em}
+    .kpis{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;box-shadow:var(--shadow);min-width:110px}
+    .kpi .lab{font-size:11.5px;color:var(--ink-soft)} .kpi .num{font-size:24px;font-weight:800;margin-top:3px}
+    .kpi.open .num{color:var(--accent)} .kpi.over .num{color:#c0362c}
+    .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+    .filters a{font-size:12.5px;text-decoration:none;padding:6px 12px;border-radius:30px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+    .filters a.on{background:#111;color:#fff;border-color:#111}
+    .case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow);border-left:5px solid var(--line)}
+    .case.P1{border-left-color:#c0362c} .case.P2{border-left-color:#e08a1e} .case.P3{border-left-color:#c9a227} .case.P4{border-left-color:#4a9c6d}
+    .case.overdue{box-shadow:0 0 0 2px #f1c0c0,var(--shadow)}
+    .crow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .cid{font-weight:700;font-size:13.5px} .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+    .pP1{background:#f6dcdc;color:#a11} .pP2{background:#fae6cf;color:#8a5200} .pP3{background:#f3ecc9;color:#6a5a00} .pP4{background:#d9f0e2;color:#1a7f46}
+    .pb{font-size:11px;font-weight:700;color:#fff;padding:2px 8px;border-radius:5px}
+    .pb-linkedin{background:var(--li)} .pb-instagram{background:var(--ig)} .pb-facebook{background:var(--fb)} .pb-youtube{background:var(--yt)}
+    .stat-badge{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:20px;background:#eee7d7;color:var(--ink-soft)}
+    .over-badge{background:#fde2e2;color:#b4232a;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+    .kpi.sla .num{color:#1a7f46}
+    .sla-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+    .sla-responded{background:#d9f0e2;color:#1a7f46} .sla-due{background:#e7eefb;color:#1b4fa0} .sla-breached{background:#fde2e2;color:#b4232a}
+    .ctext{font-size:13.5px;color:#39332b;line-height:1.5;margin:10px 0}
+    .meta-line{font-size:12px;color:var(--muted2);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+    .meta-line b{color:var(--ink-soft);font-weight:600}
+    form.upd{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line-soft);align-items:end}
+    form.upd label{font-size:10.5px;color:var(--muted2);display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+    form.upd input,form.upd select,form.upd textarea{width:100%;font-family:inherit;font-size:12.5px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+    form.upd .save{background:var(--btn);color:#f7f1e6;border:0;border-radius:8px;padding:8px 14px;font-weight:600;font-size:12.5px;cursor:pointer}
+    a.open{color:var(--accent);text-decoration:none;font-weight:600;font-size:12px}
+    .sugg{margin-top:10px;border-top:1px solid var(--line-soft);padding-top:8px}
+    .sugg summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--accent);list-style:none}
+    .sugg summary::-webkit-details-marker{display:none}
+    .sg{background:#fbf6ea;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+    .sg-h{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+    .sg-t{font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+    .sg-text{font-size:12.5px;color:#39332b;line-height:1.5;white-space:pre-wrap}
+    .sg-copy{margin-left:auto;background:var(--btn);color:#f7f1e6;border:0;border-radius:7px;padding:5px 11px;font-weight:600;font-size:11.5px;cursor:pointer;font-family:inherit}
+    .sg-copy.ok{background:#1a7f46}
+    .airow{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+    .ai-btn{background:linear-gradient(135deg,#7b4bd4,#d4571f);color:#fff;border:0;border-radius:9px;padding:7px 14px;font-weight:600;font-size:12.5px;cursor:pointer;font-family:inherit}
+    .ai-btn:disabled{opacity:.6;cursor:wait}
+    .ai-hint{font-size:11px;color:var(--muted2)}
+    .ai-out{margin-top:9px}
+    .ai-text{width:100%;font-family:inherit;font-size:13px;line-height:1.5;padding:10px 12px;border:1px solid #d9c6ef;border-radius:10px;background:#faf7ff;color:#2b2620;resize:vertical}
+    .ai-actions{display:flex;gap:8px;margin-top:7px}
+    .assign-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+    .asg{font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px}
+    .asg.accepted{background:#d9f0e2;color:#1a7f46} .asg.awaiting{background:#e7eefb;color:#1b4fa0}
+    .asg.over{background:#fde2e2;color:#b4232a} .asg.none{background:#eee7d7;color:var(--ink-soft)}
+    .iform{display:inline-flex;gap:5px;align-items:center;margin:0}
+    .iform select{font-family:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+    .mini{background:var(--btn);color:#f7f1e6;border:0;border-radius:7px;padding:5px 11px;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit}
+    .mini.ghost{background:#fff;color:var(--ink-soft);border:1px solid var(--line)}
+    .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:44px;text-align:center;color:var(--muted2)}
+    @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:20px 16px}}
+  </style>
+  <link rel="stylesheet" href="static/premium.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><img src="static/recykal-logo-black.svg" alt="Recykal"></div>
+      <div class="brand-sub">Social Listening</div>
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="index.html">🔔 Mentions</a>
+        <a href="cases.html" class="active">🗂️ Cases</a>
+        <a href="leads.html">🤝 Leads</a>
+        <a href="responses.html">💬 Response bank</a>
+        <a href="content.html">📈 Content performance</a>
+      </nav>
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="platform-linkedin.html">LinkedIn</a>
+        <a href="platform-instagram.html">Instagram</a>
+        <a href="platform-facebook.html">Facebook</a>
+        <a href="platform-youtube.html">YouTube</a>
+      </nav>
+      <div style="margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px">SOP case tracker</div>
+    </aside>
+
+    <main class="main">
+      <div class="top"><h1>🗂️ Cases</h1></div>
+      <div class="kpis">
+        <div class="kpi"><div class="lab">Total</div><div class="num">0</div></div>
+        <div class="kpi open"><div class="lab">Open</div><div class="num">0</div></div>
+        <div class="kpi over"><div class="lab">Overdue</div><div class="num">0</div></div>
+        <div class="kpi"><div class="lab">P1</div><div class="num">0</div></div>
+        <div class="kpi sla"><div class="lab">SLA met</div><div class="num">—</div><div class="lab" style="margin-top:2px">0/0 on time</div></div>
+      </div>
+
+      <div class="filters">
+        <a href="cases.html" class="on">All</a>
+        <a href="cases.html" class="">Open</a>
+        <a href="cases.html" class="">P1</a><a href="cases.html" class="">P2</a><a href="cases.html" class="">P3</a><a href="cases.html" class="">P4</a>
+        
+          <a href="cases.html" class="">New</a>
+        
+          <a href="cases.html" class="">Acknowledged</a>
+        
+          <a href="cases.html" class="">Assigned</a>
+        
+          <a href="cases.html" class="">In progress</a>
+        
+          <a href="cases.html" class="">Awaiting</a>
+        
+          <a href="cases.html" class="">Resolved</a>
+        
+          <a href="cases.html" class="">Closed</a>
+        
+      </div>
+
+      
+      <div class="empty">No cases yet.<br>Cases open automatically from actionable mentions (P1–P3 or complaints).</div>
+      
+    </main>
+  </div>
+  <script>
+    function cp(btn){
+      const t = btn.getAttribute('data-text');
+      navigator.clipboard.writeText(t).then(()=>{
+        const o = btn.textContent; btn.textContent='✓ Copied'; btn.classList.add('ok');
+        setTimeout(()=>{btn.textContent=o; btn.classList.remove('ok');}, 1400);
+      }).catch(()=>{ btn.textContent='Ctrl+C'; });
+    }
+    function cpText(id, btn){
+      const el = document.getElementById(id); if(!el) return;
+      navigator.clipboard.writeText(el.value).then(()=>{
+        const o = btn.textContent; btn.textContent='✓ Copied'; btn.classList.add('ok');
+        setTimeout(()=>{btn.textContent=o; btn.classList.remove('ok');}, 1400);
+      }).catch(()=>{ el.select(); });
+    }
+    function aiDraft(btn, cid){
+      const out = document.getElementById('aiout-'+cid);
+      const ta = document.getElementById('aitext-'+cid);
+      const o = btn.textContent; btn.disabled=true; btn.textContent='✨ Drafting…';
+      const body = new URLSearchParams(); body.append('case_id', cid);
+      fetch('/cases/ai-draft', {method:'POST', body})
+        .then(r=>r.json())
+        .then(d=>{
+          if(d.ok){ out.style.display='block'; ta.value=d.draft; }
+          else { out.style.display='block'; ta.value='⚠ '+(d.error||'AI unavailable'); }
+        })
+        .catch(()=>{ out.style.display='block'; ta.value='⚠ Request failed'; })
+        .finally(()=>{ btn.disabled=false; btn.textContent=o; });
+    }
+  </script>
+<div style="position:fixed;bottom:14px;right:14px;z-index:9999;background:#2e2a22;color:#f7f1e6;font:600 12px Poppins,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only snapshot · live actions run in the app</div></body>
+</html>

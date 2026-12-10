@@ -1,129 +1,1078 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recykal · Social Listening</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
- :root{--ink:#111;--muted:#6b665a;--line:#e7e2d6;--bg:#faf8f2;--card:#fff}
- *{box-sizing:border-box}
- body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
- .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
- header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:6px}
- h1{font-size:20px;font-weight:700;margin:0;letter-spacing:-.3px}
- h1 .dot{color:#1a7f46}
- .upd{font-size:12px;color:var(--muted)}
- .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a7f46;margin-right:5px;animation:p 2s infinite}
- @keyframes p{50%{opacity:.35}}
- .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0 10px}
- .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 10px}
- .c-top{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:500}
- .c-num{font-size:34px;font-weight:700;line-height:1.1;margin-top:8px;letter-spacing:-1px}
- .c-sub{font-size:12px;color:var(--muted)}
- .spark{margin-top:8px;height:44px;opacity:.85}
- .spark svg{width:100%;height:44px}
- .strip{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
- .pill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
- .pill b{color:var(--ink);font-size:18px;font-weight:700;display:block}
- .sentbar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:8px;min-width:160px;border:1px solid var(--line)}
- .seg{min-width:3px}
- h2{font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:30px 0 12px;font-weight:600}
- .m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:10px}
- .m-h{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
- .sdot{width:9px;height:9px;border-radius:50%;flex:none}
- .m-plat{font-weight:600;color:var(--ink)}
- .m-who{color:var(--ink)} .m-when{margin-left:auto}
- .m-txt{margin-top:7px;font-size:14px;line-height:1.5}
- .m-f{margin-top:7px;font-size:12px} .m-f a{color:#1a5fb4;text-decoration:none}
- .empty{color:var(--muted);padding:20px;text-align:center}
- footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.6}
-</style></head><body><div class="wrap">
-<header>
-  <h1>Recykal <span class="dot">·</span> Social Listening</h1>
-  <div class="upd"><span class="live"></span>Live numbers · updated 2026-12-10 05:40:39 UTC</div>
-</header>
-<p class="upd" style="margin:0 0 4px">Follower &amp; subscriber counts across Recykal's social channels, auto-refreshed by GitHub Actions.</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · Social Listening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2;           /* warm cream canvas */
+      --bg-side:#efe7d7;      /* sidebar, slightly deeper */
+      --card:#fffdf8;         /* warm white */
+      --ink:#2b2620;          /* warm near-black */
+      --ink-soft:#6c6456;     /* muted brown */
+      --muted:#9a9280;
+      --muted2:#a39a86;       /* warm grey */
+      --line:#e7ddc9;         /* warm hairline */
+      --line-soft:#efe8d9;
+      --accent:#d4571f;       /* rust orange */
+      --accent-soft:#f7e9dc;
+      --btn:#2e2a22;          /* dark brown button */
+      --ok:#4a9c6d;
+      --li:#0A66C2; --ig:#d62976; --fb:#1877F2; --yt:#FF0000; --tw:#2b2620;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
 
-<div class="cards"><div class="card">
-          <div class="c-top"><span class="emo">📸</span><span class="c-name">Instagram</span></div>
-          <div class="c-num">29.7K</div>
-          <div class="c-sub">followers</div>
-          <div class="spark"><svg viewBox="0 0 220 44" width="220" height="44" preserveAspectRatio="none"><polyline fill="none" stroke="#111" stroke-width="2" points="2.0,42.0 218.0,4.0"/></svg></div>
-        </div><div class="card">
-          <div class="c-top"><span class="emo">▶️</span><span class="c-name">YouTube</span></div>
-          <div class="c-num">138.0K</div>
-          <div class="c-sub">subscribers</div>
-          <div class="spark"><svg viewBox="0 0 220 44" width="220" height="44" preserveAspectRatio="none"><polyline fill="none" stroke="#111" stroke-width="2" points="2.0,4.0 218.0,42.0"/></svg></div>
-        </div><div class="card">
-          <div class="c-top"><span class="emo">📘</span><span class="c-name">Facebook</span></div>
-          <div class="c-num">2.7K</div>
-          <div class="c-sub">followers</div>
-          <div class="spark"><svg viewBox="0 0 220 44" width="220" height="44" preserveAspectRatio="none"><polyline fill="none" stroke="#111" stroke-width="2" points="2.0,42.0 218.0,4.0"/></svg></div>
-        </div></div>
+    /* ---------- sidebar ---------- */
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
+    .brand{display:flex;align-items:center;padding:2px 8px}
+    .brand .wordmark{height:30px;width:auto;display:block}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-14px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-8px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;transition:.15s;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .nav a .ic{width:25px;height:25px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .nav a .ic svg{width:14px;height:14px;fill:#fff}
+    .nav a .ct{margin-left:auto;font-size:11.5px;background:#eadfcb;color:var(--ink-soft);padding:1px 9px;border-radius:20px;font-weight:600}
+    .nav a.active .ct{background:#fff;color:var(--accent)}
+    .nav a .dot{margin-left:auto;width:8px;height:8px;border-radius:50%}
+    .d-live{background:var(--ok);box-shadow:0 0 0 3px rgba(74,156,109,.16)}
+    .d-mock{background:var(--accent);box-shadow:0 0 0 3px rgba(212,87,31,.14)}
+    .d-off{background:#cdc3ad}
+    .ic-linkedin{background:var(--li)} .ic-instagram{background:var(--ig)} .ic-facebook{background:var(--fb)} .ic-youtube{background:var(--yt)} .ic-twitter{background:var(--tw)} .ic-all{background:var(--accent)}
+    .ic-all b{color:#fff;font-size:13px;line-height:1}
+    .side .foot{margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px;line-height:1.7}
+    .chan{display:flex;gap:7px;flex-wrap:wrap}
+    .chan .c{font-size:11px;padding:4px 10px;border-radius:20px;background:#f6efe1;border:1px solid var(--line);color:var(--ink-soft);display:flex;gap:6px;align-items:center;font-weight:500}
+    .chan .c i{width:6px;height:6px;border-radius:50%;background:#cdc3ad;display:inline-block}
+    .chan .c.ok{border-color:#cfe6d8;color:var(--ok)} .chan .c.ok i{background:var(--ok)}
 
-<div class="strip">
-  <div class="pill"><b>25</b> mentions tracked</div>
-  <div class="pill"><b>25</b> new today</div>
-  <div class="pill">Sentiment<div class="sentbar"><div class="seg" style="flex:12;background:#1a7f46" title="positive: 12"></div><div class="seg" style="flex:9;background:#8a8577" title="neutral: 9"></div></div></div>
+    /* ---------- main ---------- */
+    .main{padding:30px 38px 70px;max-width:1120px}
+    .top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+    .top h1{font-size:28px;font-weight:700;margin:0;letter-spacing:-.02em}
+    .top .meta{font-size:13px;color:var(--ink-soft);font-weight:400;margin-top:6px}
+    .mode{margin-left:auto;font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:30px;letter-spacing:.02em;border:1px solid}
+    .mode.live{background:#e8f4ec;color:#2f7a52;border-color:#cfe6d8}
+    .mode.mock{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6}
+
+    .btn{font-family:inherit;border:0;cursor:pointer;font-weight:600;font-size:13px;padding:11px 20px;border-radius:30px;display:inline-flex;align-items:center;gap:8px;transition:.15s}
+    .btn.primary{background:var(--btn);color:#f7f1e6} .btn.primary:hover{background:#000}
+    .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)} .btn.ghost:hover{background:var(--ink);color:#f7f1e6}
+    .toolbar{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:16px;margin-bottom:34px}
+    .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .stat .lab{font-size:12px;color:var(--ink-soft);font-weight:500;display:flex;align-items:center;gap:8px}
+    .stat .lab .pic{width:23px;height:23px;border-radius:7px;display:flex;align-items:center;justify-content:center}
+    .stat .lab .pic svg{width:13px;height:13px;fill:#fff}
+    .stat .num{font-size:34px;font-weight:800;margin-top:8px;letter-spacing:-.03em}
+    .stat.total{background:var(--btn);border:0}
+    .stat.total .lab{color:#c9bfa8} .stat.total .num{color:#fff}
+    .stat.total .num .u{color:var(--accent)}
+
+    .sec{font-size:12.5px;font-weight:700;color:var(--ink);margin:0 0 16px;display:flex;align-items:center;gap:9px;letter-spacing:.01em}
+    .sec .count{font-size:11.5px;color:var(--muted2);font-weight:500}
+
+    .feed{display:flex;flex-direction:column;gap:14px}
+    .m{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;transition:.15s}
+    .m:hover{box-shadow:0 2px 4px rgba(80,60,30,.05),0 14px 36px rgba(120,90,40,.09);transform:translateY(-1px)}
+    .m .rail{width:4px;flex-shrink:0}
+    .rail-linkedin{background:var(--li)} .rail-instagram{background:var(--ig)} .rail-facebook{background:var(--fb)} .rail-youtube{background:var(--yt)} .rail-twitter{background:var(--tw)}
+    .m .body{padding:18px 22px;flex:1;min-width:0}
+    .m .head{display:flex;align-items:center;gap:13px}
+    .m .av{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .m .av svg{width:21px;height:21px;fill:#fff}
+    .m .who{flex:1;min-width:0}
+    .m .who .n{font-weight:600;font-size:15px;letter-spacing:-.01em}
+    .m .who .h{font-size:12.5px;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .m .when{font-size:12px;color:var(--muted2);white-space:nowrap;font-weight:500}
+    .m .kind{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:20px;margin:13px 8px 11px 0}
+    .m .sent{display:inline-block;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;margin:13px 0 11px}
+    .sent-positive{background:#13301f;color:#7fd3a0} .sent-neutral{background:#2a2410;color:#c6bb9d} .sent-negative{background:#3a1410;color:#f0a98c}
+    .m .prio{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:20px;margin:13px 8px 11px 0;text-transform:capitalize}
+    .prio-P1{background:#4a0f0f;color:#ff8a8a;box-shadow:0 0 0 1px #7a1f1f} .prio-P2{background:#4a2a0a;color:#ffbd6b} .prio-P3{background:#403610;color:#e6d27a} .prio-P4{background:#13301f;color:#7fd3a0}
+    .sp-p1{background:#4a0f0f;color:#ff8a8a;border-color:#7a1f1f} .sp-p2{background:#4a2a0a;color:#ffbd6b;border-color:#6a3f1a} .sp-p3{background:#403610;color:#e6d27a;border-color:#5a4d1a} .sp-p4{background:#13301f;color:#7fd3a0;border-color:#1f5a3a}
+    .m .why{font-size:12.5px;color:var(--ink-soft);margin-top:10px;font-style:italic}
+    .sentrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+    .sentlab{font-size:12.5px;font-weight:700;color:var(--ink)}
+    .sentpill{font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:30px;border:1px solid var(--line)}
+    .sp-pos{background:#13301f;color:#7fd3a0;border-color:#1f5a3a} .sp-neu{background:var(--card);color:var(--ink-soft)} .sp-neg{background:#3a1410;color:#f0a98c;border-color:#5a2a1f} .sp-unr{background:var(--card);color:var(--muted2)}
+    .m .text{font-size:14px;line-height:1.65;color:#39332b}
+    .m .links{display:flex;gap:18px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line-soft)}
+    .m .links a{font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+    .m .links a:hover{text-decoration:underline}
+    .m .nocontent{font-size:13px;color:var(--muted2);font-style:italic;margin-top:12px}
+
+    .empty{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:54px;text-align:center;color:var(--muted2)}
+    .empty b{color:var(--ink)}
+    .err{background:#fdf1ec;border:1px solid #f1d2c2;color:#b4451f;padding:11px 15px;border-radius:12px;margin-bottom:12px;font-size:12.5px}
+
+    .stat.today{background:#fff;border:1px solid var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    .stat.today .num{color:var(--accent)}
+
+    .analytics{display:grid;grid-template-columns:auto 1fr;gap:16px;margin-bottom:34px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+    .panel h3{font-size:12.5px;font-weight:700;margin:0 0 14px;letter-spacing:.01em}
+    .panel h3 span{color:var(--muted2);font-weight:500}
+
+    .cal{border-collapse:separate;border-spacing:5px}
+    .cal th{font-size:10px;color:var(--muted2);font-weight:600;padding-bottom:2px;text-transform:uppercase;letter-spacing:.05em}
+    .cal td{width:34px;height:34px;text-align:center;vertical-align:middle;border-radius:9px;font-size:12px;color:var(--ink-soft);background:#f6efe1;position:relative}
+    .cal td.empty{background:transparent}
+    .cal td .cnt{display:block;font-size:9px;font-weight:700;line-height:1}
+    .cal td.has{color:#fff;font-weight:600}
+    .cal td.today-cell{outline:2px solid var(--ink);outline-offset:1px}
+
+    .daybars{display:flex;flex-direction:column;gap:7px}
+    .daybar{display:grid;grid-template-columns:78px 1fr 28px;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-soft)}
+    .daybar .track{height:16px;background:#f3ecdd;border-radius:6px;overflow:hidden;display:flex}
+    .daybar .seg{height:100%}
+    .daybar .n{text-align:right;font-weight:700;color:var(--ink)}
+    .seg-linkedin{background:var(--li)} .seg-instagram{background:var(--ig)} .seg-facebook{background:var(--fb)} .seg-youtube{background:var(--yt)} .seg-twitter{background:var(--tw)}
+
+    @media(max-width:820px){
+      .analytics{grid-template-columns:1fr}
+      .app{grid-template-columns:1fr}
+      .side{position:static;height:auto}
+      .main{padding:22px 16px 50px}
+      .top h1{font-size:23px}
+    }
+  </style>
+  <link rel="stylesheet" href="static/premium.css">
+</head>
+<body>
+
+
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="side">
+      <div class="brand">
+        <img class="wordmark" src="static/recykal-logo-black.svg" alt="Recykal">
+      </div>
+      <div class="brand-sub">Social Listening</div>
+
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="index.html" class="active">🔔 Mentions</a>
+        <a href="cases.html">🗂️ Cases</a>
+        <a href="leads.html">🤝 Leads</a>
+        <a href="responses.html">💬 Response bank</a>
+        <a href="content.html">📈 Content performance</a>
+      </nav>
+
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="index.html" class="active">
+          <span class="ic ic-all"><b>◎</b></span> All mentions
+          <span class="ct">25</span>
+        </a>
+        
+        <a href="platform-linkedin.html">
+          <span class="ic ic-linkedin">
+  <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+  
+</span>
+          LinkedIn
+          <span class="dot d-off" title="off"></span>
+        </a>
+        
+        <a href="platform-instagram.html">
+          <span class="ic ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</span>
+          Instagram
+          <span class="dot d-live" title="live"></span>
+          
+        </a>
+        
+        <a href="platform-facebook.html">
+          <span class="ic ic-facebook">
+  <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/></svg>
+  
+</span>
+          Facebook
+          <span class="dot d-live" title="live"></span>
+          
+        </a>
+        
+        <a href="platform-youtube.html">
+          <span class="ic ic-youtube">
+  <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>
+  
+</span>
+          YouTube
+          <span class="dot d-live" title="live"></span>
+          
+        </a>
+        
+        <a href="platform-twitter.html">
+          <span class="ic ic-twitter">
+  <svg viewBox="0 0 24 24"><path d="M18.9 1.6h3.68l-8.04 9.19L24 22.4h-7.41l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.6h7.59l5.24 6.93zM17.6 20.2h2.04L6.49 3.69H4.3z"/></svg>
+  
+</span>
+          X / Twitter
+          <span class="dot d-off" title="off"></span>
+        </a>
+        
+      </nav>
+
+      <div class="navlabel">Delivery</div>
+      <div class="chan">
+        <span class="c ok"><i></i>Slack</span>
+        <span class="c "><i></i>Email</span>
+        <span class="c ok"><i></i>AI</span>
+      </div>
+
+      <div class="foot">
+        Polls every 180s<br>
+        Last run · never
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="top">
+        <div>
+          <h1>Social Listening</h1>
+          <div class="meta">Tracking “Recykal” across LinkedIn · Instagram · Facebook · YouTube · X</div>
+        </div>
+        <span class="mode live">● LIVE</span>
+      </div>
+
+      <div class="toolbar">
+        <form method="post" onsubmit="return false" action="/run-now"><button class="btn primary" type="submit">⟳ Poll now</button></form>
+        <form method="post" onsubmit="return false" action="/test-delivery"><button class="btn ghost" type="submit">Send test to Slack</button></form>
+      </div>
+
+      
+
+      <!-- STAT TILES -->
+      <div class="stats">
+        <div class="stat total">
+          <div class="lab">Total mentions</div>
+          <div class="num">25</div>
+        </div>
+        <div class="stat today">
+          <div class="lab">New today</div>
+          <div class="num">25</div>
+        </div>
+        
+        <div class="stat">
+          <div class="lab"><span class="pic ic-linkedin">
+  <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+  
+</span>LinkedIn</div>
+          <div class="num">0</div>
+        </div>
+        
+        <div class="stat">
+          <div class="lab"><span class="pic ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</span>Instagram</div>
+          <div class="num">21</div>
+        </div>
+        
+        <div class="stat">
+          <div class="lab"><span class="pic ic-facebook">
+  <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/></svg>
+  
+</span>Facebook</div>
+          <div class="num">0</div>
+        </div>
+        
+        <div class="stat">
+          <div class="lab"><span class="pic ic-youtube">
+  <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>
+  
+</span>YouTube</div>
+          <div class="num">4</div>
+        </div>
+        
+      </div>
+
+      <!-- PRIORITY breakdown (AI triage, per SOP) -->
+      <div class="sentrow">
+        <span class="sentlab">🎯 Priority:</span>
+        <span class="sentpill sp-p1">🔴 P1 0</span>
+        <span class="sentpill sp-p2">🟠 P2 0</span>
+        <span class="sentpill sp-p3">🟡 P3 0</span>
+        <span class="sentpill sp-p4">🟢 P4 25</span>
+      </div>
+
+      <!-- SENTIMENT breakdown (AI) -->
+      <div class="sentrow">
+        <span class="sentlab">🧠 AI sentiment:</span>
+        <span class="sentpill sp-pos">🟢 Positive 15</span>
+        <span class="sentpill sp-neu">⚪ Neutral 10</span>
+        <span class="sentpill sp-neg">🔴 Negative 0</span>
+        
+      </div>
+
+      <!-- ANALYTICS: calendar + day-wise -->
+      <div class="analytics">
+        <div class="panel">
+          <h3>Activity calendar <span>· December 2026</span></h3>
+          <table class="cal">
+            <thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                  
+                    <td class="empty"></td>
+                  
+                
+                  
+                    <td class="empty"></td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      1
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      2
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      3
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      4
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      5
+                    </td>
+                  
+                
+              </tr>
+              
+              <tr>
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      6
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      7
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      8
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      9
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class="has"
+                        style="background:rgba(217,178,78,1.0);color:#1b1712"
+                        title="25 mention(s)">
+                      10<span class="cnt">25</span>
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      11
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      12
+                    </td>
+                  
+                
+              </tr>
+              
+              <tr>
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      13
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      14
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      15
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      16
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      17
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      18
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      19
+                    </td>
+                  
+                
+              </tr>
+              
+              <tr>
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      20
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      21
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      22
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      23
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      24
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      25
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      26
+                    </td>
+                  
+                
+              </tr>
+              
+              <tr>
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      27
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      28
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      29
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      30
+                    </td>
+                  
+                
+                  
+                    
+                    
+                    <td class=""
+                        style=""
+                        title="0 mention(s)">
+                      31
+                    </td>
+                  
+                
+                  
+                    <td class="empty"></td>
+                  
+                
+                  
+                    <td class="empty"></td>
+                  
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h3>Day-wise <span>· last 14 days, split by platform</span></h3>
+          <div class="daybars">
+            
+            <div class="daybar">
+              <span>12-10</span>
+              <span class="track">
+                
+                  <span class="seg seg-instagram" style="width:378px" title="Instagram: 21"></span>
+                
+                  <span class="seg seg-youtube" style="width:72px" title="YouTube: 4"></span>
+                
+              </span>
+              <span class="n">25</span>
+            </div>
+            
+            <div class="daybar">
+              <span>12-09</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>12-08</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>12-07</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>12-06</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>12-05</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>12-04</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>12-03</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>12-02</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>12-01</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>11-30</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>11-29</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>11-28</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+            <div class="daybar">
+              <span>11-27</span>
+              <span class="track">
+                
+              </span>
+              <span class="n">0</span>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- FEED -->
+      <div class="sec">
+        Latest mentions
+        <span class="count">· 25 shown</span>
+      </div>
+
+      
+      <div class="feed">
+        
+        <div class="m">
+          <div class="rail rail-youtube"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-youtube">
+  <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>
+  
 </div>
+              <div class="who">
+                <div class="n">@AZLNify</div>
+                <div class="h">YouTube</div>
+              </div>
+              <div class="when">2025-11-25T13:13:19Z</div>
+            </div>
+            <span class="kind">
+              Mentioned in a comment
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">This type of information can only come from someone who has worked at root level , kudos to recykal team &amp;amp; the guest❤</div>
+            <div class="why">🧠 The user praised the Recykal team and a guest for sharing valuable ground-level insights in a video comment.</div>
+            
+            <div class="links">
+              <a href="https://www.youtube.com/watch?v=lsoMG2g0TJ8&amp;lc=UgwfzxCHJ9CTZcnDPJV4AaABAg" target="_blank">↗ Open original</a>
+              <a href="http://www.youtube.com/@AZLNify" target="_blank">View profile</a>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="m">
+          <div class="rail rail-youtube"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-youtube">
+  <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">@alquainmurzello</div>
+                <div class="h">YouTube</div>
+              </div>
+              <div class="when">2025-04-24T16:48:34Z</div>
+            </div>
+            <span class="kind">
+              Mentioned in a comment
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">This is soo good!!🔥👏🏻💗 Child actor Treesha Thosar as always has nailed it in her performance!💯 Such a moving and beautiful performance by her🥹❤️... From her debut in Superhit Marathi film &amp;quot;Naal 2&amp;quot; to here, she&amp;#39;s growing both in age &amp;amp; acting too🙌🏻🥰 Well made ad film with a hard hitting message by Team Recykal👍🏻👍🏻</div>
+            <div class="why">🧠 The user is praising an ad film with a hard-hitting message made by Team Recykal.</div>
+            
+            <div class="links">
+              <a href="https://www.youtube.com/watch?v=k2sYjeeD1nA&amp;lc=UgwfqHlsOa2W93U47lJ4AaABAg" target="_blank">↗ Open original</a>
+              <a href="http://www.youtube.com/@alquainmurzello" target="_blank">View profile</a>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="m">
+          <div class="rail rail-youtube"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-youtube">
+  <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">@mirzeya5</div>
+                <div class="h">YouTube</div>
+              </div>
+              <div class="when">2025-03-30T13:57:34Z</div>
+            </div>
+            <span class="kind">
+              Mentioned in a comment
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">The plight of India&amp;#39;s waste pickers is truly heart wrenching. Thank you Recykal for putting up this video so people like me can see the error in our ways. Truly heart touching story</div>
+            <div class="why">🧠 The user is thanking Recykal for sharing an awareness video about India&#39;s waste pickers and reflecting on their own habits.</div>
+            
+            <div class="links">
+              <a href="https://www.youtube.com/watch?v=k2sYjeeD1nA&amp;lc=UgzSPcYIyi5j8R091U54AaABAg" target="_blank">↗ Open original</a>
+              <a href="http://www.youtube.com/@mirzeya5" target="_blank">View profile</a>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">recykaldotcom</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2024-08-23T12:42:00+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · campaign</span>
+            <span class="sent sent-neutral">
+              ⚪ Neutral
+            </span>
+            <div class="text">The Full episode is now LIVE on YouTube! Don’t miss it!</div>
+            <div class="why">🧠 The official Recykal account is promoting a newly released full episode on YouTube.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/reel/C_A0dT0Omhx/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/recykaldotcom/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">recykaldotcom</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2024-08-23T12:40:15+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · campaign</span>
+            <span class="sent sent-neutral">
+              ⚪ Neutral
+            </span>
+            <div class="text">The Full episode is now LIVE on YouTube! Don’t miss it!</div>
+            <div class="why">🧠 The official Recykal account is promoting a newly released full podcast episode on YouTube.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/reel/C_A0QaAOR9X/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/recykaldotcom/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="m">
+          <div class="rail rail-youtube"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-youtube">
+  <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">@MooretownRezMan</div>
+                <div class="h">YouTube</div>
+              </div>
+              <div class="when">2023-06-27T19:36:48Z</div>
+            </div>
+            <span class="kind">
+              Mentioned in a comment
+              
+            </span>
+            <span class="prio prio-P4">P4 · general</span>
+            <span class="sent sent-neutral">
+              ⚪ Neutral
+            </span>
+            <div class="text">Recykal😂😂😂 its spelled recycle ♻️</div>
+            <div class="why">🧠 The user is making a joke about the spelling of the word recycle rather than referring to the company.</div>
+            
+            <div class="links">
+              <a href="https://www.youtube.com/watch?v=K7Jm4d4k9OI&amp;lc=Ugxx9UFTHpSHnopndRV4AaABAg" target="_blank">↗ Open original</a>
+              <a href="http://www.youtube.com/@MooretownRezMan" target="_blank">View profile</a>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">headstart_telangana</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2023-02-14T16:41:45+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · general</span>
+            <span class="sent sent-neutral">
+              ⚪ Neutral
+            </span>
+            <div class="text">Thank you Hyderabad for our latest Startup Saturday: Wishlist, Shopping Carts, &amp; Deconstructing E-Commerce 
 
-<h2>Recent mentions</h2>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">▶️ YouTube</span>
-            <span class="m-who">@AZLNify</span><span class="m-when">2025-11-25</span></div>
-          <div class="m-txt">This type of information can only come from someone who has worked at root level , kudos to recykal team &amp;amp; the guest❤</div>
-          <div class="m-f"><a href="https://www.youtube.com/watch?v=lsoMG2g0TJ8&amp;lc=UgwfzxCHJ9CTZcnDPJV4AaABAg" target="_blank" rel="noopener">open ↗</a></div>
-        </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">▶️ YouTube</span>
-            <span class="m-who">@alquainmurzello</span><span class="m-when">2025-04-24</span></div>
-          <div class="m-txt">This is soo good!!🔥👏🏻💗 Child actor Treesha Thosar as always has nailed it in her performance!💯 Such a moving and beautiful performance by her🥹❤️... From her debut in Superhit Marathi film &amp;quot;Naal 2&amp;quot; to here, she&amp;#39;s growing both i</div>
-          <div class="m-f"><a href="https://www.youtube.com/watch?v=k2sYjeeD1nA&amp;lc=UgwfqHlsOa2W93U47lJ4AaABAg" target="_blank" rel="noopener">open ↗</a></div>
-        </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">▶️ YouTube</span>
-            <span class="m-who">@mirzeya5</span><span class="m-when">2025-03-30</span></div>
-          <div class="m-txt">The plight of India&amp;#39;s waste pickers is truly heart wrenching. Thank you Recykal for putting up this video so people like me can see the error in our ways. Truly heart touching story</div>
-          <div class="m-f"><a href="https://www.youtube.com/watch?v=k2sYjeeD1nA&amp;lc=UgzSPcYIyi5j8R091U54AaABAg" target="_blank" rel="noopener">open ↗</a></div>
-        </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">recykaldotcom</span><span class="m-when">2024-08-23</span></div>
-          <div class="m-txt">The Full episode is now LIVE on YouTube! Don’t miss it!</div>
-          <div class="m-f"><a href="https://www.instagram.com/reel/C_A0dT0Omhx/" target="_blank" rel="noopener">open ↗</a></div>
-        </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#8a8577"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">recykaldotcom</span><span class="m-when">2024-08-23</span></div>
-          <div class="m-txt">The Full episode is now LIVE on YouTube! Don’t miss it!</div>
-          <div class="m-f"><a href="https://www.instagram.com/reel/C_A0QaAOR9X/" target="_blank" rel="noopener">open ↗</a></div>
-        </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#8a8577"></span>
-            <span class="m-plat">▶️ YouTube</span>
-            <span class="m-who">@MooretownRezMan</span><span class="m-when">2023-06-27</span></div>
-          <div class="m-txt">Recykal😂😂😂 its spelled recycle ♻️</div>
-          <div class="m-f"><a href="https://www.youtube.com/watch?v=K7Jm4d4k9OI&amp;lc=Ugxx9UFTHpSHnopndRV4AaABAg" target="_blank" rel="noopener">open ↗</a></div>
-        </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#8a8577"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">headstart_telangana</span><span class="m-when">2023-02-14</span></div>
-          <div class="m-txt">Thank you Hyderabad for our latest Startup Saturday: Wishlist, Shopping Carts, &amp; Deconstructing E-Commerce 
+It was a pleasure having Mr. Abhay, Mr. Vivek, and Mr. Panneerselvan as the speakers! We had an insightful and candid conversation about e-commerce &amp; beyond!
 
-It was a pleasure having Mr. Abhay, Mr. Vivek, and Mr. Panneerselvan as the speakers! We had an insightful and candid conversation </div>
-          <div class="m-f"><a href="https://www.instagram.com/p/Copl9Jtv-r0/" target="_blank" rel="noopener">open ↗</a></div>
+It was great listening to the lightning pitches by Ziplip, GotoSpares, Clubin, Homvi Energy, Proxzar AI, Trilot Energy &amp; Segri Tech. Way to go! 
+
+And for those of you who missed it, catch us at our next Startup Saturday, and together let’s untangle the mystery of startups! Watch out this space for updates on our upcoming events. 
+
+#thankyou #startup #iecoomerce #entrepreneur #entrepreneurship #community #ecosystem #talk #panel #discussion #online #deeptech #money #iiith #headstart #hyderabad</div>
+            <div class="why">🧠 The post mentions a startup event by Headstart Telangana and does not reference the company Recykal or its services.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/Copl9Jtv-r0/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/headstart_telangana/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#8a8577"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">sampurnam_2019</span><span class="m-when">2023-02-10</span></div>
-          <div class="m-txt">Know how we recycle the old religious material collected from the Collection Drives !!
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">sampurnam_2019</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2023-02-10T05:34:41+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · general</span>
+            <span class="sent sent-neutral">
+              ⚪ Neutral
+            </span>
+            <div class="text">Know how we recycle the old religious material collected from the Collection Drives !!
 .
 For More Details 
 Contact : 8850328225
@@ -132,184 +1081,690 @@ Email : sampurnam2019@gmail.com
 Follow us on :
 Website : www.sampurnam.org
 Instagram : sampurnam_2019
-Facebook</div>
-          <div class="m-f"><a href="https://www.instagram.com/reel/CoeGBPVPk_F/" target="_blank" rel="noopener">open ↗</a></div>
+Facebook : Sampurnam2019
+. 
+#sampurnam #recycling #donation #bhakti #india #temple #devotion #god #krishna #lakshmi #maadurga #ganesha #mahadev #spirituality #scripture #bhaktiyoga #recycling #recycle #upcycling #zerowaste #conversation #idols  #donation #charity #collection #drive #awareness #collection #drive</div>
+            <div class="why">🧠 The post is about an independent religious material recycling initiative by &#39;Sampurnam&#39; and does not mention or relate to the company Recykal.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/reel/CoeGBPVPk_F/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/sampurnam_2019/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">headstart_telangana</span><span class="m-when">2023-01-29</span></div>
-          <div class="m-txt">#StartupSaturday - February Edition 
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">headstart_telangana</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2023-01-29T13:55:18+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">#StartupSaturday - February Edition 
 
 Speaker announcement post! 📣 
 
-We&#x27;re excited to announce that Mr. Abhay Deshpande, India&#x27;s e-commerce pioneer is our first speaker for the upcoming panel discussion! 🤩🤩 
+We&#39;re excited to announce that Mr. Abhay Deshpande, India&#39;s e-commerce pioneer is our first speaker for the upcoming panel discussion! 🤩🤩 
 
-He&#x27;s a serial entrepreneur and </div>
-          <div class="m-f"><a href="https://www.instagram.com/p/CoAGL_uD9vS/" target="_blank" rel="noopener">open ↗</a></div>
-        </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">tharinigowda</span><span class="m-when">2023-01-23</span></div>
-          <div class="m-txt">recykaldotcom ‘s Digital Deposit Refund System has made a difference to the holy trails of “Kedarnath Dham” by collecting 1.63 lakh plastic bottle waste during the peak season. 
-Besides this, Recykal’s tech-enabled solutions for the waste m</div>
-          <div class="m-f"><a href="https://www.instagram.com/reel/CnwhUnoKfdV/" target="_blank" rel="noopener">open ↗</a></div>
-        </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#8a8577"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">circulardesign_india</span><span class="m-when">2023-01-23</span></div>
-          <div class="m-txt">Large electronics manufacturers such as Apple are known to hold repair hostage- they plan obsolescence of their products, which customers are forced to replace. It is to much pressure from the Right to Repair movement that Apple has finally</div>
-          <div class="m-f"><a href="https://www.instagram.com/reel/Cnwc0HhBsAS/" target="_blank" rel="noopener">open ↗</a></div>
-        </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">kairo.academy</span><span class="m-when">2023-01-15</span></div>
-          <div class="m-txt">On the occassion of Makar Sankranthi &amp; Pongal, I’d like to share some exciting news with you all!
+He&#39;s a serial entrepreneur and the founder of Recykal, MartJack, and Malamall (arguably India&#39;s first e-commerce venture!) 
 
-I&#x27;ve recently joined recykaldotcom (Asia&#x27;s largest Circular Economy Marketplace, backed up by #morganstanley, Circulate Capital &amp; Triton Inve</div>
-          <div class="m-f"><a href="https://www.instagram.com/p/Cnb4j9IPP01/" target="_blank" rel="noopener">open ↗</a></div>
+Abhay has 20+ years of hands-on and strategic experience in internet e-commerce and SaaS businesses. He holds the unique distinction of building the largest digital commerce platform in the country without any VC/PE investment and raising $7mn in funding from 75+ global angel investors. 🔥🔥
+
+Join the panel discussion &#34;E-Commerce, What’s next: Wishlist, Shopping Carts, &amp; Deconstructing E-Commerce&#34; on February 11th at CIE - IIIT Hyderabad. Register NOW!!🙇‍♀️
+
+Register here to attend: https://lnkd.in/gRV-T96M
+
+#experience #digital #india #entrepreneur #investment #building #funding #commerce #ecommerce #community #headstart #network #startup #marketing #panel #discussion #talks #ecosystem #enabler #success #hyderabad #startupindia</div>
+            <div class="why">🧠 The post announces the founder of Recykal as a speaker for a startup event.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/CoAGL_uD9vS/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/headstart_telangana/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">gowrishree</span><span class="m-when">2023-01-09</span></div>
-          <div class="m-txt">This brilliant campaign has cleared 1.63 Lakh of plastic waste at one of the toughest treks in India! 
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">tharinigowda</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2023-01-23T12:46:26+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">recykaldotcom ‘s Digital Deposit Refund System has made a difference to the holy trails of “Kedarnath Dham” by collecting 1.63 lakh plastic bottle waste during the peak season. 
+Besides this, Recykal’s tech-enabled solutions for the waste management and recycling industry in India connects and bridges the gap between stakeholders, building a digitized waste management ecosystem. To know more about their innovative solutions, follow recykaldotcom 
+
+#recykal #recykaldotcom #nationalaward #digitalindia #startup #kedarnathplasticmanagment #digitalindiaawards2022 #uttarakhand #kedarnath #mannkibaat #digitalindiaawards #primeminister #narendramodi #plastic #plasticfree #plasticwaste #travel #government #indiantourism #tourism #chardham #chardhamyatra #bangalore #travel #wanderlust #earth #responsibletravel #sustainability #wef #sustainabiltygoals2030</div>
+            <div class="why">🧠 The user is praising Recykal&#39;s Digital Deposit Refund System for managing plastic waste at Kedarnath Dham.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/reel/CnwhUnoKfdV/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/tharinigowda/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">circulardesign_india</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2023-01-23T12:09:34+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · general</span>
+            <span class="sent sent-neutral">
+              ⚪ Neutral
+            </span>
+            <div class="text">Large electronics manufacturers such as Apple are known to hold repair hostage- they plan obsolescence of their products, which customers are forced to replace. It is to much pressure from the Right to Repair movement that Apple has finally given in to providing some repair while still retaining as much control as possible. 
+
+The Ministry of Consumer Affairs (MCA), Govt of India, has set up a committee to come up with a Right to Repair framework. The important sectors for the initial focus of the framework are farming equipment, mobile phones &amp; tablets, consumer durables, automobiles &amp; automobile equipment.
+
+Under this framework, it would be mandatory for manufacturers to share their product details with customers so that they can either repair them by self or by third parties, rather than only depending on original manufacturers. Check out the site at www.righttorepairindia.in
+
+Now this makes it an interesting challenge for designers and engineers- how might we design for easy repair and maintenance? 
+
+Video credits: Tima Miroshnichenko/ Pexels
+
+----------
+
+#circulardesign #circulardesignindia #makeinindia #righttorepair #repair #electronics #apple #indiangovernment #sustainability #ewaste #circulareconomy #innovation #designstrategy #repair</div>
+            <div class="why">🧠 The word &#39;Recykal&#39; does not appear in the text or hashtags, making this an unrelated post about the Right to Repair movement.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/reel/Cnwc0HhBsAS/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/circulardesign_india/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">kairo.academy</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2023-01-15T12:23:35+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · careers</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">On the occassion of Makar Sankranthi &amp; Pongal, I’d like to share some exciting news with you all!
+
+I&#39;ve recently joined recykaldotcom (Asia&#39;s largest Circular Economy Marketplace, backed up by #morganstanley, Circulate Capital &amp; Triton Investment Advisors) as a Sr. #Growth Manager - #Marketing.
+
+I cannot wait to embark on this new journey!
+
+#growthmarketing #circulareconomy #marketing #growth #update #love
+#instagood #photooftheday #fashion #trending #explorepage #viral #tbt #like4like #follow #instadaily #repost #trendingnow #instalike #likeforlike</div>
+            <div class="why">🧠 The user is announcing a new job update regarding joining Recykal as a Senior Growth Manager for Marketing.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/Cnb4j9IPP01/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/kairo.academy/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
+        </div>
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">gowrishree</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2023-01-09T10:53:23+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">This brilliant campaign has cleared 1.63 Lakh of plastic waste at one of the toughest treks in India! 
 
 And for this they have won the Digital India Award as well😍
 
 Checkout the reel for more details. 
 
-Share it across so that this good wor</div>
-          <div class="m-f"><a href="https://www.instagram.com/reel/CnMQr9tscOG/" target="_blank" rel="noopener">open ↗</a></div>
+Share it across so that this good work reach as many as possible👏
+
+#recykal #recykaldotcom #uttarakhand #kedarnath #mannkibaat #digitalindiaawards #primeminister #narendramodi #plastic #plasticfree #plasticwaste #travel #government #indiantourism #tourism #chardham #chardhamyatra #bangalore #travel #wanderlust #earth #responsibletravel #trekking #kedarnathtrek #mahadev #uttarkhand #mountains #plasticfreeliving</div>
+            <div class="why">🧠 The user is praising Recykal&#39;s plastic cleanup campaign at Kedarnath and their Digital India Award.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/reel/CnMQr9tscOG/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/gowrishree/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#8a8577"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">aabhishek.deshpande</span><span class="m-when">2022-12-31</span></div>
-          <div class="m-txt"><em>(no text)</em></div>
-          <div class="m-f"><a href="https://www.instagram.com/reel/Cm10STvoIOL/" target="_blank" rel="noopener">open ↗</a></div>
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">aabhishek.deshpande</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-12-31T17:35:34+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · general</span>
+            <span class="sent sent-neutral">
+              ⚪ Neutral
+            </span>
+            <div class="nocontent">No text content (reaction / reshare)</div>
+            <div class="why">🧠 The provided text is empty, so there is no context or mention of the company to evaluate.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/reel/Cm10STvoIOL/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/aabhishek.deshpande/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">manasapamar</span><span class="m-when">2022-11-29</span></div>
-          <div class="m-txt">👯👯
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">manasapamar</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-11-29T13:29:44+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">👯👯
 Recykal 7th Anniversary
 #recykal7thanniversary #recykal #teamrecykal</div>
-          <div class="m-f"><a href="https://www.instagram.com/p/Cli-xWyKTtE/" target="_blank" rel="noopener">open ↗</a></div>
+            <div class="why">🧠 The user is celebrating Recykal&#39;s 7th anniversary with team photos and celebratory emojis.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/Cli-xWyKTtE/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/manasapamar/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#c9c3b4"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">manasapamar</span><span class="m-when">2022-11-29</span></div>
-          <div class="m-txt">A Memorable Day 😃
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">manasapamar</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-11-29T13:20:46+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">A Memorable Day 😃
 Recykal 7th Anniversary
 #recykal7thanniversary #teamrecykal#recykal</div>
-          <div class="m-f"><a href="https://www.instagram.com/p/Cli9vtxKOfi/" target="_blank" rel="noopener">open ↗</a></div>
+            <div class="why">🧠 The user is celebrating Recykal&#39;s 7th anniversary with positive team photos and hashtags.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/Cli9vtxKOfi/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/manasapamar/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">manasapamar</span><span class="m-when">2022-11-27</span></div>
-          <div class="m-txt">Love you Zindagiii ......🥰💃
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">manasapamar</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-11-27T03:42:40+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">Love you Zindagiii ......🥰💃
 #recykal #teamrecykal #recykal7thanniversary#beautifulladies#instareels #instapost</div>
-          <div class="m-f"><a href="https://www.instagram.com/reel/Clcxm11pTRd/" target="_blank" rel="noopener">open ↗</a></div>
+            <div class="why">🧠 The user mentioned Recykal in the context of celebrating the company&#39;s 7th anniversary with team members.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/reel/Clcxm11pTRd/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/manasapamar/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#8a8577"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">zaidan_akbar</span><span class="m-when">2022-11-15</span></div>
-          <div class="m-txt">The place where fairy tales comes to life. 
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">zaidan_akbar</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-11-15T05:36:35+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · general</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">The place where fairy tales comes to life. 
 
 The time where you no longer know whether this is a dream or reality.
 
 #B20 #G20 #indonesia</div>
-          <div class="m-f"><a href="https://www.instagram.com/p/Ck-FfpzydcX/" target="_blank" rel="noopener">open ↗</a></div>
+            <div class="why">🧠 The mention of Recykal is missing from the post text, and the content is entirely about an event in Indonesia unrelated to the company.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/Ck-FfpzydcX/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/zaidan_akbar/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#8a8577"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">samssocialmediaclub</span><span class="m-when">2022-11-11</span></div>
-          <div class="m-txt">~
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">samssocialmediaclub</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-11-11T07:37:46+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · careers</span>
+            <span class="sent sent-neutral">
+              ⚪ Neutral
+            </span>
+            <div class="text">~
 🇮🇳🇮🇳 THE BEST SOCIAL MEDIA JOBS TODAY INDIA! 🇮🇳🇮🇳 
 
 See a job you like?! Don’t forget to save the post so you don’t lose it! ☺️
 
 All these jobs and more are listed on our website, link in the bio! 👊</div>
-          <div class="m-f"><a href="https://www.instagram.com/p/Ck0ALwlMV_z/" target="_blank" rel="noopener">open ↗</a></div>
+            <div class="why">🧠 The mention of Recykal is unrelated to the company, as it is just part of a generic job listing aggregation post by a third-party account.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/Ck0ALwlMV_z/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/samssocialmediaclub/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#c9c3b4"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">upplasticathon2022</span><span class="m-when">2022-11-01</span></div>
-          <div class="m-txt">Presenting one of our Top 20 Shortlisted Applicants for the UP Plasticathon 2022:
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">upplasticathon2022</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-11-01T10:26:22+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · general</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">Presenting one of our Top 20 Shortlisted Applicants for the UP Plasticathon 2022:
 Recykal
 
 #upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement
 
-Government of Uttar Pradesh UP CLIMATE C</div>
-          <div class="m-f"><a href="https://www.instagram.com/p/Ckajh2vve4z/" target="_blank" rel="noopener">open ↗</a></div>
+Government of Uttar Pradesh UP CLIMATE CHANGE AUTHORITY MoEF&amp;CC GIZ India SUP Free UP Environmental Management Centre Pvt Ltd Federal Ministry for the Environment, Nature Conservation, Nuclear Safety and Consumer Protection</div>
+            <div class="why">🧠 The post mentions Recykal as a shortlisted applicant for the UP Plasticathon 2022 initiative focused on plastic waste management.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/Ckajh2vve4z/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/upplasticathon2022/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#8a8577"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">upplasticathon2022</span><span class="m-when">2022-10-16</span></div>
-          <div class="m-txt">Get ready for the Pitching Session on 17th October 2022 from 10.30am to 1.30pm IST. All the best to all the shortlisted participants.
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">upplasticathon2022</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-10-16T20:23:57+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · general</span>
+            <span class="sent sent-neutral">
+              ⚪ Neutral
+            </span>
+            <div class="text">Get ready for the Pitching Session on 17th October 2022 from 10.30am to 1.30pm IST. All the best to all the shortlisted participants.
 
 The Jury Members for Theme 1 (Redefine Packaging) are:
-1) Mr. Ashish Tiwari (IFS, Secretary, DoEF&amp;CC, Gov</div>
-          <div class="m-f"><a href="https://www.instagram.com/p/CjybMq6LEf2/" target="_blank" rel="noopener">open ↗</a></div>
+1) Mr. Ashish Tiwari (IFS, Secretary, DoEF&amp;CC, Government of UP)
+2) Mr. Lalit Sharma (Technical Expert, (GIZ) GmbH)
+3) Mr. Nikhil Mahajan (VP, Sales and Marketing, Empowera Technorganics)
+4) Mr. Karan Mehta (Principal, Peak Ventures Partner)
+
+The Jury Members for Theme 2 (Sustainable Plastic Management) are:
+1) Mr. Mahendra Tanwar (IAS, Vice Chairman, Gorakhpur Development Authority)
+2) Mr. Vivek Jaisree Mohandas (Technical Expert, (GIZ) GmbH)
+3) Mr. Saurabh Shah (Managing Director, Landbell GreenForest Solutions)
+4) Mr. Matteo Chiampo (Director of Operations, SecondMuse)
+
+#upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement
+
+Government of Uttar Pradesh  UP CLIMATE CHANGE AUTHORITY MoEF&amp;CC GIZ India German Federal Ministry for the Environment, Nature Conservation and Nuclear Safety (BMU) SUP Free UP Environmental Management Centre Pvt Ltd</div>
+            <div class="why">🧠 The word Recykal is not mentioned in the post text, making this an unrelated social media post about a plasticathon event.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/CjybMq6LEf2/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/upplasticathon2022/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">nasscomdeeptech</span><span class="m-when">2022-10-14</span></div>
-          <div class="m-txt">“At recykal_com we are accelerating sustainability through data.”
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">nasscomdeeptech</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-10-14T11:16:00+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">“At recykal_com we are accelerating sustainability through data.”
 
 The inspiring Anirudha Jalan discusses more Recykal Foundation, our premier STARTUP SHOWCASE at the #NPC2022 Virtual Summit.
 
-#NPC2022 #IndiaProductified #WorldClassFromIndi</div>
-          <div class="m-f"><a href="https://www.instagram.com/p/CjsS5lMjNHs/" target="_blank" rel="noopener">open ↗</a></div>
+#NPC2022 #IndiaProductified #WorldClassFromIndia #productconclave</div>
+            <div class="why">🧠 The user is praising Recykal and its foundation for accelerating sustainability and participating in the NPC2022 Virtual Summit.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/CjsS5lMjNHs/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/nasscomdeeptech/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#1a7f46"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">upplasticathon2022</span><span class="m-when">2022-10-13</span></div>
-          <div class="m-txt">Congratulations to the Top 10 shortlisted applicants under Theme 2- Sustainable Plastic Management: Development of decentralized and sustainable plastic waste management and monitoring system.
-We wish you all the very best for the upcoming </div>
-          <div class="m-f"><a href="https://www.instagram.com/p/Cjpx8l4sGr1/" target="_blank" rel="noopener">open ↗</a></div>
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">upplasticathon2022</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-10-13T11:49:34+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · general</span>
+            <span class="sent sent-neutral">
+              ⚪ Neutral
+            </span>
+            <div class="text">Congratulations to the Top 10 shortlisted applicants under Theme 2- Sustainable Plastic Management: Development of decentralized and sustainable plastic waste management and monitoring system.
+We wish you all the very best for the upcoming Pitching Session on 17th October 2022!
+
+#upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement
+
+Government of Uttar Pradesh UP CLIMATE CHANGE AUTHORITY MoEF&amp;CC GIZ India German Federal Ministry for the Environment, Nature Conservation and Nuclear Safety (BMU) SUP Free UP Environmental Management Centre Pvt Ltd</div>
+            <div class="why">🧠 The post mentions a government-backed plasticathon event in Uttar Pradesh and does not reference Recykal.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/Cjpx8l4sGr1/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/upplasticathon2022/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#c9c3b4"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">mrsbottleand_brush</span><span class="m-when">2022-09-21</span></div>
-          <div class="m-txt">Newspaper doll..,.....
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">mrsbottleand_brush</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-09-21T06:54:11+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">Newspaper doll..,.....
 .
 .
 .
 .
 .
 .
-craft#bestoutofwaste #newspaperart #newspapercraft #recycle #reuse #recyclereducereuse #homedecore #decoration #instacrafts #instagood #indianartist #indiancraft #instapic #instagood #instaartwork #instacr</div>
-          <div class="m-f"><a href="https://www.instagram.com/p/Ciwmp4YMRxC/" target="_blank" rel="noopener">open ↗</a></div>
+craft#bestoutofwaste #newspaperart #newspapercraft #recycle #reuse #recyclereducereuse #homedecore #decoration #instacrafts #instagood #indianartist #indiancraft #instapic #instagood #instaartwork #instacrafts #basket #pink #reduce #reducewaste #workfromhome #beauty #happiness #pearl #instagramers #instagram #artforsalebyartist</div>
+            <div class="why">🧠 The mention of &#39;</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/p/Ciwmp4YMRxC/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/mrsbottleand_brush/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
         </div>
-<div class="m">
-          <div class="m-h"><span class="sdot" style="background:#c9c3b4"></span>
-            <span class="m-plat">📸 Instagram</span>
-            <span class="m-who">ncoldpressed</span><span class="m-when">2022-09-21</span></div>
-          <div class="m-txt">Our juices made some crazy noise at TEDx Hyderabad!🔥
+        
+        <div class="m">
+          <div class="rail rail-instagram"></div>
+          <div class="body">
+            <div class="head">
+              <div class="av ic-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+  
+</div>
+              <div class="who">
+                <div class="n">ncoldpressed</div>
+                <div class="h">Instagram</div>
+              </div>
+              <div class="when">2022-09-21T05:23:23+0000</div>
+            </div>
+            <span class="kind">
+              Mentioned in a post
+              
+            </span>
+            <span class="prio prio-P4">P4 · appreciation</span>
+            <span class="sent sent-positive">
+              🟢 Positive
+            </span>
+            <div class="text">Our juices made some crazy noise at TEDx Hyderabad!🔥
 
 Associating with TEDx is always an exhilarating, nerve-wracking, and rewarding experience! 
 
-Our Team still doesn’t have enough words to describe the crowds and the feedback they receive</div>
-          <div class="m-f"><a href="https://www.instagram.com/reel/CiwbSAThAcr/" target="_blank" rel="noopener">open ↗</a></div>
-        </div>
+Our Team still doesn’t have enough words to describe the crowds and the feedback they received for the juices. IT WAS CRAZY! 
 
-<footer>
-  Auto-generated snapshot · read-only. Interactive case management (AI replies, assign/accept, SLA, response bank)
-  runs in the live app. &nbsp;·&nbsp; Recykal Social Listening.
-</footer>
-</div></body></html>
+tedxhyd recykal_com Can’t wait to be in everyone’s hands once again!
+
+#tedx #tedxhyderabad #tedxhyd #tedtalks #love #ncoldpressedxtedx #ncoldpressedjuices #coldpressedjuices</div>
+            <div class="why">🧠 The cold-pressed juice brand tagged Recykal in a celebratory post about their partnership/presence at TEDx Hyderabad.</div>
+            
+            <div class="links">
+              <a href="https://www.instagram.com/reel/CiwbSAThAcr/" target="_blank">↗ Open original</a>
+              <a href="https://www.instagram.com/ncoldpressed/" target="_blank">View profile</a>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+      
+    </main>
+  </div>
+
+  <script>
+    setTimeout(function(){ void 0; }, 90000);
+  </script>
+<div style="position:fixed;bottom:14px;right:14px;z-index:9999;background:#2e2a22;color:#f7f1e6;font:600 12px Poppins,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only snapshot · live actions run in the app</div></body>
+</html>

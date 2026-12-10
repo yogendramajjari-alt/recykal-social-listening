@@ -1,0 +1,124 @@
+/* ============================================================
+   BLACK & GOLD THEME + 3D  — loaded after each page's base
+   styles, so it re-skins the whole dashboard to a dark theme
+   with gold accents and 3D depth without rewriting templates.
+   ============================================================ */
+
+/* ---- dark palette: redefine the shared tokens (true black + richer gold) ---- */
+:root{
+  --bg:#070707 !important;
+  --bg-side:#0d0c0a !important;
+  --card:#141310 !important;
+  --ink:#f6eed9 !important;
+  --ink-soft:#cbbfa0 !important;
+  --muted:#9a8f76 !important;
+  --muted2:#8c8268 !important;
+  --line:#3a3115 !important;
+  --line-soft:#241d0f !important;
+  --accent:#e8c45c !important;      /* richer gold */
+  --accent-soft:#2c2409 !important;
+  --btn:#e8c45c !important;         /* gold primary button */
+  /* metallic gold helpers for the 3D layer */
+  --gold:#e8c45c;
+  --gold-lite:#f9e79a;
+  --gold-dark:#9c7a2a;
+  --goldgrad:linear-gradient(135deg,#f9e79a 0%,#e3b63f 48%,#9c7a2a 100%);
+  --black:#000;
+}
+
+body{background:var(--bg) !important;color:var(--ink) !important;}
+
+/* ---- re-skin hardcoded light spots to dark ---- */
+.nav a:hover{background:#221d12 !important;color:var(--ink) !important;}
+.nav a.active{border-color:#4a3d1c !important;}
+.nav a .ct{background:#2a2410 !important;color:#d9b24e !important;}
+.cal td{background:#221d12 !important;color:var(--ink-soft) !important;}
+.cal td.empty{background:transparent !important;}
+.daybar .track,.brow .tk{background:#241f13 !important;}
+.seg{background:#16130d !important;}
+.seg a.on{background:#2a2410 !important;color:var(--ink) !important;}
+.err{background:#2a1410 !important;border-color:#5a2a1f !important;color:#f0a98c !important;}
+.empty{background:var(--card) !important;border-color:var(--line) !important;}
+.mode.live{background:#13301f !important;color:#7fd3a0 !important;border-color:#1f5a3a !important;}
+.mode.mock,.mode{border-color:#4a3d1c !important;}
+.stat.today,.tile.today{background:var(--card) !important;}
+.b-long{background:#2a2410 !important;color:#d9b24e !important;}
+
+/* content text that was dark -> light */
+.m .text,.row .txt,.vt,.ptext{color:#e9e0c9 !important;}
+
+/* buttons: gold primary with dark text */
+.btn.primary,.btn:not(.ghost){color:#1b1712 !important;}
+.btn.ghost{color:var(--ink) !important;border-color:var(--ink) !important;}
+.btn.ghost:hover{background:var(--ink) !important;color:#1b1712 !important;}
+
+/* ---- 3D lift on hover for every card ---- */
+.tile,.panel,.stat,.m,.row{
+  transition:transform .2s cubic-bezier(.2,.7,.3,1), box-shadow .2s;
+  border-color:#3a321f !important;
+  box-shadow:0 1px 1px rgba(0,0,0,.4), 0 12px 28px rgba(0,0,0,.45);
+}
+.tile:hover,.panel:hover,.stat:hover,.m:hover,.row:hover{
+  transform:translateY(-4px);
+  box-shadow:0 2px 4px rgba(0,0,0,.45), 0 22px 46px rgba(0,0,0,.55),
+             0 0 0 1px rgba(217,178,78,.25);
+}
+
+/* ---- dark hero tiles -> deep black with a gold gradient border + sheen ---- */
+.stat.total,.tile.hero,.tile.hero-t,.tile.vids{
+  background:
+    linear-gradient(160deg,#2a2518,#0d0b07) padding-box,
+    var(--goldgrad) border-box !important;
+  border:1.6px solid transparent !important;
+  box-shadow:
+    0 16px 34px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.1),
+    inset 0 -16px 30px rgba(0,0,0,.5) !important;
+}
+.stat.total .num,.tile.hero .num,.tile.hero-t .num,.tile.vids .num{
+  background:var(--goldgrad);
+  -webkit-background-clip:text;background-clip:text;color:transparent !important;
+  position:relative;z-index:1;
+}
+.stat.total .lab,.tile.hero .lab,.tile.hero-t .lab,.tile.vids .lab{color:#d9c79b !important;position:relative;z-index:1;}
+/* slow diagonal gold sheen sweeping across the black hero tiles */
+.stat.total,.tile.hero,.tile.hero-t,.tile.vids{position:relative;overflow:hidden;}
+.stat.total::after,.tile.hero::after,.tile.hero-t::after,.tile.vids::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(115deg,transparent 34%,rgba(249,231,154,.16) 50%,transparent 64%);
+  transform:translateX(-130%);animation:sheen 7s ease-in-out infinite;
+}
+@keyframes sheen{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+
+/* ---- glossy 3D sphere badges with a black-gold ring ---- */
+.subcircle,.circle{
+  background-image:radial-gradient(circle at 32% 24%, rgba(255,255,255,.42), rgba(255,255,255,0) 54%) !important;
+  box-shadow:
+    0 22px 46px rgba(0,0,0,.6),
+    0 0 0 4px var(--black),
+    0 0 0 8px var(--gold),
+    inset 0 -16px 32px rgba(0,0,0,.35),
+    inset 0 12px 24px rgba(255,255,255,.22) !important;
+}
+.subcircle .full,.circle .full{color:#fff;opacity:.9;}
+
+/* ---- gold accents on section + table headers ---- */
+table.v thead th,table.posts thead th{
+  border-bottom:2px solid transparent !important;border-image:var(--goldgrad) 1 !important;
+  background:#141009 !important;
+}
+.sec::before{
+  content:"";display:inline-block;width:14px;height:3px;border-radius:3px;
+  background:var(--goldgrad);margin-right:9px;vertical-align:middle;
+}
+.nav a.active{box-shadow:inset 3px 0 0 var(--gold);}
+.tile.li{box-shadow:0 0 0 2px rgba(217,178,78,.55), 0 14px 28px rgba(10,102,194,.22) !important;}
+
+/* ---- header title: gold gradient wordmark feel ---- */
+.top h1,.hero h1{color:var(--ink) !important;}
+
+/* ---- Recykal logo is a black SVG; force it to pure WHITE on dark
+   (brand rule: logo is black or white only, never tinted) ---- */
+.brand img,.brand .wordmark{filter:brightness(0) invert(1);}
+
+/* (floating orb removed — keeping it classy) */

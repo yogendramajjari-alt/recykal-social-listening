@@ -1,0 +1,2465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · Instagram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2; --bg-side:#efe7d7; --card:#fffdf8; --ink:#2b2620; --ink-soft:#6c6456;
+      --muted2:#a39a86; --line:#e7ddc9; --line-soft:#efe8d9; --accent:#d4571f; --accent-soft:#f7e9dc;
+      --btn:#2e2a22; --li:#0A66C2; --ig:#d62976; --fb:#1877F2; --yt:#FF0000;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+    .brand img{height:30px}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-10px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-6px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;gap:9px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .foot{margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px;line-height:1.7}
+
+    .main{padding:30px 38px 70px;max-width:1120px}
+    .hero{display:flex;align-items:center;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+    .hero .back{font-size:12.5px;color:var(--muted2);text-decoration:none}
+    .hero h1{font-size:30px;font-weight:700;margin:4px 0 2px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+    .pm{width:40px;height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+    .pm svg{width:21px;height:21px;fill:#fff}
+    .pm-linkedin{background:var(--li)} .pm-instagram{background:var(--ig)} .pm-facebook{background:var(--fb)}
+    .hero .sub{color:var(--ink-soft);font-size:13px}
+    .circle{margin-left:auto;width:148px;height:148px;border-radius:50%;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+    .c-linkedin{background:var(--li);box-shadow:0 10px 30px rgba(10,102,194,.25)}
+    .c-instagram{background:var(--ig);box-shadow:0 10px 30px rgba(214,41,118,.25)}
+    .c-facebook{background:var(--fb);box-shadow:0 10px 30px rgba(24,119,242,.25)}
+    .circle .big{font-size:36px;font-weight:800;line-height:1;letter-spacing:-.02em}
+    .circle .lbl{font-size:10.5px;font-weight:600;opacity:.92;margin-top:6px;letter-spacing:.04em}
+    .circle .full{font-size:10px;opacity:.8;margin-top:2px}
+
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:28px}
+    .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+    .tile .lab{font-size:12px;color:var(--ink-soft);font-weight:500}
+    .tile .num{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+    .tile.hero-t{background:var(--btn)} .tile.hero-t .lab{color:#c9bfa8} .tile.hero-t .num{color:#fff}
+
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+    .panel h3{font-size:12.5px;font-weight:700;margin:0 0 14px}
+    .bars{display:flex;flex-direction:column;gap:9px}
+    .brow{display:grid;grid-template-columns:86px 1fr 42px;align-items:center;gap:10px;font-size:12px;color:var(--ink-soft)}
+    .brow .tk{height:13px;background:#f3ecdd;border-radius:5px;overflow:hidden}
+    .brow .fill{height:100%;border-radius:5px}
+    .brow .v{text-align:right;font-weight:700;color:var(--ink)}
+
+    .sec{font-size:12.5px;font-weight:700;margin:22px 0 12px}
+    table.v{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    table.v th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+    table.v td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+    table.v tr:last-child td{border-bottom:0}
+    .vt{max-width:360px;color:#39332b;line-height:1.4}
+    .r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+    .when{color:var(--muted2);white-space:nowrap;font-size:12px}
+    a.open{color:var(--accent);text-decoration:none;font-weight:600;font-size:12px}
+    .row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:9px;box-shadow:var(--shadow)}
+    .row .meta{font-size:12px;color:var(--muted2);margin-bottom:4px}
+    .row .txt{font-size:13px;color:#39332b;line-height:1.45}
+    .empty{color:var(--muted2);font-size:13px;padding:14px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+    .mode{font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:30px;border:1px solid #f0d9c6;background:var(--accent-soft);color:var(--accent);align-self:flex-start;margin-top:8px}
+    .notice{background:#fbf6ea;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin-bottom:24px;font-size:13px;line-height:1.6;color:#4a4335}
+    .notice b{color:var(--ink)} .notice code{background:#efe7d5;padding:1px 6px;border-radius:5px;font-size:12px}
+    .locked{color:var(--muted2);font-size:19px}
+    .locknote{font-size:10px;color:var(--muted2);font-weight:500;margin-top:3px}
+    @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:20px 16px}.grid2{grid-template-columns:1fr}.circle{margin:0}table.v{display:block;overflow-x:auto}}
+  </style>
+  <link rel="stylesheet" href="static/premium.css">
+</head>
+<body>
+
+
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><img src="static/recykal-logo-black.svg" alt="Recykal"></div>
+      <div class="brand-sub">Social Listening</div>
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="index.html">🔔 Mentions</a>
+        <a href="cases.html">🗂️ Cases</a>
+        <a href="leads.html">🤝 Leads</a>
+        <a href="responses.html">💬 Response bank</a>
+        <a href="content.html">📈 Content performance</a>
+      </nav>
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="platform-linkedin.html" class="">LinkedIn</a>
+        <a href="platform-instagram.html" class="active">Instagram</a>
+        <a href="platform-facebook.html" class="">Facebook</a>
+        <a href="platform-youtube.html">YouTube</a>
+      </nav>
+      <div class="foot">Live when this platform's<br>API keys are added</div>
+    </aside>
+
+    <main class="main">
+      <div class="hero">
+        <div>
+          <a class="back" href="content.html">← Content performance</a>
+          <h1><span class="pm pm-instagram">
+  <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/></svg>
+  
+</span>Recykal on Instagram</h1>
+          <div class="sub">181 posts tracked · 867,150 impressions</div>
+          
+        </div>
+        <div class="circle c-instagram">
+          <div class="big">29.7K</div>
+          <div class="lbl">FOLLOWERS</div>
+          <div class="full">29,685</div>
+        </div>
+      </div>
+
+      
+      
+      
+
+      <div class="tiles">
+        <div class="tile hero-t"><div class="lab">Posts tracked</div><div class="num">181</div></div>
+        <div class="tile"><div class="lab">Views</div><div class="num">867.1K</div></div>
+        <div class="tile"><div class="lab">Likes</div><div class="num">21.2K</div></div>
+        <div class="tile"><div class="lab">Comments</div><div class="num">523</div></div>
+        <div class="tile"><div class="lab">Shares</div><div class="num">5.4K</div></div>
+        <div class="tile"><div class="lab">Saves</div><div class="num">2.9K</div></div>
+      </div>
+
+      
+      <div class="grid2">
+        <div class="panel"><h3>Audience — Age <small style="color:var(--muted2);font-weight:500">· % of followers</small></h3><div class="bars">
+          
+          <div class="brow"><span>25-34</span><span class="tk"><span class="fill" style="width:100.0%;background:var(--ig)"></span></span><span class="v">50.3%</span></div><div class="brow"><span>35-44</span><span class="tk"><span class="fill" style="width:56.0%;background:var(--ig)"></span></span><span class="v">28.5%</span></div><div class="brow"><span>18-24</span><span class="tk"><span class="fill" style="width:20.0%;background:var(--ig)"></span></span><span class="v">10.1%</span></div><div class="brow"><span>45-54</span><span class="tk"><span class="fill" style="width:15.0%;background:var(--ig)"></span></span><span class="v">7.6%</span></div><div class="brow"><span>55-64</span><span class="tk"><span class="fill" style="width:4.0%;background:var(--ig)"></span></span><span class="v">2.2%</span></div><div class="brow"><span>65+</span><span class="tk"><span class="fill" style="width:1.0%;background:var(--ig)"></span></span><span class="v">0.8%</span></div><div class="brow"><span>13-17</span><span class="tk"><span class="fill" style="width:0.0%;background:var(--ig)"></span></span><span class="v">0.4%</span></div>
+        </div></div>
+        <div class="panel"><h3>Audience — Location <small style="color:var(--muted2);font-weight:500">· top cities</small></h3><div class="bars">
+          
+          <div class="brow"><span>Bengaluru, Karnataka</span><span class="tk"><span class="fill" style="width:100.0%;background:var(--accent)"></span></span><span class="v">11.0%</span></div><div class="brow"><span>Mumbai, Maharashtra</span><span class="tk"><span class="fill" style="width:90.0%;background:var(--accent)"></span></span><span class="v">9.9%</span></div><div class="brow"><span>Delhi, Delhi</span><span class="tk"><span class="fill" style="width:80.0%;background:var(--accent)"></span></span><span class="v">8.8%</span></div><div class="brow"><span>Hyderabad, Telangana</span><span class="tk"><span class="fill" style="width:57.0%;background:var(--accent)"></span></span><span class="v">6.3%</span></div><div class="brow"><span>Chennai, Tamil Nadu</span><span class="tk"><span class="fill" style="width:53.0%;background:var(--accent)"></span></span><span class="v">5.9%</span></div><div class="brow"><span>Pune, Maharashtra</span><span class="tk"><span class="fill" style="width:50.0%;background:var(--accent)"></span></span><span class="v">5.5%</span></div><div class="brow"><span>Ahmedabad, Gujarat</span><span class="tk"><span class="fill" style="width:48.0%;background:var(--accent)"></span></span><span class="v">5.3%</span></div><div class="brow"><span>Chanda Nagar, Telangana</span><span class="tk"><span class="fill" style="width:35.0%;background:var(--accent)"></span></span><span class="v">3.9%</span></div>
+        </div></div>
+      </div>
+      
+
+      <div class="sec">Posts — what we published &amp; how it performed
+        <span style="color:var(--muted2);font-weight:500">· 181 most recent of 181 (newest first)</span></div>
+      
+      <table class="v">
+        <thead><tr><th>Post</th><th>Posted</th><th style="text-align:right">Views</th>
+          <th style="text-align:right">Likes</th><th style="text-align:right">Comments</th>
+          <th style="text-align:right">Shares</th><th></th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td><div class="vt">We are proud to take another meaningful step towards building a more sustainable and circular future for Telangana!
+
+At the Invest…</div></td>
+            <td class="when">2026-12-10 06:45</td>
+            <td class="r">3,467</td>
+            <td class="r">102</td>
+            <td class="r">0</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/p/Dgwimzwn76j/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Aaj ka scrap rate, aur doosre state mein scrap bechne ka GST sawaal 🧾
+
+📍 Top rates (10 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · …</div></td>
+            <td class="when">2026-12-10 02:35</td>
+            <td class="r">1,001</td>
+            <td class="r">19</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgwF-vZzJOh/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and your GST questions on HSN, rate and e-way bill 🧾
+
+📍 Top rates (9 Dec, projection, ₹/kg)
+🟥 Uttar Pradesh · PE…</div></td>
+            <td class="when">2026-12-09 02:30</td>
+            <td class="r">1,784</td>
+            <td class="r">18</td>
+            <td class="r">0</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgtgoN3zig5/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">ये ट्रक आपके यार्ड में आ सकता था। 🚛 पर नीलामी कब हुई, पता ही नहीं चला।
+
+Scrap lots from different portals, one place: Recykal Auct…</div></td>
+            <td class="when">2026-12-08 11:37</td>
+            <td class="r">2,778</td>
+            <td class="r">31</td>
+            <td class="r">0</td>
+            <td class="r">17</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Dgr6cYJTb6u/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal is the Presenting Partner of the 2nd ESG, Climate Tech &amp; Circular Economy Summit &amp; Awards 2026. Find us at the Recykal sta…</div></td>
+            <td class="when">2026-12-08 09:37</td>
+            <td class="r">971</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DgrstOazg6_/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">📊 Scrap Price Projection · 8 Dec 2026 (₹/kg)
+
+Top rates today:
+• PET Bottle Clear — Uttar Pradesh ₹58.74–59.47 /kg
+• PET Bottle Gr…</div></td>
+            <td class="when">2026-12-08 02:30</td>
+            <td class="r">2,429</td>
+            <td class="r">29</td>
+            <td class="r">0</td>
+            <td class="r">13</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Dgq71D7Thm1/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Telangana roadways ki 24 purani gaadiyan, auction mein ♻️ Par har koi nahi kharid sakta 👇
+
+TGSRTC Zonal Workshop, Karimnagar · MST…</div></td>
+            <td class="when">2026-12-07 09:51</td>
+            <td class="r">8,322</td>
+            <td class="r">87</td>
+            <td class="r">31</td>
+            <td class="r">136</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgpJftbTQXV/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Hindalco plans to triple its copper recycling ♻️
+
+📍 Hindalco&#39;s copper recycling plan
+🟥 Today: 50,000 tonnes a year
+🟥 Plan: 1,50,00…</div></td>
+            <td class="when">2026-12-07 07:29</td>
+            <td class="r">2,509</td>
+            <td class="r">29</td>
+            <td class="r">13</td>
+            <td class="r">18</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Dgo5NoOzJFx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🔝 Aaj ke top rates — 7 Dec 2026 (₹/kg)
+PET Clear · Jammu &amp; Kashmir ₹58.69–59.31
+PET Green · Jammu &amp; Kashmir ₹48.72–49.27
+MS Scrap …</div></td>
+            <td class="when">2026-12-07 02:30</td>
+            <td class="r">13,929</td>
+            <td class="r">205</td>
+            <td class="r">2</td>
+            <td class="r">95</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgoXAsHTBpn/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and the new GST rule for PET scrap 🧾
+
+📍 Top rates (4 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear…</div></td>
+            <td class="when">2026-12-04 02:30</td>
+            <td class="r">1,103</td>
+            <td class="r">10</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DggotdjTve8/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (3 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear: 58…</div></td>
+            <td class="when">2026-12-03 02:30</td>
+            <td class="r">860</td>
+            <td class="r">12</td>
+            <td class="r">0</td>
+            <td class="r">6</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgeD2NWTxpj/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">SAIL ko chahiye 9,000 tonnes steel scrap 🏭 Par sharten dekhiye 👇
+
+Salem Steel Plant (SAIL) · GeM tender with reverse auction · Ste…</div></td>
+            <td class="when">2026-12-02 10:04</td>
+            <td class="r">12,453</td>
+            <td class="r">143</td>
+            <td class="r">23</td>
+            <td class="r">154</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgcS8qnOE6A/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (2 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear: 58…</div></td>
+            <td class="when">2026-12-02 02:30</td>
+            <td class="r">1,823</td>
+            <td class="r">24</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgbfCeRTCXq/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A milestone is never built in a day. And it is never built by one person.
+
+Behind Recykal&#39;s 11-year journey are countless ideas, c…</div></td>
+            <td class="when">2026-12-01 11:14</td>
+            <td class="r">4,421</td>
+            <td class="r">192</td>
+            <td class="r">0</td>
+            <td class="r">22</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgZ1zcUuZkU/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (1 Dec, projection, ₹/kg)
+🟥 Uttarakhand · PET Bottle Clear: 57.61–…</div></td>
+            <td class="when">2026-12-01 02:30</td>
+            <td class="r">2,377</td>
+            <td class="r">26</td>
+            <td class="r">1</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgY6WGBzduI/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">सरकार हर हफ़्ते सैकड़ों चीज़ें नीलाम करती है… और आपको ख़बर तक नहीं होती 🔒
+
+As on 29 Nov: 347 auctions close this week on Recykal A…</div></td>
+            <td class="when">2026-11-30 10:00</td>
+            <td class="r">1,725</td>
+            <td class="r">15</td>
+            <td class="r">6</td>
+            <td class="r">8</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgXI1juOckH/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">तांबा, पीतल, एल्युमिनियम ✨ The shiny scrap, up for auction in 4 states this week.
+
+🟠 Haryana (Gurgaon): copper bar &amp; copper wire s…</div></td>
+            <td class="when">2026-11-27 07:33</td>
+            <td class="r">2,907</td>
+            <td class="r">31</td>
+            <td class="r">2</td>
+            <td class="r">11</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgPJp1rOfmf/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and where to buy it 🔨
+
+📍 Top rates (27 Nov, projection, ₹/kg)
+🟥 Uttar Pradesh · PET Bottle Clear: 58.08–59.84 · …</div></td>
+            <td class="when">2026-11-27 02:30</td>
+            <td class="r">5,078</td>
+            <td class="r">63</td>
+            <td class="r">4</td>
+            <td class="r">21</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgOnH-IzcA4/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">आख़िरी सवारी: स्क्रैपयार्ड तक 🎫
+
+Roadways and city-bus companies in 7 states are auctioning their old vehicles (ELV) on MSTC: 19 a…</div></td>
+            <td class="when">2026-11-26 08:56</td>
+            <td class="r">1,367</td>
+            <td class="r">14</td>
+            <td class="r">0</td>
+            <td class="r">6</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgMuTv4O0qX/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">“भाई, आज का रेट?” 📲 Every scrap group, every morning. Here’s today’s answer (Thu 26 Nov, projection, ₹/kg):
+
+♻️ PET Bottle Clear: …</div></td>
+            <td class="when">2026-11-26 02:30</td>
+            <td class="r">1,092</td>
+            <td class="r">8</td>
+            <td class="r">0</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgMCUdoTLmr/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Delhi Police is auctioning its old vehicles 🔑 and so are 8 more Delhi govt offices, this week.
+
+🚓 Delhi Police (North District): c…</div></td>
+            <td class="when">2026-11-25 09:52</td>
+            <td class="r">2,927</td>
+            <td class="r">29</td>
+            <td class="r">1</td>
+            <td class="r">19</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgKP6rUOMQ2/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Top scrap rate today 📍 and where to buy it (Wed 25 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu · MS Scrap: 36.89–37.92 · HMS: 37.32–37.76…</div></td>
+            <td class="when">2026-11-25 02:30</td>
+            <td class="r">2,933</td>
+            <td class="r">49</td>
+            <td class="r">0</td>
+            <td class="r">10</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgJdj11TfR0/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">यात्रीगण कृपया ध्यान दें 🚆 9 railway scrap e-auctions close tomorrow (25 Nov)
+
+📍 Visakhapatnam 11:40 · Raipur 12:30 · Jhansi 13:00…</div></td>
+            <td class="when">2026-11-24 09:13</td>
+            <td class="r">1,471</td>
+            <td class="r">14</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgHmsO9uWU2/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and where to buy it 🔨
+
+📍 State rates (24 Nov, projection, ₹/kg)
+🟥 Uttarakhand · PET Bottle Clear: 56.79–59.17
+🟥U…</div></td>
+            <td class="when">2026-11-24 02:30</td>
+            <td class="r">13,698</td>
+            <td class="r">226</td>
+            <td class="r">3</td>
+            <td class="r">94</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgG4tKNz9Mx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Karnataka: 5 scrap transformer tenders, one seller, last date tomorrow ⚡
+
+CESCOM (Chamundeshwari Electricity Supply Corporation) i…</div></td>
+            <td class="when">2026-11-23 10:20</td>
+            <td class="r">4,883</td>
+            <td class="r">66</td>
+            <td class="r">0</td>
+            <td class="r">38</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgFJio3Ocsn/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Mon 23 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.8…</div></td>
+            <td class="when">2026-11-23 02:30</td>
+            <td class="r">1,475</td>
+            <td class="r">19</td>
+            <td class="r">0</td>
+            <td class="r">8</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DgET98GT-yP/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Sat 21 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.6…</div></td>
+            <td class="when">2026-11-21 02:21</td>
+            <td class="r">1,135</td>
+            <td class="r">11</td>
+            <td class="r">0</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df_JCT5OzgE/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Main character energy, everyday hero moments and hearts that make a difference! 💙✨
+
+From shared smiles to special shoutouts, here&#39;…</div></td>
+            <td class="when">2026-11-20 12:56</td>
+            <td class="r">2,131</td>
+            <td class="r">90</td>
+            <td class="r">0</td>
+            <td class="r">21</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df9svE9uMEs/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Fri 20 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.5…</div></td>
+            <td class="when">2026-11-20 02:54</td>
+            <td class="r">1,160</td>
+            <td class="r">7</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df8n50lO1WC/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Thu 19 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear:…</div></td>
+            <td class="when">2026-11-19 02:46</td>
+            <td class="r">905</td>
+            <td class="r">11</td>
+            <td class="r">0</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df6CSdau7sG/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">ISRO, CBI, CRPF and state roadways are selling their old vehicles 🚗 (as on 18 Nov)
+
+Comment your STATE 👇 we&#39;ll DM you the vehicle …</div></td>
+            <td class="when">2026-11-18 13:07</td>
+            <td class="r">856</td>
+            <td class="r">7</td>
+            <td class="r">7</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df4koi3uEAu/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS and boring scrap price by state (Wed 18 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 57.3…</div></td>
+            <td class="when">2026-11-18 02:36</td>
+            <td class="r">1,120</td>
+            <td class="r">12</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df3cY43uu-R/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">23 metal auctions close this week 🔩 (as on 16 Nov)
+
+Comment your METAL 👇 we&#39;ll DM you this week&#39;s lots.
+
+⏳ Closing 17 Nov (10 lots…</div></td>
+            <td class="when">2026-11-17 09:24</td>
+            <td class="r">4,677</td>
+            <td class="r">59</td>
+            <td class="r">8</td>
+            <td class="r">29</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df1maq2uZRS/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Tue 17 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear:…</div></td>
+            <td class="when">2026-11-17 02:33</td>
+            <td class="r">1,354</td>
+            <td class="r">18</td>
+            <td class="r">0</td>
+            <td class="r">7</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Df03PbYu--L/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Mon 16 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear:…</div></td>
+            <td class="when">2026-11-16 05:38</td>
+            <td class="r">1,077</td>
+            <td class="r">21</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Dfym97yuu3c/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Can refundable deposits help India take the next step towards more effective packaging recovery? ♻️
+
+We started this conversation …</div></td>
+            <td class="when">2026-11-13 10:42</td>
+            <td class="r">1,762</td>
+            <td class="r">13</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DfrcUj4uZ2F/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">May the light of Diwali fill your homes with happiness, your hearts with warmth, and your lives with countless beautiful moments.
+…</div></td>
+            <td class="when">2026-11-08 04:46</td>
+            <td class="r">1,488</td>
+            <td class="r">15</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/Dfd7hzpOBC7/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt"></div></td>
+            <td class="when">2026-11-06 07:33</td>
+            <td class="r">1,551</td>
+            <td class="r">9</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DfZFG9rOiL8/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A scrap auction just closed. Did you even know? 🔨
+
+India&#39;s scrap auctions. In one place. 📍
+Recykal Times Auction brings lots from …</div></td>
+            <td class="when">2026-11-05 09:44</td>
+            <td class="r">17,855</td>
+            <td class="r">286</td>
+            <td class="r">2</td>
+            <td class="r">421</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DfWvPyrOnAu/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Gifts, giggles &amp; a whole lot of festive cheer! 🪔💛
+
+A little festive surprise to make our people feel extra special. Celebrating th…</div></td>
+            <td class="when">2026-11-04 09:49</td>
+            <td class="r">37,376</td>
+            <td class="r">475</td>
+            <td class="r">7</td>
+            <td class="r">243</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DfUK8RSuGbx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Kya apne scrap business ko online le jaana risky hai, ya offline rehne ki wajah se aapka profit kam ho raha hai? 
+
+Aaj bhi kayi sc…</div></td>
+            <td class="when">2026-10-27 10:22</td>
+            <td class="r">1,862</td>
+            <td class="r">10</td>
+            <td class="r">1</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/p/De_ohbnH4_0/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Aaj ka scrap rate pata hai ya abhi bhi kal ke rate par business kar rahe ho?
+
+Recykal Times ke saath paayein daily scrap prices, m…</div></td>
+            <td class="when">2026-10-23 11:17</td>
+            <td class="r">2,027</td>
+            <td class="r">20</td>
+            <td class="r">8</td>
+            <td class="r">8</td>
+            <td><a class="open" href="https://www.instagram.com/reel/De1bKHfOiPU/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This Dussehra, let’s conquer the evils within - wasteful habits, irresponsible consumption, and indifference towards our planet. 🏹…</div></td>
+            <td class="when">2026-10-20 04:30</td>
+            <td class="r">1,379</td>
+            <td class="r">27</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/p/DerxoXHOG2C/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Some moments are simply about coming together, enjoying the little things, and creating memories. ✨
+
+Our Ganesh Chaturthi celebrat…</div></td>
+            <td class="when">2026-09-25 12:56</td>
+            <td class="r">3,298</td>
+            <td class="r">145</td>
+            <td class="r">1</td>
+            <td class="r">28</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DdtgCV9OjyK/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">EPR has given India a framework for responsibility and accountability in waste management. The next question is how citizen partic…</div></td>
+            <td class="when">2026-09-24 11:46</td>
+            <td class="r">3,741</td>
+            <td class="r">55</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/Ddqz3IWH8vR/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Your scrap market changed today 
+Don’t trade on outdated info. Get real-time industry intelligence delivered straight to your What…</div></td>
+            <td class="when">2026-09-23 09:59</td>
+            <td class="r">1,248</td>
+            <td class="r">5</td>
+            <td class="r">2</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/p/DdoCgkQuyR-/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This Ganesh Chaturthi, let devotion be mindful, celebrations be responsible, and only the blessings remain.
+
+Happy Ganesh Chaturth…</div></td>
+            <td class="when">2026-09-14 03:30</td>
+            <td class="r">2,197</td>
+            <td class="r">65</td>
+            <td class="r">1</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/p/DdObN6_uwAp/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We’re pleased to invite you to an invite-only side event at the World Circular Economy Forum WCEF 2026 (WCEF 2026), convened by th…</div></td>
+            <td class="when">2026-09-11 12:08</td>
+            <td class="r">1,394</td>
+            <td class="r">5</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DdJYFd5OHiB/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The Goa Deposit Refund Scheme (DRS) is taking India’s evolving experience with Deposit Return Systems to the World Circular Econom…</div></td>
+            <td class="when">2026-09-09 11:19</td>
+            <td class="r">1,550</td>
+            <td class="r">10</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/p/DdEIzDau5d5/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt"></div></td>
+            <td class="when">2026-08-31 05:41</td>
+            <td class="r">2,084</td>
+            <td class="r">20</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/p/DcsW_JKuclo/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This Independence Day, we redefined freedom through confidence, courage and self-defence, turning freedom into a skill we carry wi…</div></td>
+            <td class="when">2026-08-17 10:30</td>
+            <td class="r">2,029</td>
+            <td class="r">78</td>
+            <td class="r">1</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DcI0b6wud4K/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">As India celebrates 80 years of independence, we look ahead to a future shaped by the ideas, innovation, and determination of a ne…</div></td>
+            <td class="when">2026-08-15 03:30</td>
+            <td class="r">1,622</td>
+            <td class="r">29</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/p/DcCvf96Ojb-/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Every employee has a story, and for many at Recykal, it began as an intern or trainee.
+
+On National Intern&#39;s Day, those journeys w…</div></td>
+            <td class="when">2026-07-31 16:02</td>
+            <td class="r">4,347</td>
+            <td class="r">139</td>
+            <td class="r">2</td>
+            <td class="r">13</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Dbdo235uydG/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">When we started Recykal, we believed that the circular economy was fundamentally a technology problem.
+
+Today, we are excited to s…</div></td>
+            <td class="when">2026-06-24 14:23</td>
+            <td class="r">2,052</td>
+            <td class="r">39</td>
+            <td class="r">0</td>
+            <td class="r">8</td>
+            <td><a class="open" href="https://www.instagram.com/p/DZ-MuUXOaZh/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This World Environment Day, we celebrated a simple idea: Sustainability starts at home.
+
+Building on our Earth Day seed paper init…</div></td>
+            <td class="when">2026-06-05 13:21</td>
+            <td class="r">3,180</td>
+            <td class="r">84</td>
+            <td class="r">0</td>
+            <td class="r">7</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DZNKQQYI0qF/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">It was never a complicated idea. Take only what you need. Use it well. Return what remains.
+
+The Buddha arrived at this thousands …</div></td>
+            <td class="when">2026-05-01 04:39</td>
+            <td class="r">2,064</td>
+            <td class="r">14</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DXyG37fjq-V/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">It begins with you, in the choices you make every day. 
+
+When you segregate waste at source, choose to reuse, and return materials…</div></td>
+            <td class="when">2026-04-22 11:41</td>
+            <td class="r">2,566</td>
+            <td class="r">45</td>
+            <td class="r">1</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DXbsClpDiIp/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A true beginning is not a return to where things were. It is a movement toward what lies ahead, shaped by clearer purpose, stronge…</div></td>
+            <td class="when">2026-04-05 04:00</td>
+            <td class="r">1,834</td>
+            <td class="r">8</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DWvF2O7icpx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Ram Navami marks the birth of Lord Rama, a reminder that dharma is not just an ideal, but something we actively uphold through our…</div></td>
+            <td class="when">2026-03-26 04:00</td>
+            <td class="r">1,246</td>
+            <td class="r">23</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DWVV2R1iWpx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">After a month of reflection and renewal, Eid brings with it a sense of clarity and direction.
+
+What we choose to carry forward fro…</div></td>
+            <td class="when">2026-03-21 04:00</td>
+            <td class="r">1,692</td>
+            <td class="r">15</td>
+            <td class="r">1</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/p/DWId5qziTlG/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Rooted in the spirit of renewal and balance, Gudi Padwa and Ugadi celebrate new beginnings, shared traditions, and the beauty of l…</div></td>
+            <td class="when">2026-03-19 04:00</td>
+            <td class="r">2,214</td>
+            <td class="r">26</td>
+            <td class="r">1</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/p/DWDUSsGCZgQ/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Big change rarely looks dramatic. It looks like everyday choices are repeated across millions of homes.
+
+This Global Recycling Day…</div></td>
+            <td class="when">2026-03-18 05:32</td>
+            <td class="r">1,759</td>
+            <td class="r">14</td>
+            <td class="r">2</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DWA6ABliQsi/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">One works in hospitals. One works across streets and neighbourhoods.
+Both are protectors of public health.
+
+Every cleaner street, …</div></td>
+            <td class="when">2026-03-08 04:00</td>
+            <td class="r">1,980</td>
+            <td class="r">27</td>
+            <td class="r">1</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/p/DVm_gMhCQQW/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Holi arrives with full of colours, energy that fills the atmosphere with enjoyment. This is where comes the sense of responsibilit…</div></td>
+            <td class="when">2026-03-04 03:30</td>
+            <td class="r">1,450</td>
+            <td class="r">24</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DVco_YoCW8_/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">When we speak about wildlife protection, we often picture forests, rangers and protected areas.
+
+In the Himalayas, protection can …</div></td>
+            <td class="when">2026-03-03 05:33</td>
+            <td class="r">1,775</td>
+            <td class="r">17</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DVaSQXgiZSk/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Buffering makes sense on a screen, not when it comes to your retired IT assets. Yet 6 out of 10 organisations wait for their ITAD …</div></td>
+            <td class="when">2026-02-06 09:35</td>
+            <td class="r">2,271</td>
+            <td class="r">19</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DUaV6_cCbgC/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Article 51A(g) of the Constitution captures a timeless principle: every citizen has a fundamental duty to protect and improve the …</div></td>
+            <td class="when">2026-01-26 03:30</td>
+            <td class="r">1,176</td>
+            <td class="r">24</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DT9XhVdCV1O/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Kedarnath rests under snow once more. ❄️
+
+Thanks to your support, over 20 lakh bottles have been collected, emissions reduced, and…</div></td>
+            <td class="when">2026-01-20 05:29</td>
+            <td class="r">5,622</td>
+            <td class="r">117</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DTuHtZHCdzd/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Makar Sankranti marks the day the sun begins its northward journey, symbolising progress, positivity, and new beginnings. 
+
+For th…</div></td>
+            <td class="when">2026-01-14 04:00</td>
+            <td class="r">1,191</td>
+            <td class="r">24</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DTeheoXibzw/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The New Year sun will rise the same way.
+
+The soil will still nourish life.
+
+Water will still flow, as it always has.
+
+What truly …</div></td>
+            <td class="when">2026-01-01 04:00</td>
+            <td class="r">2,714</td>
+            <td class="r">74</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DS9DIjeCYSb/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Santa delivers gifts once a year, it’s true,
+But every dawn, someone quietly passes through.
+In dust and duty, calm and true,
+They…</div></td>
+            <td class="when">2025-12-25 03:30</td>
+            <td class="r">3,317</td>
+            <td class="r">62</td>
+            <td class="r">1</td>
+            <td class="r">6</td>
+            <td><a class="open" href="https://www.instagram.com/p/DSq-G9GE3Ev/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Secret Santa is about thoughtful giving; always considering the person on the other end. In the waste system, that &#39;other end&#39; is …</div></td>
+            <td class="when">2025-12-24 12:20</td>
+            <td class="r">2,582</td>
+            <td class="r">29</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/p/DSpV_p-Cftc/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What works in the Himalayas is becoming a test case for waste management across India. 
+
+Our dDRS-enabled hyperlocal waste managem…</div></td>
+            <td class="when">2025-12-18 09:32</td>
+            <td class="r">4,112</td>
+            <td class="r">47</td>
+            <td class="r">0</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/p/DSZl83GCd1-/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">AI is redefining how India’s waste economy operates by finally making trust measurable.
+
+In a recent conversation with CXO Today, …</div></td>
+            <td class="when">2025-11-25 12:32</td>
+            <td class="r">6,214</td>
+            <td class="r">17</td>
+            <td class="r">0</td>
+            <td class="r">6</td>
+            <td><a class="open" href="https://www.instagram.com/p/DResTvnCY-i/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Aaj ke Buyers ko sirf material nahi chahiye.
+Buyers chahte proper grade, sahi segregation, aur genuine documentation. 
+
+EPR tracea…</div></td>
+            <td class="when">2025-11-21 09:33</td>
+            <td class="r">3,408</td>
+            <td class="r">145</td>
+            <td class="r">15</td>
+            <td class="r">26</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DRUEhO2jnVF/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">@recykaldotcom &amp; @ubsforums present the 7th edition of Sustainability Summit &amp; Awards 2025, bringing over 150 sustainability leade…</div></td>
+            <td class="when">2025-11-21 05:27</td>
+            <td class="r">5,316</td>
+            <td class="r">8</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/p/DRTogDyiXtI/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Plastic is everywhere because it lasts far longer than we do. In India alone, around 9.3 million tonnes of plastic waste are gener…</div></td>
+            <td class="when">2025-11-14 05:02</td>
+            <td class="r">6,685</td>
+            <td class="r">35</td>
+            <td class="r">0</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.instagram.com/p/DRBkC2KCdcl/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Sustainability today is no longer a checkbox on an annual report. 
+
+In a country where over 62 million tonnes of waste are generat…</div></td>
+            <td class="when">2025-11-05 04:57</td>
+            <td class="r">5,866</td>
+            <td class="r">8</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DQqYSMqCUxO/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The leopard didn’t choose our waste.
+The sea didn’t ask for our waste.
+
+That leopard seen eating from thrash wasn’t feeding by cho…</div></td>
+            <td class="when">2025-11-03 05:38</td>
+            <td class="r">1,804</td>
+            <td class="r">22</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DQlTPb8DnEl/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Plastic scrap doesn’t just disappear once it leaves our hands; it finds its way into drains, rivers, and landfills that are beyond…</div></td>
+            <td class="when">2025-10-27 12:31</td>
+            <td class="r">4,335</td>
+            <td class="r">88</td>
+            <td class="r">1</td>
+            <td class="r">25</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DQUBC1mDtZS/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Do you know you can be responsible in just 5 seconds?
+
+Yes, that’s all it takes, a small act, a quick thought, a mindful choice.
+
+…</div></td>
+            <td class="when">2025-10-20 04:37</td>
+            <td class="r">1,866</td>
+            <td class="r">12</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DQBJKQ3ifH7/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Dussehra teaches us that every end carries a new beginning. The end of darkness brings light, the end of evil brings good. 
+
+This …</div></td>
+            <td class="when">2025-10-02 04:51</td>
+            <td class="r">3,746</td>
+            <td class="r">19</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/p/DPS0ok_CdTa/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Happy Ganesh Chaturthi! 🌸🙏🏼
+
+This festival celebrates new beginnings and Gajanan, the God who stands for wisdom, balance, and pros…</div></td>
+            <td class="when">2025-08-27 05:04</td>
+            <td class="r">218,038</td>
+            <td class="r">4,349</td>
+            <td class="r">1</td>
+            <td class="r">3,611</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DN2IwTEUhzZ/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This Independence Day, we celebrate 78 years of freedom and the values that continue to guide our nation forward!
+
+As we honour ou…</div></td>
+            <td class="when">2025-08-14 20:26</td>
+            <td class="r">7,428</td>
+            <td class="r">36</td>
+            <td class="r">1</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/p/DNWUqycTQlK/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Unearthing value out of the ignored.
+
+@recykaldotcom is delighted to share that our leaders, Ekta Narain, Vikram Prabakar, and A L…</div></td>
+            <td class="when">2025-08-11 11:21</td>
+            <td class="r">7,283</td>
+            <td class="r">44</td>
+            <td class="r">0</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/p/DNNn5gkpMG6/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This morning in Geneva, @recykaldotcom hosted ‘Walk, Talk &amp; Brew’ – a refreshing side event, led by Anirudha Jalan and Ekta Narain…</div></td>
+            <td class="when">2025-08-07 15:28</td>
+            <td class="r">8,614</td>
+            <td class="r">101</td>
+            <td class="r">3</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/p/DNDxBQdSJ6N/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We are excited to share that our campaign &#39;Mera Desh Meri Zimmedari&#39; bagged the gold metal for the Best Marketing Campaign of the …</div></td>
+            <td class="when">2025-08-05 11:37</td>
+            <td class="r">6,932</td>
+            <td class="r">31</td>
+            <td class="r">1</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.instagram.com/p/DM-M-S6pbO9/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">@recykaldotcom will be at 
+@mrai_recycling&#39;s 3rd International Business Summit on August 6–7, 2025, to spotlight how our Managed M…</div></td>
+            <td class="when">2025-08-05 10:52</td>
+            <td class="r">5,860</td>
+            <td class="r">14</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/p/DM-HyPOJktc/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Join Us at INC 5.2 in Geneva. We&#39;re proud to be part of the Intergovernmental Negotiating Committee (INC 5.2) session, an essentia…</div></td>
+            <td class="when">2025-08-04 13:57</td>
+            <td class="r">5,599</td>
+            <td class="r">24</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DM74JnTpXBx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">पहले, महीनो तक पेमेंट का इंतज़ार करना पड़ता था, मगर अब रिसाइकल मार्केटप्लेस
+
+के साथ पेमेंट टाइम से आ जाती है। 
+
+- यह है राजेश और उ…</div></td>
+            <td class="when">2025-07-31 05:58</td>
+            <td class="r">4,581</td>
+            <td class="r">10</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DMwuOsrJo9b/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">In just 3 years, we&#39;ve turned India&#39;s most challenging pilgrimage sites into a model for sustainable waste management.
+
+From Kedar…</div></td>
+            <td class="when">2025-07-14 04:44</td>
+            <td class="r">5,065</td>
+            <td class="r">24</td>
+            <td class="r">0</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.instagram.com/p/DME0NwVJSBA/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Char Dham&#39;s waste crisis seemed impossible at 11,755 ft. altitude!
+
+Until QR-coded deposits changed everything.
+
+3 years. 5X growt…</div></td>
+            <td class="when">2025-07-09 10:43</td>
+            <td class="r">4,764</td>
+            <td class="r">38</td>
+            <td class="r">1</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/p/DL4lVmYpcWt/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">@recykaldotcom joined a high-level delegation accompanying the Hon’ble Minister @piyushgoyalofficial, @cim_goi (Minister for Comme…</div></td>
+            <td class="when">2025-06-30 11:02</td>
+            <td class="r">4,149</td>
+            <td class="r">37</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DLhcWDlJ2sj/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This year, @recykaldotcom entered @gcprs__ 2025 with 4 interactive zones, demonstrating technology, traceability, and circularity.…</div></td>
+            <td class="when">2025-06-26 12:15</td>
+            <td class="r">5,687</td>
+            <td class="r">58</td>
+            <td class="r">0</td>
+            <td class="r">6</td>
+            <td><a class="open" href="https://www.instagram.com/p/DLXRcxNJfxg/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">@recykaldotcom&#39;s #Day4 at @gcprs__ 2025!
+
+The visit of Mr. Neelesh Kumar Sah, Joint Secretary, @moefccgoi, to the @recykaldotcom s…</div></td>
+            <td class="when">2025-06-23 12:52</td>
+            <td class="r">4,573</td>
+            <td class="r">30</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DLPnXvAJWbE/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">@recykaldotcom&#39;s #Day3 at the @gcprs__ 2025!
+
+The energy only gets stronger, and so does the response to our solutions.
+
+Our Rekla…</div></td>
+            <td class="when">2025-06-20 16:25</td>
+            <td class="r">4,391</td>
+            <td class="r">39</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DLIRTEAppNz/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">#Day2 at @gcprs__ 2025!
+
+What’s echoing the loudest? Restyle and Recykal8. From the powerful message behind Restyle’s socially imp…</div></td>
+            <td class="when">2025-06-20 04:32</td>
+            <td class="r">4,141</td>
+            <td class="r">26</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/p/DLG_t6vJGTp/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">@recykaldotcom’s #Day1 at the 2nd @gcprs__ 2025, India’s largest gathering on plastic recycling, tech innovation, and sustainabili…</div></td>
+            <td class="when">2025-06-18 05:53</td>
+            <td class="r">4,333</td>
+            <td class="r">55</td>
+            <td class="r">0</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.instagram.com/p/DLB_Z92p3rc/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">&#34;Mera Desh, Meri Zimmedari&#34;, a thought-provoking awareness video that challenges you to rethink how we see waste.
+
+In India, the a…</div></td>
+            <td class="when">2025-06-18 04:57</td>
+            <td class="r">2,623</td>
+            <td class="r">28</td>
+            <td class="r">0</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DLB41CxuIwL/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">In India, the average lifespan of a waste picker is just 39 years, nearly three decades less than the national average.
+
+They pay …</div></td>
+            <td class="when">2025-06-17 08:24</td>
+            <td class="r">2,613</td>
+            <td class="r">48</td>
+            <td class="r">0</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DK_rwSEOrpd/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Ready to wear your impact?
+Click on the link in our bio to join the ocean rescue revolution.
+
+This World Ocean Day, we turned our …</div></td>
+            <td class="when">2025-06-12 05:34</td>
+            <td class="r">2,494</td>
+            <td class="r">52</td>
+            <td class="r">0</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DKygQqoOg7z/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">India’s average life expectancy is 68 years, but for 40,00,000+ waste pickers, it’s just 39. Because we litter.
+
+Every piece of wa…</div></td>
+            <td class="when">2025-04-04 17:00</td>
+            <td class="r">5,624</td>
+            <td class="r">145</td>
+            <td class="r">12</td>
+            <td class="r">38</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DICEApROU9o/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">@recykaldotcom presents &#34;Mera Desh, Meri Zimmedari&#34;, a thought-provoking awareness video that challenges you to rethink how we see…</div></td>
+            <td class="when">2025-03-29 18:35</td>
+            <td class="r">2,567</td>
+            <td class="r">59</td>
+            <td class="r">0</td>
+            <td class="r">11</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DHyyKhwOZbx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🌊 The world&#39;s largest &#34;islands&#34; aren&#39;t on any map.
+
+Each year, these plastic archipelagos grow larger, fueled by our everyday choi…</div></td>
+            <td class="when">2025-03-05 07:18</td>
+            <td class="r">1,683</td>
+            <td class="r">27</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DGzxhwwOB5h/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🌊 Every minute, fish mistake floating plastic for food. They unknowingly ingest it, thinking it’s dinner. What starts as a simple …</div></td>
+            <td class="when">2025-02-17 04:38</td>
+            <td class="r">2,125</td>
+            <td class="r">27</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DGKSmuHuMzp/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We are delighted to share that @recykaldotcom is at @autoexpo2025, India’s leading global mobility platform that unites global lea…</div></td>
+            <td class="when">2025-01-16 06:03</td>
+            <td class="r">5,621</td>
+            <td class="r">55</td>
+            <td class="r">1</td>
+            <td class="r">9</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DE4CXfJyq4Z/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Looking back at 2024, it’s incredible to see how far we’ve come at @recykaldotcom! From impactful initiatives to milestones in sus…</div></td>
+            <td class="when">2024-12-31 16:03</td>
+            <td class="r">2,168</td>
+            <td class="r">44</td>
+            <td class="r">0</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DEP6vkwS5RK/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This #WildlifeConservationDay, we&#39;re looking at our ocean&#39;s coral reefs - the rainforests of the sea - as they choke under plastic…</div></td>
+            <td class="when">2024-12-04 11:32</td>
+            <td class="r">2,161</td>
+            <td class="r">58</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DDJ6SXmyd8n/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">As the doors to the sacred Char Dham Yatra will soon close for the year, let&#39;s celebrate the success of this year&#39;s dDRS initiativ…</div></td>
+            <td class="when">2024-10-26 04:45</td>
+            <td class="r">2,209</td>
+            <td class="r">55</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DBkw2XSoYfu/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What if every bottle we tossed could have a second life? 
+
+This World Sustainability Day, let’s reshape waste!
+
+At @recykaldotcom,…</div></td>
+            <td class="when">2024-10-26 04:31</td>
+            <td class="r">1,307</td>
+            <td class="r">29</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DBkvLACOpA0/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This Dussehra, let’s take a moment to reflect on the ‘evils’ we face in our journey towards a more sustainable world. From waste m…</div></td>
+            <td class="when">2024-10-12 08:15</td>
+            <td class="r">1,419</td>
+            <td class="r">19</td>
+            <td class="r">2</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DBBFqHGyrnd/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Streamline your scrap management with Recykal Marketplace! Our platform offers everything you need in one place—high-quality suppl…</div></td>
+            <td class="when">2024-09-23 06:31</td>
+            <td class="r">1,509</td>
+            <td class="r">27</td>
+            <td class="r">1</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DAP-pVLOJOr/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Transform your recycling business with Recykal Marketplace! 📈
+
+🔍 Real-time price tracking
+🔒 Reliable transactions
+⚖️ Consistent su…</div></td>
+            <td class="when">2024-09-19 08:39</td>
+            <td class="r">1,905</td>
+            <td class="r">38</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/DAF6Ef9u9S-/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">On #WorldDolphinsDay, our Samudra Manthan typeface&#39;s letter &#39;D&#39; highlights the story of the ocean&#39;s most playful residents. 
+
+It r…</div></td>
+            <td class="when">2024-09-12 07:29</td>
+            <td class="r">1,708</td>
+            <td class="r">38</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C_zwfYhO3Do/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Coral reefs, the vibrant lungs of our oceans, are disappearing at an alarming rate due to pollution and climate change. These intr…</div></td>
+            <td class="when">2024-09-11 10:51</td>
+            <td class="r">1,123</td>
+            <td class="r">24</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C_xi0cIOnVY/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Say goodbye to contaminated PET bales and hello to a reliable supply with Recykal Marketplace! 🌟 
+
+With our extensive Pan-India ne…</div></td>
+            <td class="when">2024-09-10 09:50</td>
+            <td class="r">2,452</td>
+            <td class="r">66</td>
+            <td class="r">0</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C_u3ID-uUFS/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The letter 🅱 in our Samudra Manthan typeface tells the tale of bottles and their impact.
+
+Watch the full story, and let’s choose a…</div></td>
+            <td class="when">2024-08-30 10:46</td>
+            <td class="r">1,349</td>
+            <td class="r">30</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C_SotauOH3E/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A tribute to the unsung heroes of waste management, &#39;Aggregators&#39;.
+
+A while back, we executed the world&#39;s first outdoor activation…</div></td>
+            <td class="when">2024-08-27 05:21</td>
+            <td class="r">2,671</td>
+            <td class="r">51</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C_KVHP2u_7f/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The Full episode is now LIVE on YouTube! Don’t miss it!</div></td>
+            <td class="when">2024-08-23 12:42</td>
+            <td class="r">1,747</td>
+            <td class="r">53</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C_A0dT0Omhx/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The Full episode is now LIVE on YouTube! Don’t miss it!</div></td>
+            <td class="when">2024-08-23 12:40</td>
+            <td class="r">1,824</td>
+            <td class="r">62</td>
+            <td class="r">8</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C_A0QaAOR9X/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">High tide, high time to change our ways! 🌊
+Every piece of trash ends up somewhere. Let’s recycle and manage waste responsibly befo…</div></td>
+            <td class="when">2024-08-05 13:21</td>
+            <td class="r">14,247</td>
+            <td class="r">384</td>
+            <td class="r">7</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C-SiTlgSGPC/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Today is #InternationalTigerDay. 
+
+Our tigers are struggling due to plastic pollution, with nearly 4 million tons of waste produce…</div></td>
+            <td class="when">2024-07-29 06:36</td>
+            <td class="r">7,560</td>
+            <td class="r">294</td>
+            <td class="r">9</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C9_yrewyHPe/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The recent floods in Manipur reveal the devastating effects of improper disposal of plastic bottles, contributing to blocked river…</div></td>
+            <td class="when">2024-07-08 13:22</td>
+            <td class="r">28,681</td>
+            <td class="r">692</td>
+            <td class="r">21</td>
+            <td class="r">28</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C9KbvY7S4g7/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Ever been a part of the circular loop of plastics recycling and sustainability journey?
+
+We’re excited to invite you to visit and …</div></td>
+            <td class="when">2024-07-02 12:35</td>
+            <td class="r">11,610</td>
+            <td class="r">244</td>
+            <td class="r">13</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C865-NtONPB/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Join us to preserve Kedarnath’s pristine beauty and sanctity through the project Swachh Kedarnath. These simple yet effective step…</div></td>
+            <td class="when">2024-07-01 14:31</td>
+            <td class="r">4,664</td>
+            <td class="r">144</td>
+            <td class="r">0</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C84iNoby7IE/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">World Environment Day unites @mrearth_  and @recykaldotcom for the launch of the Samudra Manthan Typeface, a collaborative font ra…</div></td>
+            <td class="when">2024-06-05 10:45</td>
+            <td class="r">19,175</td>
+            <td class="r">647</td>
+            <td class="r">9</td>
+            <td class="r">6</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C71L98GSiOn/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing the Samudra Manthan Typeface! 🌊
+
+Each letter, crafted from the very plastic we divert, reminds us that words shape our…</div></td>
+            <td class="when">2024-06-05 05:32</td>
+            <td class="r">8,316</td>
+            <td class="r">257</td>
+            <td class="r">6</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C70ocPDSFGd/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Words hold power - the power to inspire, to educate, and to ignite change!🌱
+
+This #WorldEnvironmentDay, we&#39;re harnessing that powe…</div></td>
+            <td class="when">2024-06-04 15:25</td>
+            <td class="r">3,272</td>
+            <td class="r">41</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C7zHge2OIIr/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">STOP! 🛑
+Did you know that Char Dham is now a plastic-regulated zone?
+
+So, how do you use plastic?
+
+With dDRS! 
+
+dDRS, i.e., digita…</div></td>
+            <td class="when">2024-05-24 05:16</td>
+            <td class="r">6,834</td>
+            <td class="r">185</td>
+            <td class="r">7</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C7VsFvzojlD/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Join us on an epic journey from the towering heights of Kedarnath to the serene banks of Yamunotri as we expand our dDRS initiativ…</div></td>
+            <td class="when">2024-05-12 13:02</td>
+            <td class="r">3,399</td>
+            <td class="r">105</td>
+            <td class="r">3</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C63o0YayxFI/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🏔️ Hill stations are breathtaking escapes, but waste management often becomes a daunting climb. 
+
+Limited infrastructure, harsh en…</div></td>
+            <td class="when">2024-05-11 12:09</td>
+            <td class="r">10,769</td>
+            <td class="r">313</td>
+            <td class="r">9</td>
+            <td class="r">8</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C6090a5SrFU/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Hiring for the Growth Marketing Manager role at @recykaldotcom!
+
+Lead and inspire our marketing team to drive growth and innovatio…</div></td>
+            <td class="when">2024-05-08 11:34</td>
+            <td class="r">5,782</td>
+            <td class="r">95</td>
+            <td class="r">2</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C6tKxkRuM8t/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The doors to Char Dham Yatra are opening on May 10, 2024 🙏
+This year, if “aapko bulawa aaya hai” or you know someone who will be a…</div></td>
+            <td class="when">2024-04-15 13:55</td>
+            <td class="r">6,056</td>
+            <td class="r">105</td>
+            <td class="r">7</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C5yNjOOoy6-/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Samudra Manthan - a Recykal initiative to divert ocean-bound plastic!
+
+Plastic pollution poses a greater threat to human and marin…</div></td>
+            <td class="when">2024-04-08 06:48</td>
+            <td class="r">3,227</td>
+            <td class="r">104</td>
+            <td class="r">8</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C5fa46wy71H/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Disposable plastic bottles are a lifeline in remote areas where access to clean water is not always possible. But have you ever wo…</div></td>
+            <td class="when">2024-03-19 08:11</td>
+            <td class="r">10,666</td>
+            <td class="r">310</td>
+            <td class="r">13</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C4sEU0nyu-T/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">At @recykaldotcom, we&#39;ve been trying to keep innovation at the heart of what we build for circularity and beyond.
+
+Mr. Anirudha Ja…</div></td>
+            <td class="when">2024-01-19 13:39</td>
+            <td class="r">5,035</td>
+            <td class="r">98</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C2SKgWWu2NR/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What profound advice does Ani Dasgupta, CEO of the @worldresources, offer for startups on their journey in India?
+
+Listen to this …</div></td>
+            <td class="when">2024-01-19 05:29</td>
+            <td class="r">3,816</td>
+            <td class="r">87</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C2RSKecuytp/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Insights from Mr. Jesper Brodin, @ikea CEO, in conversation with Mr. Anirudha Jalan, Co-Founder at @recykaldotcom, in the @worldec…</div></td>
+            <td class="when">2024-01-18 09:41</td>
+            <td class="r">3,394</td>
+            <td class="r">83</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C2PKNPCuw6F/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Delving into India&#39;s Recycling: Gain insights from @shekharguptaofficial (Founder and Editor-in-Chief, @theprintindia).
+
+Join the …</div></td>
+            <td class="when">2024-01-18 07:12</td>
+            <td class="r">3,153</td>
+            <td class="r">50</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C2O5a4Cu9kZ/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Our Founding Member and Director of Marketing, Chetan Baregar, talks directly from Davos, Switzerland.
+
+Hear him share insights on…</div></td>
+            <td class="when">2024-01-16 12:03</td>
+            <td class="r">3,298</td>
+            <td class="r">59</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C2KRFBSuIk2/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Meet @recykaldotcom at the 54th @worldeconomicforum Annual Meeting in Davos, Switzerland, from January 15-19, 2024 - Showcasing Tr…</div></td>
+            <td class="when">2024-01-14 15:31</td>
+            <td class="r">3,818</td>
+            <td class="r">61</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C2FcKVcOJKk/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Is your favourite Hill station losing its charm to plastic pollution?
+
+Get ready to embark on a journey with us, where we’ve trium…</div></td>
+            <td class="when">2024-01-04 05:35</td>
+            <td class="r">5,881</td>
+            <td class="r">165</td>
+            <td class="r">6</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C1qq-jwybsy/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Be ready to witness a captivating journey with us as we unveil the untold story of digital Deposit Refund System!
+
+Stay tuned; tea…</div></td>
+            <td class="when">2024-01-03 13:46</td>
+            <td class="r">4,093</td>
+            <td class="r">103</td>
+            <td class="r">2</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C1o-fiPo81N/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">✨💥🎉 Wishing you all a Happy New Year!</div></td>
+            <td class="when">2023-12-31 18:36</td>
+            <td class="r">2,385</td>
+            <td class="r">46</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C1hxfJWuT4K/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">At this time of the year, Kedarnath looks incredible with all the snow! 
+
+Plastic pollution threatened this serene landscape, and …</div></td>
+            <td class="when">2023-12-29 05:40</td>
+            <td class="r">5,366</td>
+            <td class="r">99</td>
+            <td class="r">7</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C1bO_RjSHOi/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scaling waste management in mountainous terrain is an uphill climb (pun intended😜). 
+
+The Digital Deposit Refund System in Char Dh…</div></td>
+            <td class="when">2023-11-27 12:45</td>
+            <td class="r">5,724</td>
+            <td class="r">219</td>
+            <td class="r">2</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/C0JlIpwIMLE/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🔥 More than 9.58 Lakh Bottles collected through digital Deposit Refund System in Char Dham Yatra 🤌🏼
+
+For eco-conscious travellers,…</div></td>
+            <td class="when">2023-11-22 13:41</td>
+            <td class="r">7,599</td>
+            <td class="r">148</td>
+            <td class="r">7</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Cz80ifDo4w6/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">@google, kudos for sharing this insightful video!
+
+It’s a stark reality that over 3 million informal waste pickers in India are ti…</div></td>
+            <td class="when">2023-11-01 11:33</td>
+            <td class="r">7,078</td>
+            <td class="r">272</td>
+            <td class="r">5</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CzGhM_AoH0X/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">On this International E-Waste Day, it’s vital to understand that e-waste is more than just discarded gadgets; it’s a hidden treasu…</div></td>
+            <td class="when">2023-10-14 08:15</td>
+            <td class="r">14,038</td>
+            <td class="r">342</td>
+            <td class="r">8</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CyXyBepINtt/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🌟🌍 @recykaldotcom takes pride in being recognised in @fortunemag Change the World, 2023 List. We were recognized for our Marketpla…</div></td>
+            <td class="when">2023-09-28 14:02</td>
+            <td class="r">6,829</td>
+            <td class="r">98</td>
+            <td class="r">5</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CxvO_a3OVPm/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">It’s incredible how a small shift in our daily habits can have a monumental impact on our planet. 
+
+♻️ By choosing to recycle our …</div></td>
+            <td class="when">2023-09-20 05:19</td>
+            <td class="r">0</td>
+            <td class="r">200</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CxZswl5o_Zl/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">World Cleanup Day — a day celebrated to raise awareness of the mismanaged waste crisis, encouraging all spheres of society to part…</div></td>
+            <td class="when">2023-09-16 07:16</td>
+            <td class="r">0</td>
+            <td class="r">102</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CxPmWRXIJOH/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Our Kedarnath Deposit Refund System (DRS) project stands as a monumental testament to how behavioural change can change the course…</div></td>
+            <td class="when">2023-09-13 06:27</td>
+            <td class="r">0</td>
+            <td class="r">327</td>
+            <td class="r">9</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CxHzPTPSpQ8/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🥳 Yes!! You heard it right. 
+
+Now you can get FREE FUEL in exchange for waste. And no, you won’t have to wait till you bring us yo…</div></td>
+            <td class="when">2023-08-12 09:33</td>
+            <td class="r">0</td>
+            <td class="r">278</td>
+            <td class="r">19</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Cv1u_nBI5ZT/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🌟 Word Emoji Day Giveaway Campaign Flashback! 🌟 
+
+Thank you for celebrating creativity and sustainable living with us!
+
+A little b…</div></td>
+            <td class="when">2023-08-04 08:09</td>
+            <td class="r">0</td>
+            <td class="r">80</td>
+            <td class="r">2</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Cvg-zz3o2dg/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What happens when one of India’s most trusted brands decides to go Plastic-Neutral?
+
+Hear it from RAJESH .K, Chief Quality and Sus…</div></td>
+            <td class="when">2023-08-03 13:09</td>
+            <td class="r">0</td>
+            <td class="r">88</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Cve8k22AOLF/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🏔️ This Reel Can Help You Win A Free🧳 Trip To Kedarnath!!! Watch it till the end &amp; read the caption to find out how! ✅
+
+🙋‍♀️ What …</div></td>
+            <td class="when">2023-07-18 08:27</td>
+            <td class="r">0</td>
+            <td class="r">258</td>
+            <td class="r">54</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Cu1Pw82oGD5/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The journey to becoming India’s most trusted marketplace for recyclables wasn’t paved alone. At Recykal, we’re proud to have made …</div></td>
+            <td class="when">2023-07-04 05:31</td>
+            <td class="r">0</td>
+            <td class="r">224</td>
+            <td class="r">11</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CuQ4FsmIg20/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Hey you! Wondering how you can ReFuel your vehicle with a bag full of trash?🗑️
+Watch this reel to know how you can #PayWithTrash a…</div></td>
+            <td class="when">2023-06-30 06:19</td>
+            <td class="r">0</td>
+            <td class="r">1,554</td>
+            <td class="r">58</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CuGpBuZAiV3/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">“When we went to the recyclers, they said, ‘no one brings internet in kachra (garbage)” - Abhay Deshpande in his interview with Se…</div></td>
+            <td class="when">2023-06-23 13:55</td>
+            <td class="r">0</td>
+            <td class="r">90</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Ct1c9vIof_B/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing Recykal&#39;s latest solution - Plastic Neutrality! 🌍🌱🚮
+
+We&#39;re excited to announce that we&#39;re taking another step forward …</div></td>
+            <td class="when">2023-04-05 07:03</td>
+            <td class="r">0</td>
+            <td class="r">26</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CqpRa5-grPI/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">From 🗑️ Waste to 😍 WOW: Witness how plastic waste gets a new life when properly disposed of, segregated, sorted, and recycled. Let…</div></td>
+            <td class="when">2023-03-27 12:57</td>
+            <td class="r">0</td>
+            <td class="r">49</td>
+            <td class="r">2</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CqSwn-FgscO/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">💥♻️💻 @recykaldotcom sparked innovation with its Hackathon 101! 40 employees formed 8 teams and dedicated 24 hours of non-stop crea…</div></td>
+            <td class="when">2023-03-24 12:14</td>
+            <td class="r">0</td>
+            <td class="r">107</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CqK9dNSA-ch/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Don&#39;t let improper IT Asset Disposal Negatively Impact Your Company&#39;s Reputation!!! 💻🖥
+
+@recykaldotcom helps you achieve your orga…</div></td>
+            <td class="when">2023-02-22 04:26</td>
+            <td class="r">0</td>
+            <td class="r">41</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Co839XdAKno/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Moving to the beat at Recykal - finding balance for both mind and body 💃🕺 #dancelife #fun #funatwork #dance #dancereels</div></td>
+            <td class="when">2023-02-20 12:59</td>
+            <td class="r">0</td>
+            <td class="r">218</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Co4o-RjAuOY/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A glimpse into the future of cooperation!
+
+Last week, at the WEF Annual Meeting 2023, Our founders had the honor of joining the co…</div></td>
+            <td class="when">2023-01-27 13:03</td>
+            <td class="r">0</td>
+            <td class="r">58</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Cn612ZBga2r/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A Marketplace in your pocket where you can transact with more than 500 Buyers of recyclable materials. 
+
+To download the Sellers A…</div></td>
+            <td class="when">2022-10-17 11:48</td>
+            <td class="r">0</td>
+            <td class="r">34</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Cj0EuXKgLSo/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">With Recykal’s Tech solutions, bridging the gap in the waste management ecosystem and solving challenges of demand-supply mismatch…</div></td>
+            <td class="when">2022-09-30 11:50</td>
+            <td class="r">0</td>
+            <td class="r">51</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CjITtHsgeLA/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scheduled break times @recykal_com &amp; everyone must be present for this 😉💃
+
+If you are eager to join this fun and vibrant team, hea…</div></td>
+            <td class="when">2022-08-30 13:19</td>
+            <td class="r">0</td>
+            <td class="r">299</td>
+            <td class="r">6</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Ch4pLkKABa3/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">About last week, celebrating the spirit of independence! 
+
+Be a part of this happy team very soon, check out open roles at the lin…</div></td>
+            <td class="when">2022-08-23 10:05</td>
+            <td class="r">0</td>
+            <td class="r">118</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/ChmQbgPgLRt/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Our @recykalfoundation efforts are always toward the welfare of #SafaiMitras! It&#39;s time that we celebrate #rakshabandhan with them…</div></td>
+            <td class="when">2022-08-11 07:44</td>
+            <td class="r">0</td>
+            <td class="r">33</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/ChHHrh3AKbl/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal #NewsFlash | The Deposit Refund System(DRS) in Kedarnath is the first of its kind in the country and it&#39;s making headlines…</div></td>
+            <td class="when">2022-07-19 08:04</td>
+            <td class="r">0</td>
+            <td class="r">19</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CgL67jSg8rd/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">#LifeatRecykal | We’re just flexing our cool huddle rooms at Recykal office 🚐💃
+
+You can soon be having huddles inside this van if …</div></td>
+            <td class="when">2022-07-12 09:31</td>
+            <td class="r">0</td>
+            <td class="r">65</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Cf6ELNugWh4/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">#LifeatRecykal | Pick a different world to work from everyday but from office! How? By joining Recykal. 
+
+We have a different stor…</div></td>
+            <td class="when">2022-07-06 10:35</td>
+            <td class="r">0</td>
+            <td class="r">111</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/Cfquv4NAorw/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Single-use plastic items are discarded directly, difficult to collect and recycle. When it remains in the environment, it turns in…</div></td>
+            <td class="when">2022-07-04 11:00</td>
+            <td class="r">0</td>
+            <td class="r">300</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CflnfGjgRxa/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Still sliding to DMs?😉
+
+Start sliding to work, join Recykal! Check out latest openings here: https://recykal.com/life-at-recykal/
+…</div></td>
+            <td class="when">2022-06-28 07:32</td>
+            <td class="r">0</td>
+            <td class="r">116</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CfVzY61gNR3/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Monday blues already? This video will make you want to work from Recykal&#39;s office. 
+
+Come, experience the difference at Recykal. W…</div></td>
+            <td class="when">2022-06-27 04:45</td>
+            <td class="r">0</td>
+            <td class="r">141</td>
+            <td class="r">5</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CfS7Hl_AOhB/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A lot of fun &amp; memories are always captured at Recyka. 
+
+Every day, we experience &amp; learn something new. 
+
+Let us show you a tiny …</div></td>
+            <td class="when">2021-11-06 10:39</td>
+            <td class="r">0</td>
+            <td class="r">83</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CV7mQo4AHtF/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Another day Recykal, we call it the war room.⚔⚔
+
+The hustle and bustle of a morning hour gets us going
+
+This is our scene right no…</div></td>
+            <td class="when">2021-10-28 08:58</td>
+            <td class="r">0</td>
+            <td class="r">67</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CVkP9yoAp0w/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Honouring the leader who brought change in the country
+A man who stood strong on his beliefs
+A father who struggled for his nation…</div></td>
+            <td class="when">2021-10-02 12:53</td>
+            <td class="r">0</td>
+            <td class="r">13</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CUhuUe-gkzn/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">&#34;लाल मातीचा राजा&#34; (King of Red Clay)🙏 Eco-friendly Ganpati Decoration, with Bappa made of Red Clay, surrounded by bricks and real …</div></td>
+            <td class="when">2021-09-12 06:13</td>
+            <td class="r">0</td>
+            <td class="r">45</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.instagram.com/reel/CTtgcb5AxNc/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+
+      <div class="sec">Recent mentions on Instagram</div>
+      
+      <div class="row">
+        <div class="meta">2024-08-23T12:42:00+0000 · recykaldotcom</div>
+        <div class="txt">The Full episode is now LIVE on YouTube! Don’t miss it!</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/reel/C_A0dT0Omhx/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2024-08-23T12:40:15+0000 · recykaldotcom</div>
+        <div class="txt">The Full episode is now LIVE on YouTube! Don’t miss it!</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/reel/C_A0QaAOR9X/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2023-02-14T16:41:45+0000 · headstart_telangana</div>
+        <div class="txt">Thank you Hyderabad for our latest Startup Saturday: Wishlist, Shopping Carts, &amp; Deconstructing E-Commerce 
+
+It was a pleasure having Mr. Abhay, Mr. Vivek, and Mr. Panneerselvan as the speakers! We had an insightful and …</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/Copl9Jtv-r0/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2023-02-10T05:34:41+0000 · sampurnam_2019</div>
+        <div class="txt">Know how we recycle the old religious material collected from the Collection Drives !!
+.
+For More Details 
+Contact : 8850328225
+Email : sampurnam2019@gmail.com
+.
+Follow us on :
+Website : www.sampurnam.org
+Instagram : sam…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/reel/CoeGBPVPk_F/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2023-01-29T13:55:18+0000 · headstart_telangana</div>
+        <div class="txt">#StartupSaturday - February Edition 
+
+Speaker announcement post! 📣 
+
+We&#39;re excited to announce that Mr. Abhay Deshpande, India&#39;s e-commerce pioneer is our first speaker for the upcoming panel discussion! 🤩🤩 
+
+He&#39;s a seri…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/CoAGL_uD9vS/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2023-01-23T12:46:26+0000 · tharinigowda</div>
+        <div class="txt">recykaldotcom ‘s Digital Deposit Refund System has made a difference to the holy trails of “Kedarnath Dham” by collecting 1.63 lakh plastic bottle waste during the peak season. 
+Besides this, Recykal’s tech-enabled solut…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/reel/CnwhUnoKfdV/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2023-01-23T12:09:34+0000 · circulardesign_india</div>
+        <div class="txt">Large electronics manufacturers such as Apple are known to hold repair hostage- they plan obsolescence of their products, which customers are forced to replace. It is to much pressure from the Right to Repair movement th…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/reel/Cnwc0HhBsAS/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2023-01-15T12:23:35+0000 · kairo.academy</div>
+        <div class="txt">On the occassion of Makar Sankranthi &amp; Pongal, I’d like to share some exciting news with you all!
+
+I&#39;ve recently joined recykaldotcom (Asia&#39;s largest Circular Economy Marketplace, backed up by #morganstanley, Circulate C…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/Cnb4j9IPP01/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2023-01-09T10:53:23+0000 · gowrishree</div>
+        <div class="txt">This brilliant campaign has cleared 1.63 Lakh of plastic waste at one of the toughest treks in India! 
+
+And for this they have won the Digital India Award as well😍
+
+Checkout the reel for more details. 
+
+Share it across s…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/reel/CnMQr9tscOG/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-12-31T17:35:34+0000 · aabhishek.deshpande</div>
+        <div class="txt"></div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/reel/Cm10STvoIOL/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-11-29T13:29:44+0000 · manasapamar</div>
+        <div class="txt">👯👯
+Recykal 7th Anniversary
+#recykal7thanniversary #recykal #teamrecykal</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/Cli-xWyKTtE/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-11-29T13:20:46+0000 · manasapamar</div>
+        <div class="txt">A Memorable Day 😃
+Recykal 7th Anniversary
+#recykal7thanniversary #teamrecykal#recykal</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/Cli9vtxKOfi/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-11-27T03:42:40+0000 · manasapamar</div>
+        <div class="txt">Love you Zindagiii ......🥰💃
+#recykal #teamrecykal #recykal7thanniversary#beautifulladies#instareels #instapost</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/reel/Clcxm11pTRd/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-11-15T05:36:35+0000 · zaidan_akbar</div>
+        <div class="txt">The place where fairy tales comes to life. 
+
+The time where you no longer know whether this is a dream or reality.
+
+#B20 #G20 #indonesia</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/Ck-FfpzydcX/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-11-11T07:37:46+0000 · samssocialmediaclub</div>
+        <div class="txt">~
+🇮🇳🇮🇳 THE BEST SOCIAL MEDIA JOBS TODAY INDIA! 🇮🇳🇮🇳 
+
+See a job you like?! Don’t forget to save the post so you don’t lose it! ☺️
+
+All these jobs and more are listed on our website, link in the bio! 👊</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/Ck0ALwlMV_z/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-11-01T10:26:22+0000 · upplasticathon2022</div>
+        <div class="txt">Presenting one of our Top 20 Shortlisted Applicants for the UP Plasticathon 2022:
+Recykal
+
+#upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement
+
+Government of Uttar …</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/Ckajh2vve4z/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-10-16T20:23:57+0000 · upplasticathon2022</div>
+        <div class="txt">Get ready for the Pitching Session on 17th October 2022 from 10.30am to 1.30pm IST. All the best to all the shortlisted participants.
+
+The Jury Members for Theme 1 (Redefine Packaging) are:
+1) Mr. Ashish Tiwari (IFS, Sec…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/CjybMq6LEf2/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-10-14T11:16:00+0000 · nasscomdeeptech</div>
+        <div class="txt">“At recykal_com we are accelerating sustainability through data.”
+
+The inspiring Anirudha Jalan discusses more Recykal Foundation, our premier STARTUP SHOWCASE at the #NPC2022 Virtual Summit.
+
+#NPC2022 #IndiaProductified…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/CjsS5lMjNHs/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-10-13T11:49:34+0000 · upplasticathon2022</div>
+        <div class="txt">Congratulations to the Top 10 shortlisted applicants under Theme 2- Sustainable Plastic Management: Development of decentralized and sustainable plastic waste management and monitoring system.
+We wish you all the very be…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/Cjpx8l4sGr1/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-09-21T06:54:11+0000 · mrsbottleand_brush</div>
+        <div class="txt">Newspaper doll..,.....
+.
+.
+.
+.
+.
+.
+craft#bestoutofwaste #newspaperart #newspapercraft #recycle #reuse #recyclereducereuse #homedecore #decoration #instacrafts #instagood #indianartist #indiancraft #instapic #instagood #i…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/p/Ciwmp4YMRxC/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+      <div class="row">
+        <div class="meta">2022-09-21T05:23:23+0000 · ncoldpressed</div>
+        <div class="txt">Our juices made some crazy noise at TEDx Hyderabad!🔥
+
+Associating with TEDx is always an exhilarating, nerve-wracking, and rewarding experience! 
+
+Our Team still doesn’t have enough words to describe the crowds and the f…</div>
+        <div style="margin-top:7px"><a class="open" href="https://www.instagram.com/reel/CiwbSAThAcr/" target="_blank">Open original ↗</a></div>
+      </div>
+      
+    </main>
+  </div>
+<div style="position:fixed;bottom:14px;right:14px;z-index:9999;background:#2e2a22;color:#f7f1e6;font:600 12px Poppins,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only snapshot · live actions run in the app</div></body>
+</html>

@@ -1,0 +1,2456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · Facebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2; --bg-side:#efe7d7; --card:#fffdf8; --ink:#2b2620; --ink-soft:#6c6456;
+      --muted2:#a39a86; --line:#e7ddc9; --line-soft:#efe8d9; --accent:#d4571f; --accent-soft:#f7e9dc;
+      --btn:#2e2a22; --li:#0A66C2; --ig:#d62976; --fb:#1877F2; --yt:#FF0000;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+    .brand img{height:30px}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-10px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-6px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;gap:9px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .foot{margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px;line-height:1.7}
+
+    .main{padding:30px 38px 70px;max-width:1120px}
+    .hero{display:flex;align-items:center;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+    .hero .back{font-size:12.5px;color:var(--muted2);text-decoration:none}
+    .hero h1{font-size:30px;font-weight:700;margin:4px 0 2px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+    .pm{width:40px;height:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+    .pm svg{width:21px;height:21px;fill:#fff}
+    .pm-linkedin{background:var(--li)} .pm-instagram{background:var(--ig)} .pm-facebook{background:var(--fb)}
+    .hero .sub{color:var(--ink-soft);font-size:13px}
+    .circle{margin-left:auto;width:148px;height:148px;border-radius:50%;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+    .c-linkedin{background:var(--li);box-shadow:0 10px 30px rgba(10,102,194,.25)}
+    .c-instagram{background:var(--ig);box-shadow:0 10px 30px rgba(214,41,118,.25)}
+    .c-facebook{background:var(--fb);box-shadow:0 10px 30px rgba(24,119,242,.25)}
+    .circle .big{font-size:36px;font-weight:800;line-height:1;letter-spacing:-.02em}
+    .circle .lbl{font-size:10.5px;font-weight:600;opacity:.92;margin-top:6px;letter-spacing:.04em}
+    .circle .full{font-size:10px;opacity:.8;margin-top:2px}
+
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:28px}
+    .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+    .tile .lab{font-size:12px;color:var(--ink-soft);font-weight:500}
+    .tile .num{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+    .tile.hero-t{background:var(--btn)} .tile.hero-t .lab{color:#c9bfa8} .tile.hero-t .num{color:#fff}
+
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+    .panel h3{font-size:12.5px;font-weight:700;margin:0 0 14px}
+    .bars{display:flex;flex-direction:column;gap:9px}
+    .brow{display:grid;grid-template-columns:86px 1fr 42px;align-items:center;gap:10px;font-size:12px;color:var(--ink-soft)}
+    .brow .tk{height:13px;background:#f3ecdd;border-radius:5px;overflow:hidden}
+    .brow .fill{height:100%;border-radius:5px}
+    .brow .v{text-align:right;font-weight:700;color:var(--ink)}
+
+    .sec{font-size:12.5px;font-weight:700;margin:22px 0 12px}
+    table.v{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    table.v th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+    table.v td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+    table.v tr:last-child td{border-bottom:0}
+    .vt{max-width:360px;color:#39332b;line-height:1.4}
+    .r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+    .when{color:var(--muted2);white-space:nowrap;font-size:12px}
+    a.open{color:var(--accent);text-decoration:none;font-weight:600;font-size:12px}
+    .row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:9px;box-shadow:var(--shadow)}
+    .row .meta{font-size:12px;color:var(--muted2);margin-bottom:4px}
+    .row .txt{font-size:13px;color:#39332b;line-height:1.45}
+    .empty{color:var(--muted2);font-size:13px;padding:14px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+    .mode{font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:30px;border:1px solid #f0d9c6;background:var(--accent-soft);color:var(--accent);align-self:flex-start;margin-top:8px}
+    .notice{background:#fbf6ea;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin-bottom:24px;font-size:13px;line-height:1.6;color:#4a4335}
+    .notice b{color:var(--ink)} .notice code{background:#efe7d5;padding:1px 6px;border-radius:5px;font-size:12px}
+    .locked{color:var(--muted2);font-size:19px}
+    .locknote{font-size:10px;color:var(--muted2);font-weight:500;margin-top:3px}
+    @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:20px 16px}.grid2{grid-template-columns:1fr}.circle{margin:0}table.v{display:block;overflow-x:auto}}
+  </style>
+  <link rel="stylesheet" href="static/premium.css">
+</head>
+<body>
+
+
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><img src="static/recykal-logo-black.svg" alt="Recykal"></div>
+      <div class="brand-sub">Social Listening</div>
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="index.html">🔔 Mentions</a>
+        <a href="cases.html">🗂️ Cases</a>
+        <a href="leads.html">🤝 Leads</a>
+        <a href="responses.html">💬 Response bank</a>
+        <a href="content.html">📈 Content performance</a>
+      </nav>
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="platform-linkedin.html" class="">LinkedIn</a>
+        <a href="platform-instagram.html" class="">Instagram</a>
+        <a href="platform-facebook.html" class="active">Facebook</a>
+        <a href="platform-youtube.html">YouTube</a>
+      </nav>
+      <div class="foot">Live when this platform's<br>API keys are added</div>
+    </aside>
+
+    <main class="main">
+      <div class="hero">
+        <div>
+          <a class="back" href="content.html">← Content performance</a>
+          <h1><span class="pm pm-facebook">
+  <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/></svg>
+  
+</span>Recykal on Facebook</h1>
+          <div class="sub">564 posts tracked · 0 impressions</div>
+          
+        </div>
+        <div class="circle c-facebook">
+          <div class="big">2.7K</div>
+          <div class="lbl">FOLLOWERS</div>
+          <div class="full">2,686</div>
+        </div>
+      </div>
+
+      
+      
+      <div class="notice">
+        <b>ℹ️ Why likes, comments &amp; views are blank here.</b> Facebook now gates Page post engagement behind extra permissions. This token can read <b>posts &amp; shares</b> (both live below), but <b>likes &amp; comments</b> need <code>pages_read_engagement</code> + <code>read_insights</code>, and Meta has <b>deprecated per-post view/impression</b> metrics for Pages &amp; Reels. ✅ <b>To light these up:</b> add a Meta <b>System User token</b> with those scopes to <code>config.json → facebook.page_access_token</code> (one-time; see <code>META_FACEBOOK_ACCESS.md</code>). Not a dashboard bug — the data is blocked at Meta.
+      </div>
+      
+      
+
+      <div class="tiles">
+        <div class="tile hero-t"><div class="lab">Posts tracked</div><div class="num">564</div></div>
+        <div class="tile"><div class="lab">Views <span style="font-size:10px;color:var(--muted2)">· Meta deprecated</span></div><div class="num"><span style="color:var(--muted2)">—</span></div></div>
+        <div class="tile"><div class="lab">Likes</div><div class="num"><span class="locked">🔒</span><div class="locknote">needs permission</div></div></div>
+        <div class="tile"><div class="lab">Comments</div><div class="num"><span class="locked">🔒</span><div class="locknote">needs permission</div></div></div>
+        <div class="tile"><div class="lab">Shares</div><div class="num">392</div></div>
+        
+      </div>
+
+      
+
+      <div class="sec">Posts — what we published &amp; how it performed
+        <span style="color:var(--muted2);font-weight:500">· 200 most recent of 564 (newest first)</span></div>
+      
+      <table class="v">
+        <thead><tr><th>Post</th><th>Posted</th><th style="text-align:right">Views</th>
+          <th style="text-align:right">Likes</th><th style="text-align:right">Comments</th>
+          <th style="text-align:right">Shares</th><th></th></tr></thead>
+        <tbody>
+          
+          <tr>
+            <td><div class="vt">Aaj ka scrap rate, aur doosre state mein scrap bechne ka GST sawaal 🧾
+
+📍 Top rates (10 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · …</div></td>
+            <td class="when">2026-12-10 02:35</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1158894380275029/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and your GST questions on HSN, rate and e-way bill 🧾
+
+📍 Top rates (9 Dec, projection, ₹/kg)
+🟥 Uttar Pradesh · PE…</div></td>
+            <td class="when">2026-12-09 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1419948413549654/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">ये ट्रक आपके यार्ड में आ सकता था। 🚛 पर नीलामी कब हुई, पता ही नहीं चला।
+
+Scrap lots from different portals, one place: Recykal Auct…</div></td>
+            <td class="when">2026-12-08 11:38</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1808017577091771/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">📊 Scrap Price Projection · 8 Dec 2026 (₹/kg)
+
+Top rates today:
+• PET Bottle Clear — Uttar Pradesh ₹58.74–59.47 /kg
+• PET Bottle Gr…</div></td>
+            <td class="when">2026-12-08 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2614779819041840/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Telangana roadways ki 24 purani gaadiyan, auction mein ♻️ Par har koi nahi kharid sakta 👇
+
+TGSRTC Zonal Workshop, Karimnagar · MST…</div></td>
+            <td class="when">2026-12-07 09:52</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1148226191521509/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Hindalco plans to triple its copper recycling ♻️
+
+📍 Hindalco&#39;s copper recycling plan
+🟥 Today: 50,000 tonnes a year
+🟥 Plan: 1,50,00…</div></td>
+            <td class="when">2026-12-07 07:29</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2090061221653321/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🔝 Aaj ke top rates — 7 Dec 2026 (₹/kg)
+PET Clear · Jammu &amp; Kashmir ₹58.69–59.31
+PET Green · Jammu &amp; Kashmir ₹48.72–49.27
+MS Scrap …</div></td>
+            <td class="when">2026-12-07 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1640569504536828/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and the new GST rule for PET scrap 🧾
+
+📍 Top rates (4 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear…</div></td>
+            <td class="when">2026-12-04 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2106918196624385/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (3 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear: 58…</div></td>
+            <td class="when">2026-12-03 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1878501280251059/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">SAIL ko chahiye 9,000 tonnes steel scrap 🏭 Par sharten dekhiye 👇
+
+Salem Steel Plant (SAIL) · GeM tender with reverse auction · Ste…</div></td>
+            <td class="when">2026-12-02 10:04</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1159124309959594/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (2 Dec, projection, ₹/kg)
+🟥 Jammu &amp; Kashmir · PET Bottle Clear: 58…</div></td>
+            <td class="when">2026-12-02 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/4202536180038682/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A milestone is never built in a day. And it is never built by one person.
+
+Behind Recykal&#39;s 11-year journey are countless ideas, c…</div></td>
+            <td class="when">2026-12-01 11:14</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2228991121335211/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and your GST question answered 🧾
+
+📍 Top rates (1 Dec, projection, ₹/kg)
+🟥 Uttarakhand · PET Bottle Clear: 57.61–…</div></td>
+            <td class="when">2026-12-01 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2636030426899813/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">सरकार हर हफ़्ते सैकड़ों चीज़ें नीलाम करती है… और आपको ख़बर तक नहीं होती 🔒
+
+As on 29 Nov: 347 auctions close this week on Recykal A…</div></td>
+            <td class="when">2026-11-30 10:01</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1448684136908395/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">तांबा, पीतल, एल्युमिनियम ✨ The shiny scrap, up for auction in 4 states this week.
+
+🟠 Haryana (Gurgaon): copper bar &amp; copper wire s…</div></td>
+            <td class="when">2026-11-27 07:33</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1171974752273514/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and where to buy it 🔨
+
+📍 Top rates (27 Nov, projection, ₹/kg)
+🟥 Uttar Pradesh · PET Bottle Clear: 58.08–59.84 · …</div></td>
+            <td class="when">2026-11-27 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/29235119406155088/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">आख़िरी सवारी: स्क्रैपयार्ड तक 🎫
+
+Roadways and city-bus companies in 7 states are auctioning their old vehicles (ELV) on MSTC: 19 a…</div></td>
+            <td class="when">2026-11-26 08:56</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1856365788901191/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">“भाई, आज का रेट?” 📲 Every scrap group, every morning. Here’s today’s answer (Thu 26 Nov, projection, ₹/kg):
+
+♻️ PET Bottle Clear: …</div></td>
+            <td class="when">2026-11-26 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1170092562079097/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Delhi Police is auctioning its old vehicles 🔑 and so are 8 more Delhi govt offices, this week.
+
+🚓 Delhi Police (North District): c…</div></td>
+            <td class="when">2026-11-25 09:52</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1625684721922463/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Top scrap rate today 📍 and where to buy it (Wed 25 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu · MS Scrap: 36.89–37.92 · HMS: 37.32–37.76…</div></td>
+            <td class="when">2026-11-25 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1454647480188686/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">यात्रीगण कृपया ध्यान दें 🚆 9 railway scrap e-auctions close tomorrow (25 Nov)
+
+📍 Visakhapatnam 11:40 · Raipur 12:30 · Jhansi 13:00…</div></td>
+            <td class="when">2026-11-24 09:13</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2103660983652288/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today, and where to buy it 🔨
+
+📍 State rates (24 Nov, projection, ₹/kg)
+🟥 Uttarakhand · PET Bottle Clear: 56.79–59.17
+🟥U…</div></td>
+            <td class="when">2026-11-24 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2534566510285334/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Karnataka: 5 scrap transformer tenders, one seller, last date tomorrow ⚡
+
+CESCOM (Chamundeshwari Electricity Supply Corporation) i…</div></td>
+            <td class="when">2026-11-23 10:20</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1146641407749918/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Mon 23 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.8…</div></td>
+            <td class="when">2026-11-23 02:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1834977124499906/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Sat 21 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.6…</div></td>
+            <td class="when">2026-11-21 02:21</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1861620778188126/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Main character energy, everyday hero moments and hearts that make a difference! 💙✨
+
+From shared smiles to special shoutouts, here&#39;…</div></td>
+            <td class="when">2026-11-20 12:56</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1496539808959724/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 MS, HMS, boring and PET bottle scrap price by state (Fri 20 Nov, projection, ₹/kg)
+
+🟥 Tamil Nadu
+MS Scrap: 36.5…</div></td>
+            <td class="when">2026-11-20 02:54</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2242365573825174/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Thu 19 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear:…</div></td>
+            <td class="when">2026-11-19 02:46</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2082565082445042/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">ISRO, CBI, CRPF and state roadways are selling their old vehicles 🚗 (as on 18 Nov)
+
+Comment your STATE 👇 we&#39;ll DM you the vehicle …</div></td>
+            <td class="when">2026-11-18 13:07</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2312286199616753/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS and boring scrap price by state (Wed 18 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 57.3…</div></td>
+            <td class="when">2026-11-18 02:36</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1110308291830250/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">23 metal auctions close this week 🔩 (as on 16 Nov)
+
+Comment your METAL 👇 we&#39;ll DM you this week&#39;s lots.
+
+⏳ Closing 17 Nov (10 lots…</div></td>
+            <td class="when">2026-11-17 09:24</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2330059901159667/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Tue 17 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear:…</div></td>
+            <td class="when">2026-11-17 02:33</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1494222099263377/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Mon 16 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear:…</div></td>
+            <td class="when">2026-11-16 05:38</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1559252392675766/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt"></div></td>
+            <td class="when">2026-11-12 05:54</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/2523917604762938?substory_index=2523917604762938" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">India&#39;s cricketing legend joins Recykal&#39;s mission to make responsible waste behaviour a national habit. 🇮🇳
+
+We are honoured to wel…</div></td>
+            <td class="when">2026-11-12 05:42</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">7</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1667619231375483/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Wed 11 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear:…</div></td>
+            <td class="when">2026-11-11 04:41</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1834959021030544/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">26 metal auctions close this week 🔩 (as on 10 Nov)
+
+⏳ Closing 11 Nov
+• HR plate · Roorkee, Uttarakhand
+• Rebar 8–32 mm · Karnataka…</div></td>
+            <td class="when">2026-11-10 11:26</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1813467796624861/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Tue 10 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear:…</div></td>
+            <td class="when">2026-11-10 02:42</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1935464004093572/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Who&#39;s selling scrap today? 🔨 Air Force Station Sulur, India Post Bengaluru, THDC India Rishikesh and COD Agra. Their end-of-life v…</div></td>
+            <td class="when">2026-11-09 09:38</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1107207548852550/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Mon 9 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: …</div></td>
+            <td class="when">2026-11-09 02:33</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1121320513589894/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS, HMS and boring scrap price by state (Sat 7 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: …</div></td>
+            <td class="when">2026-11-07 03:21</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1710445693968984/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Just closed: CBI Mumbai, UPSRTC Lucknow, MSEDCL Nashik, MTNL Janpath. Did you see them? 🔨
+
+92 more lots close today (6 Nov), inclu…</div></td>
+            <td class="when">2026-11-06 09:18</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1805122614060993/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap rate today 📍 PET bottle, MS and HMS scrap price by state (Fri 6 Nov, projection, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 62.74–64…</div></td>
+            <td class="when">2026-11-06 03:01</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/3348694928651247/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A scrap auction just closed. Did you even know? 🔨
+
+India&#39;s scrap auctions. In one place. 📍
+Recykal Times Auction brings lots from …</div></td>
+            <td class="when">2026-11-05 09:45</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2116154799035562/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Unregistered kabadiwale se scrap liya? GST aapko bharna hai. 😮
+
+Metal scrap pe GST ka rule (10 Oct 2024 se):
+▪ Seller unregistered…</div></td>
+            <td class="when">2026-11-04 12:57</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1838924380639870/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Gifts, giggles &amp; a whole lot of festive cheer! 🪔💛
+
+A little festive surprise to make our people feel extra special. Celebrating th…</div></td>
+            <td class="when">2026-11-04 09:49</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">27</td>
+            <td><a class="open" href="https://www.facebook.com/reel/3455480084635405/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Today&#39;s scrap rates, state by state 📍 (Wed 4 Nov, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 62.21–63.71
+PET Bottle Green: 52.19–53.85
+
+🟥 …</div></td>
+            <td class="when">2026-11-04 07:24</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/997474143402294/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Diwali se pehle scrap rate kyun girta hai? 🪔
+
+Pichle 4 saal (2023, 2024, 2025, 2026): har baar Diwali se pehle rate neeche.
+Diwali…</div></td>
+            <td class="when">2026-11-03 12:49</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1765066864556540/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Local buyer nahi mil raha? No problem! 
+
+Recykal.Market ke sath poore India ke verified buyers tak apna material pahunchao!
+
+Simpl…</div></td>
+            <td class="when">2026-11-03 10:31</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2543297146191778/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Today&#39;s scrap rates, state by state 📍 (3 Nov, ₹/kg)
+
+🟥 PET Bottle Clear
+Gujarat: 62.30–63.64
+Maharashtra: 61.62–62.78
+West Bengal:…</div></td>
+            <td class="when">2026-11-03 07:10</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1493200552776898/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Today&#39;s scrap rates, state by state 📍 (2 Nov, ₹/kg)
+
+🟥 Gujarat
+PET Bottle Clear: 60.32–61.68
+PET Bottle Green: 50.24–51.78
+
+🟥 Tela…</div></td>
+            <td class="when">2026-11-02 13:49</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1083580321392968/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Kya apne scrap business ko online le jaana risky hai, ya offline rehne ki wajah se aapka profit kam ho raha hai? 
+
+Aaj bhi kayi sc…</div></td>
+            <td class="when">2026-10-27 10:22</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1659789472828182" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Aaj ka scrap rate pata hai ya abhi bhi kal ke rate par business kar rahe ho?
+
+Recykal Times ke saath paayein daily scrap prices, m…</div></td>
+            <td class="when">2026-10-23 11:18</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2145015223072353/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This Dussehra, let’s conquer the evils within - wasteful habits, irresponsible consumption, and indifference towards our planet. 🏹…</div></td>
+            <td class="when">2026-10-20 04:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1651595203647609" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Saare plastic recyclers, aggregators aur sourcing teams ke liye!
+
+Kya aap apna buyer network local market se aage badhana chahte h…</div></td>
+            <td class="when">2026-10-05 11:36</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1635378235269306" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Your scrap market changed today 
+Don’t trade on outdated info. Get real-time industry intelligence delivered straight to your What…</div></td>
+            <td class="when">2026-09-23 09:59</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1621622339978229" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">&#34;Bhai, truck kahan pahuncha?&#34; ye pooch poochke thak gaye ho?
+
+Sanjay ki tarah driver ke peeche padna chhodo, aur Sanjeev ki tarah …</div></td>
+            <td class="when">2026-09-18 13:06</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1767643487712213/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Kya aap bhi local buyers ke chakkar mein rates aur payment delays se pareshan hain?
+
+Aap kaunse seller ho?
+
+Local market mein chak…</div></td>
+            <td class="when">2026-09-09 08:07</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1086139077329315/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This World Environment Day, we celebrated a simple idea: Sustainability starts at home.
+
+Building on our Earth Day seed paper init…</div></td>
+            <td class="when">2026-06-05 13:22</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1680674032977625/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">This World Environment Day, we celebrated a simple idea: Sustainability starts at home.
+
+Building on our Earth Day seed paper init…</div></td>
+            <td class="when">2026-06-05 13:21</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1305469665067395/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What we know is plastic pollution. What we often don’t talk about enough is microplastics, and how deeply they affect our lives.
+
+…</div></td>
+            <td class="when">2026-01-09 06:15</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/2382215028926612/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Leveraging technology to empower businesses and communities in improving processes and making data-backed decisions. 
+
+Beyond proc…</div></td>
+            <td class="when">2026-01-08 12:38</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1378069607666838" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Ravi is a pitthuwala, making a living by carrying pilgrims&#39; belongings on their way to the Char Dham.  
+
+His work was arduous, but…</div></td>
+            <td class="when">2026-01-08 12:27</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1378062697667529" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">For a man and his mule, the mountain was both home and a place to earn a living. 
+
+Life went on as the mountains stood still, now …</div></td>
+            <td class="when">2026-01-08 12:26</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1378061724334293" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Finding a sliver of hope in a heap of waste. Then, turning it into a mission. 
+
+Devilal and Kalpana journeyed all the way from Nep…</div></td>
+            <td class="when">2026-01-08 12:25</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1378061044334361" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A commitment to preserving the planet for future generations. 
+We perceive sustainability as a holistic journey that intertwines e…</div></td>
+            <td class="when">2026-01-08 12:22</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1378059514334514" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal turned 10... It is a milestone that only 10% of startups globally have achieved.
+
+Our 10 years journey was full of highs, …</div></td>
+            <td class="when">2025-12-14 16:43</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1839620413580141/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Digital platform yani business apne hisab se. Document ho, ya scrap ka sahi buyer, online business se kisi bhi chij ki koi chinta …</div></td>
+            <td class="when">2025-12-02 10:27</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1363900462195150/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">India ke plastic scrap ki dukhti nass hai is industry ka unorganized system. Isliye profit low hai aur fine ka risk jyada hai!
+
+Au…</div></td>
+            <td class="when">2025-11-25 10:22</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.facebook.com/reel/872220828820793/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Aaj ke Buyers ko sirf material nahi chahiye.
+Buyers chahte proper grade, sahi segregation, aur genuine documentation. 
+
+EPR tracea…</div></td>
+            <td class="when">2025-11-21 09:35</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.facebook.com/reel/1223424416300322/" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Digital marketplaces help recyclers track materials, bring order, secure volumes, and ensure a consistent supply. With wider adopt…</div></td>
+            <td class="when">2025-10-01 12:09</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/3748112752159357" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Did you know that not all metal scraps are alike?
+
+Ferrous and non-ferrous metals are derived from various sources, often as by-pr…</div></td>
+            <td class="when">2025-09-25 05:40</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1446366743516658" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">While plastic gets all the attention, metals are silently piling up from our factories, roads, and infrastructure. Our mothers pre…</div></td>
+            <td class="when">2025-09-15 11:31</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/780702958120122" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Do we tend to keep our homes clean without considering what&#39;s happening to our surroundings? Is it just a tendency or a trait?
+
+In…</div></td>
+            <td class="when">2025-09-04 13:15</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/2457339684638261" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">पहले, महीनो तक पेमेंट का इंतज़ार करना पड़ता था, मगर अब रिसाइकल मार्केटप्लेस के साथ पेमेंट टाइम से आ जाती है। 
+
+- यह है राजेश और उन…</div></td>
+            <td class="when">2025-07-31 06:28</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1237025665104567" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Looking for a reliable source of PP Raffia Bag scrap? 
+
+Say goodbye to inconsistencies and hello to Recykal Marketplace! ♻
+
+Recyka…</div></td>
+            <td class="when">2024-09-24 06:40</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/980982177375585" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Let’s hit pause and give our planet the break it deserves! 
+
+🌍 Every small step counts - whether it is managing waste properly, co…</div></td>
+            <td class="when">2024-09-22 07:19</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/979374187536384" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt"></div></td>
+            <td class="when">2024-09-13 05:24</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/537603728742020?substory_index=537603728742020" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt"></div></td>
+            <td class="when">2024-09-11 12:17</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1683932805738154?substory_index=1683932805738154" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We’re witnessing a transformative shift in the waste management industry and Mr. A L N Rao, Head of Electronics Circularity, took …</div></td>
+            <td class="when">2024-09-09 04:58</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/969182215222248" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Plastic is here to stay, but let&#39;s ensure it doesn&#39;t stay in our environment for centuries! ♻
+
+Today, we are comparing post-consum…</div></td>
+            <td class="when">2024-09-06 05:42</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/967070688766734" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Looking to get the best price for your plastic scrap? Recykal Marketplace App is your solution! List your materials, connect with …</div></td>
+            <td class="when">2024-09-04 05:43</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/7911646355631680" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The letter 🅱 in our Samudra Manthan typeface tells the tale of bottles and their impact.
+
+Watch the full story, and let’s choose a…</div></td>
+            <td class="when">2024-09-02 06:54</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1045483280410080" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Explore sustainability with Sustainability OS—where advanced technology blends effortlessly with eco-friendly practices. Leverage …</div></td>
+            <td class="when">2024-09-02 06:52</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/964183129055490" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Discover sustainability with Sustainability OS—where cutting-edge technology seamlessly integrates with eco-conscious practices. H…</div></td>
+            <td class="when">2024-09-02 05:06</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/964139832393153" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A tribute to the unsung heroes of waste management &#39;Aggregators&#39;
+
+A while back, we executed the world&#39;s first outdoor activation, …</div></td>
+            <td class="when">2024-08-29 05:57</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1227407958413306" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Since the first patent for the device in the 1920s, the technology powering reverse vending machines has come a long way. RVMs hav…</div></td>
+            <td class="when">2024-06-27 05:09</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/917189463754857" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Celebrating Recykal&#39;s Recognition as a Top 10 Climate Tech Innovator!
+
+Amidst global leaders, Recykal shines bright as it is honou…</div></td>
+            <td class="when">2024-06-21 12:47</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/913140177493119" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Join us in preserving the pristine beauty and sanctity of Char Dham with dDRS! 🙏
+
+The digital Deposit Refund System (dDRS) is a re…</div></td>
+            <td class="when">2024-06-12 12:47</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/907105458096591" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We extend our heartfelt thanks to Storyboard18 and MediaBrief.com for featuring our Samudra Manthan Typeface. Inspired by the anci…</div></td>
+            <td class="when">2024-06-12 09:36</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/907006438106493" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We are thrilled to announce that Recykal has been featured in The Glitz Media&#39;s article on &#34;Environment Warriors&#34; in celebration o…</div></td>
+            <td class="when">2024-06-11 06:07</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/906246048182532" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing the Samudra Manthan Typeface! 🌊
+
+Each letter, crafted from the very plastic we divert, reminds us that words shape our…</div></td>
+            <td class="when">2024-06-05 05:26</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1005513601303143" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">STOP! 🛑
+Did you know that Char Dham is now a plastic-regulated zone?
+
+So, how do you use plastic?
+
+With dDRS!
+
+dDRS, i.e., digital…</div></td>
+            <td class="when">2024-06-04 05:40</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1142443453541102" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">With the surge in plastic waste during this pilgrimage season at Char Dham, two digital refund plastic vending machines have been …</div></td>
+            <td class="when">2024-05-22 07:22</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/893179399489197" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Every piece of waste has a place! Let’s put it where it belongs! Segregate, dispose, and inspire because Mera Desh, Meri Zimmedari…</div></td>
+            <td class="when">2024-05-20 07:13</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/891767589630378" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Thrilled to share that The Times of India featured our Founder &amp; CEO, Mr. Abhay Deshpande, alongside eminent industry giants on th…</div></td>
+            <td class="when">2024-05-16 12:27</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/888957016578102" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Join us on an epic journey from the towering heights of Kedarnath to the serene banks of Yamunotri as we expand our dDRS initiativ…</div></td>
+            <td class="when">2024-05-16 05:10</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/7423226337712775" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🏔️ Hill stations are breathtaking escapes, but waste management often becomes a daunting climb.
+
+Limited infrastructure, harsh env…</div></td>
+            <td class="when">2024-05-15 05:47</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/368750802864644" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Hiring for the Growth Marketing Manager role at Recykal
+
+Lead and inspire our marketing team to drive growth and innovation in the…</div></td>
+            <td class="when">2024-05-08 12:58</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/7335323919870434" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Celebrate Ram Navami with us as we explore how Lord Rama&#39;s timeless principles can guide us towards a sustainable future. 
+
+From n…</div></td>
+            <td class="when">2024-04-17 07:33</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/784741929940199" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Take a step today! 
+
+Segregate waste, say no to littering, and inspire others to do the same. Let’s build a sustainable future tog…</div></td>
+            <td class="when">2024-04-09 07:43</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/863730032434134" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">✨ Delighted to share that Recykal has been recognized as one of the Most Trusted Brands in India 2024! A heartfelt thank you to Te…</div></td>
+            <td class="when">2024-04-08 07:42</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/863066482500489" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We are thrilled to announce that Pashupati Group, a pioneer in sustainable recycled resins, has joined forces with Recykal for pos…</div></td>
+            <td class="when">2024-04-05 05:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/861071116033359" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal was honoured to be a part of the electrifying atmosphere at Startup Mahakumbh - a groundbreaking event held from March 18t…</div></td>
+            <td class="when">2024-04-02 12:34</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/859164992890638" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Every individual in Team Recykal and each gem of our online community is a hero in their own right.
+
+On this #GlobalRecyclingDay, …</div></td>
+            <td class="when">2024-03-18 07:28</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/3658629701085408" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We&#39;re thrilled to announce that Recykal has been listed on Financial Times Asia-Pacific High Growth-2024, for the 2nd consecutive …</div></td>
+            <td class="when">2024-03-14 06:10</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/846489004158237" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Cleanliness isn’t just the job of the waste pickers! It’s on ALL of us. Let’s own our waste and keep India clean because Mera Desh…</div></td>
+            <td class="when">2024-03-13 07:09</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/845899117550559" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Did you know that just a few PET bottles can be transformed into a range of practical items?
+
+By opting for products made from rec…</div></td>
+            <td class="when">2024-03-04 06:21</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/840066571467147" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recycling transforms waste materials into reusable resources, curbing the need for new raw materials and mitigating energy, air, a…</div></td>
+            <td class="when">2024-02-27 13:31</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/836569278483543" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Our Co-founder &amp; CTO, Vikram Prabakar ♻️, shared the stage at #NTLF2024 (NASSCOM Events Technology &amp; Leadership Forum 2024) with i…</div></td>
+            <td class="when">2024-02-23 07:12</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/833975528742918" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We&#39;re excited to announce the successful completion of the &#34;Gadgets to Goodness&#34; E-Waste Awareness and Management Program at Micro…</div></td>
+            <td class="when">2024-02-20 06:40</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/385395344131586" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Did you know? Over 14 million tonnes of microplastics have found a home on the ocean floor, wreaking havoc on ecosystems, wildlife…</div></td>
+            <td class="when">2024-02-19 10:07</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/412756311291284" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We are delighted to share that Vikram Prabakar ♻️, our Co-founder &amp; CTO, will be taking the lead at nasscom Technology and Leaders…</div></td>
+            <td class="when">2024-02-15 12:39</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/829157389224732" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🎉We take great pleasure in announcing that Recykal participated and exhibited at the IESSG - International Environment and Sustain…</div></td>
+            <td class="when">2024-02-13 11:09</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/827754739364997" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Master the art of recycling with our Comprehensive Recycling Guide!
+
+♻️ Sort like a pro – dry waste, wet waste, and what to avoid.…</div></td>
+            <td class="when">2024-02-12 10:54</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/827085312765273" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal is officially at GSPCB&#39;s IESSG - International Environment and Sustainability Summit, Goa
+
+Drop by Stall no. 1 in Dr. Shya…</div></td>
+            <td class="when">2024-02-08 11:13</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/824350643038740" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🌍 We&#39;re thrilled to announce that Recykal is participating and exhibiting at the @IESSG - International Environment and Sustainabi…</div></td>
+            <td class="when">2024-02-07 07:57</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/823567866450351" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Dinesh Raj Bandela, Senior Manager - Sustainability, represented Recykal in the 2nd National Workshop of the Coalition of Coastal …</div></td>
+            <td class="when">2024-02-01 11:37</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/819733763500428" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🌊Samudra Manthan is an addition to our quest for responsible waste management – this time focusing on our oceans. This initiative …</div></td>
+            <td class="when">2024-01-30 06:32</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/302537805735489" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">At Recykal, we&#39;ve been trying to keep innovation at the heart of what we build for circularity and beyond.
+
+Mr. Anirudha Jalan, Co…</div></td>
+            <td class="when">2024-01-19 13:42</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/7092106754238750" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What profound advice does Ani Dasgupta, CEO of the World Resources Institute, offer for startups on their journey in India?
+
+Liste…</div></td>
+            <td class="when">2024-01-19 05:37</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1298267257505957" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Insights from Mr. Jesper Brodin, IKEA CEO, in conversation with Mr. Anirudha Jalan, Co-Founder in the World Economic Forum, Davos …</div></td>
+            <td class="when">2024-01-18 10:07</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/2128230017513239" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Delving into India&#39;s Recycling: Gain insights from Shekhar Gupta, (Founder and Editor-in-Chief, ThePrint).
+
+Join the interview wit…</div></td>
+            <td class="when">2024-01-18 07:23</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1087629302393793" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Another moment of honour for Recykal!
+
+Our Founding Member &amp; Director, Marketing, Chetan Baregar, had the privilege of meeting Hon…</div></td>
+            <td class="when">2024-01-17 11:53</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/809657581174713" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">⛰ From Davos, join us for a LIVE Panel Discussion today at 6:15-7:30 PM IST, Jan 17th, 2024, at India Engagement Centre, Promenade…</div></td>
+            <td class="when">2024-01-17 09:55</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/809600211180450" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Our Founding Member and Director of Marketing, Chetan Baregar, talks directly from Davos, Switzerland.
+
+Hear him share insights on…</div></td>
+            <td class="when">2024-01-16 12:09</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/387701597264580" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What an honour for Recykal, as our Founding Member &amp; Director-Marketing, Chetan Baregar met Mr. Anumula Revanth Reddy, the Hon&#39;ble…</div></td>
+            <td class="when">2024-01-16 07:15</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/808893294584475" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Meet Recykal at the 54th World Economic Forum Annual Meeting in Davos, Switzerland, from January 15-19, 2024 - Showcasing Trust, T…</div></td>
+            <td class="when">2024-01-16 06:53</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1743621616143177" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal is delighted to be part of #Ayodhya Dham&#39;s sustainable quest at “Race 3.0: Single-Use Plastic-Free Ayodhya”!
+
+We showcased…</div></td>
+            <td class="when">2024-01-11 07:32</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/805724268234711" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🏔 Is your favourite Hill station losing its charm to plastic pollution?
+
+Get ready to embark on a journey with us, where we&#39;ve tri…</div></td>
+            <td class="when">2024-01-04 07:16</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1307497679909657" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Being LOUD &amp; CLEAR about what we believe in!
+
+Satish Kumar Gunturu, Vice-President of Plastics Circularity, took centre stage at A…</div></td>
+            <td class="when">2023-12-08 12:20</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/784231860383952" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal is excited to invite you to explore the future of plastic waste management at AIPMA - Plastivision
+
+📍 Venue: Bombay Exhibi…</div></td>
+            <td class="when">2023-12-08 06:17</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/784077243732747" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">♻🎉🌍 Recykal.com takes pride in being recognised in Fortune Change the World, 2023 List.
+
+We were recognized for our Marketplace, a…</div></td>
+            <td class="when">2023-09-29 05:40</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1007862943667763" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🌍 Being a responsible brand isn&#39;t just a tagline; it&#39;s a commitment to our planet.
+
+In a world where 41% of consumers actively avo…</div></td>
+            <td class="when">2023-09-28 10:27</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/740654794741659" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🌍✈️ Sustainable tourism is the art of exploring our world responsibly, leaving behind only cherished memories and preserving the p…</div></td>
+            <td class="when">2023-09-27 07:19</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/739930094814129" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Every choice we make impacts our environment.
+
+🌍 These facts show that recycling isn&#39;t just a choice; it&#39;s a powerful step toward …</div></td>
+            <td class="when">2023-09-26 06:41</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/739286794878459" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal.com&#39;s Marketplace: Your Go-to Marketplace for Quality Recyclables.
+
+This is India&#39;s most trusted marketplace that connects…</div></td>
+            <td class="when">2023-09-22 07:05</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/736680815139057" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">👩‍🏫🌍Celebrating Teacher&#39;s Day by acknowledging the lasting impact of education – just like waste on our planet. Let&#39;s teach our fu…</div></td>
+            <td class="when">2023-09-05 02:32</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/725793359561136" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">From trash to treasure, Safai Mitra is the MVP of society! With their tireless efforts in promoting cleanliness and sustainability…</div></td>
+            <td class="when">2023-04-04 14:47</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/630769915730148" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Today, we honor the remarkable women and girls making a difference in the world of science. 
+
+On International Day of Women and Gi…</div></td>
+            <td class="when">2023-02-11 11:09</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/597365382403935" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Mark your calendars! Recykal will be at the PlastIndia 2023 Event on February 2nd-4th 📅
+
+Would you like to arrange a meeting with …</div></td>
+            <td class="when">2023-02-01 12:43</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/589781973162276" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt"></div></td>
+            <td class="when">2023-01-31 11:05</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/583996149843447?substory_index=583996149843447" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Our team members Anasuya Swain, Md Ahashan and Ritwik Pati will be representing @recykaldotcom today at the National Convention 20…</div></td>
+            <td class="when">2023-01-06 07:37</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/570809901726150" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal&#39;s DRS was an idea that aimed to bring behavioural change in responsible plastic waste disposal. We&#39;re glad to be associate…</div></td>
+            <td class="when">2022-12-20 13:06</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/557194343087706" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Did you know that every year, over one million marine animals die from ocean plastics?
+ 
+Small plastics casually littered are easi…</div></td>
+            <td class="when">2022-12-15 09:11</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/552640653543075" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">According to the #deloitte 2022 Gen Z and Millennials survey, 80% of Indian Gen Z and 84% of Millennials aim to minimize their #en…</div></td>
+            <td class="when">2022-12-13 10:39</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/550892090384598" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal is thrilled to be ranked 9th out of 50 companies in the Deloitte Fast 50 awards 2022!
+
+Thank you Deloitte India, for recog…</div></td>
+            <td class="when">2022-12-05 08:32</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/543956871078120" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Are you falling behind in filing for environmental compliance for your brand? Not Anymore! Get in touch with our experts to achiev…</div></td>
+            <td class="when">2022-12-05 04:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/543845021089305" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing Plastic Credit System by Recykal! These plastic credits will help your brand achieve its circularity goals. Connect wi…</div></td>
+            <td class="when">2022-11-30 04:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/540059761467831" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Speaking on #Tech4Sustainability at the TATA Sustainability Summit 2022 is Recykal&#39;s Founder &amp; CEO, Mr. Abhay Deshpande.
+
+He, alon…</div></td>
+            <td class="when">2022-11-29 07:34</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/539437094863431" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Are you not getting good-quality scrap material? Not anymore #RecykalHaina
+
+Download our Buyer app to know more ⬇️ 
+
+Android: http…</div></td>
+            <td class="when">2022-11-29 04:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/539351804871960" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">If you&#39;re passionate about building the best tech for the stakeholders in waste management, don&#39;t forget to apply for the Product …</div></td>
+            <td class="when">2022-11-23 04:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/534603572013450" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Get instant payments for selling your bulk recyclables with our Seller App! Download our App to know more⬇️ 
+
+Android: https://bit…</div></td>
+            <td class="when">2022-11-22 04:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/533789795428161" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Paving the way for the English dictionary to soon add this word as we have normalized and added eCommerce! To know how we are usin…</div></td>
+            <td class="when">2022-11-21 10:56</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/533190525488088" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">In the past 2 decades, we are used to the concept of eCommerce although it was new to all of us. Soon, we are expecting to settle …</div></td>
+            <td class="when">2022-11-17 04:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/5573204462732892" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Are you still selling bulk recyclables at a lower price? Not anymore #RecykalHaina!
+
+Sell your quality material at the best rates …</div></td>
+            <td class="when">2022-11-10 04:31</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/524010399739434" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🚯🎊It&#39;s that time of the year when Odisha&#39;s people come together to celebrate Bali Jatra! We&#39;re proud to be partnering with the Cut…</div></td>
+            <td class="when">2022-11-08 05:58</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/522592823214525" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Phase 2 of “Sabka Saath Swachh Kedarnath” was widely adopted and we were delighted to get continued support from the people of Ked…</div></td>
+            <td class="when">2022-11-07 10:40</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/521967693277038" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🏏 #RecykalPremierLeague is very special to our teams! Here are the winners and runner-ups ⬇ 
+
+🏆 First Place - Gang of Gladiators 
+…</div></td>
+            <td class="when">2022-11-03 12:38</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/518969710243503" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Post our Phase 2 of introducing digital DRS to collect PET bottles for recycling in Kedarnath, we have implemented the same in Cho…</div></td>
+            <td class="when">2022-11-03 07:05</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/518687246938416" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Digitizing Waste Management Centers yields higher revenues for the centers. Know more about Smart Center solutions here: https://r…</div></td>
+            <td class="when">2022-11-02 06:37</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/888595579217683" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal is now ISO Accredited for the following:
+
+▶️Information Security Management System
+
+▶️Quality Management System
+
+▶️Environ…</div></td>
+            <td class="when">2022-11-01 05:09</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/517050850435389" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Wonder how our SmartSkan ensures waste traceability? Watch this video to know how tech enables aggregators to trace the waste gene…</div></td>
+            <td class="when">2022-10-28 06:52</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/807626203821987" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The deposit refund scheme retook its shape in recent times, but this time with a technology-enabled system. Many countries impleme…</div></td>
+            <td class="when">2022-10-27 05:20</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/412863634389566" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Let the spirit inside you sparkle like a firecracker! Recykal.com wishes everyone a very Happy Diwali 🎉
+
+#recycle #recycling #diwa…</div></td>
+            <td class="when">2022-10-24 03:01</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/666627364907859" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🧹Paving a path toward responsible and sustainable farming practices | The program is currently being run in Guntur, Andhra Pradesh…</div></td>
+            <td class="when">2022-10-21 07:49</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/507811788025962" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal’s Smart Centre solutions aim to digitize MRFs for better material recovery and waste channeling. Its end-to-end transparen…</div></td>
+            <td class="when">2022-10-20 05:29</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/506827554791052" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">In collaboration with Nagar Nigam, Dehradun, Recykal is glad to announce the new App launch BWG for simplifying the process of bul…</div></td>
+            <td class="when">2022-10-18 07:39</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/505087524965055" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">#InternationalEwasteDay2022 | Rapid expansion in our digital lifestyle had led to a dramatic increase in the #ewaste generation in…</div></td>
+            <td class="when">2022-10-14 05:04</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/795187635051036" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">#Internationalewasteday2022 | Managing e-waste can be simplified if we just remember these 4 tips. To channel e-waste from ending …</div></td>
+            <td class="when">2022-10-11 05:01</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/499171925556615" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">&#39;Recycle it all, no matter how small&#39; is the theme of #Internationalewasteday2022 on October 14th. Bringing light to the current s…</div></td>
+            <td class="when">2022-10-10 06:29</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/478612457621397" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🛍️#Festiveseason | This is a gentle reminder to be mindful when shopping during festive sales and to segregate packaging materials…</div></td>
+            <td class="when">2022-10-07 06:11</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/650698759736343" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">As we come together to celebrate the triumph of killing the demon, let&#39;s also win over the 10-headed demon of waste management! Ha…</div></td>
+            <td class="when">2022-10-05 03:14</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/5612555228859931" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Thank you The Economic Times for recognizing Recykal as one of the Promising Brands of 2022, as we lead towards circularity in Ind…</div></td>
+            <td class="when">2022-10-04 06:08</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/492794136194394" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Because of the rising waste generation, it is impossible to recycle most of the waste generated if MRFs execute manual operations.…</div></td>
+            <td class="when">2022-10-03 04:35</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/491827572957717" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">🧹Swachh Bharat Mission was an inspiration from how Mahatama Gandhiji envisioned a cleaner India and brought about a revolution in …</div></td>
+            <td class="when">2022-10-02 07:01</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/491035753036899" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">📸Snapshot of Top Innovators World Economic Forum Meeting, last week! From addressing barriers to scaling circular innovation, the …</div></td>
+            <td class="when">2022-09-29 11:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/488519589955182" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt"></div></td>
+            <td class="when">2022-09-29 06:03</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/488303263310148" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">💻As part of the India School of Internet Governance 2022 at @IIIT Hyderabad , Sanket Waghmare represents Recykal.com on the panel …</div></td>
+            <td class="when">2022-09-28 05:26</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/487396300067511" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">If India recycles 60% of plastic waste in a year, why are recycling rates low compared to the amount of waste it produces? How can…</div></td>
+            <td class="when">2022-09-27 06:47</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/486612110145930" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Looking forward to our Founder &amp; CEO, Abhay Deshpande sharing his journey and experience in building a CleanTech startup at the Sw…</div></td>
+            <td class="when">2022-09-20 04:45</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/480528207420987" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">&#34;Sustainability is nothing but a behavior&#34;, says our Founder &amp; CEO Abhay Deshpande at the TEDxHyderabad speech yesterday and we co…</div></td>
+            <td class="when">2022-09-19 04:59</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/479751220832019" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Don’t miss this opportunity to join us on the 18th of September to hear firsthand from our Founder &amp; CEO, Abhay Deshpande sharing …</div></td>
+            <td class="when">2022-09-16 09:29</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/508454754438809" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">DRS is a solution to achieve a circular economy and the implementation is found to have a significant effect on the waste manageme…</div></td>
+            <td class="when">2022-09-15 06:54</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/476791434461331" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">📢 Recykal Marketplace&#39;s Seller App is now live on iOS! 
+
+Join Asia&#39;s first circular economy marketplace and we equip you to transa…</div></td>
+            <td class="when">2022-09-09 05:24</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/472273924913082" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal’s Smart Skan digitizes Material Recovery Facilities and fills gaps that traditional waste collecting and processing left b…</div></td>
+            <td class="when">2022-09-07 05:43</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/470802401726901" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal’s Deposit Refund System (DRS) has been designed to solve the challenges of ineffective collection and channelization of wa…</div></td>
+            <td class="when">2022-09-01 05:01</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/3185876891725404" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal wishes a very Happy Ganesh Chaturthi and let&#39;s take his blessings to remove all the obstacles that come our way to care fo…</div></td>
+            <td class="when">2022-08-31 05:21</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/465524445588030" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We&#39;re looking for new friends to join our great and diverse teams. We drive digital transformation in the waste management industr…</div></td>
+            <td class="when">2022-08-30 05:30</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/464803595660115" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We&#39;re honored to have this opportunity to have built the first digital DRS in India. Phase 2 of  “Sabka Saath Swach Kedarnath” has…</div></td>
+            <td class="when">2022-08-29 04:45</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/photo.php?fbid=1396261354201286&amp;set=a.464400442367097&amp;type=3" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We are at the E-waste Conference Asia 2022 organized by the AP Industry Conferences in Delhi.
+
+Our Director of Business Developmen…</div></td>
+            <td class="when">2022-08-26 04:32</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1394232601070828" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We&#39;re delighted to be invited to the Climate Tech Convening India 2022, to set forth Recykal at the Startup Showcase organized by …</div></td>
+            <td class="when">2022-08-25 11:12</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1393745074452914" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Looking forward to our Founding Member and GM Marketing  Chetan Baregar joining as a speaker today at a virtual conference by FICC…</div></td>
+            <td class="when">2022-08-24 03:29</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/photo.php?fbid=1392899227870832&amp;set=a.464400442367097&amp;type=3" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Building Asia&#39;s largest #circulareconomy marketplace wasn&#39;t glamorous a few years ago. But our goal was always to offer transparen…</div></td>
+            <td class="when">2022-08-23 05:01</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/photo.php?fbid=1392292744598147&amp;set=a.464400442367097&amp;type=3" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal wishes a very 𝗛𝗮𝗽𝗽𝘆 𝗜𝗻𝗱𝗲𝗽𝗲𝗻𝗱𝗲𝗻𝗰𝗲 𝗗𝗮𝘆! While we celebrate 75 years of freedom, let&#39;s also remember that Azadi from uncleanl…</div></td>
+            <td class="when">2022-08-15 03:00</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/533578251875289" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal offers a first-of-its-kind software solution for the waste management ecosystem. 
+
+Partnering with more than 100+ Urban Lo…</div></td>
+            <td class="when">2022-08-10 04:36</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/photo.php?fbid=1383569515470470&amp;set=a.464400442367097&amp;type=3" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scale your #recycling business with Recykal Marketplace App!
+
+Download Recykal Marketplace Now⬇️
+
+For sellers: https://bit.ly/3ttb…</div></td>
+            <td class="when">2022-08-08 05:51</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1382305902263498" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">DRS is a widely adopted incentive system for effective waste (end-of-life materials) collection and recycling.
+
+Now, imagine this …</div></td>
+            <td class="when">2022-08-03 07:22</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/posts/1379102645917157" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Sprite is retiring from the iconic green bottle to clear white from today, after 60 years! Here&#39;s why the brand is going for a hug…</div></td>
+            <td class="when">2022-08-01 08:47</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/807442300632722" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We know it can be overwhelming to think about how your personal footprint contributes to Earth Overshoot Day.
+Let&#39;s together creat…</div></td>
+            <td class="when">2022-07-28 05:41</td>
+            <td class="r"><span style="color:var(--muted2)">—</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r"><span style="color:var(--muted2)">🔒</span></td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.facebook.com/1703487375125058/videos/1020860475241599" target="_blank">Open ↗</a></td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+
+      <div class="sec">Recent mentions on Facebook</div>
+      <div class="empty">No mentions captured on Facebook yet.</div>
+    </main>
+  </div>
+<div style="position:fixed;bottom:14px;right:14px;z-index:9999;background:#2e2a22;color:#f7f1e6;font:600 12px Poppins,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only snapshot · live actions run in the app</div></body>
+</html>

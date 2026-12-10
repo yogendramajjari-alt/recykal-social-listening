@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · Response bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2;--bg-side:#efe7d7;--card:#fffdf8;--ink:#2b2620;--ink-soft:#6c6456;
+      --muted2:#a39a86;--line:#e7ddc9;--line-soft:#efe8d9;--accent:#d4571f;--accent-soft:#f7e9dc;
+      --btn:#2e2a22;--li:#0A66C2;--ig:#d62976;--fb:#1877F2;--yt:#FF0000;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box}html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+    .brand img{height:30px}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-10px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-6px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;gap:9px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .main{padding:28px 34px 70px;max-width:1000px}
+    .top h1{font-size:26px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}
+    .sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:22px}
+    .cat{margin-bottom:26px}
+    .cat-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .cat-h h2{font-size:16px;font-weight:700;margin:0}
+    .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+    .pP1{background:#f6dcdc;color:#a11} .pP2{background:#fae6cf;color:#8a5200} .pP3{background:#f3ecc9;color:#6a5a00} .pP4{background:#d9f0e2;color:#1a7f46}
+    .tpl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+    .tpl-h{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+    .tpl-h .title{font-weight:600;font-size:13.5px}
+    .tpl-text{font-size:13.5px;color:#39332b;line-height:1.55;white-space:pre-wrap}
+    .copy{margin-left:auto;background:var(--btn);color:#f7f1e6;border:0;border-radius:8px;padding:6px 13px;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit}
+    .copy.ok{background:#1a7f46}
+    .note{background:#fbf6ea;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--ink-soft);margin-bottom:22px}
+    @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:20px 16px}}
+  </style>
+  <link rel="stylesheet" href="static/premium.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><img src="static/recykal-logo-black.svg" alt="Recykal"></div>
+      <div class="brand-sub">Social Listening</div>
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="index.html">🔔 Mentions</a>
+        <a href="cases.html">🗂️ Cases</a>
+        <a href="leads.html">🤝 Leads</a>
+        <a href="responses.html" class="active">💬 Response bank</a>
+        <a href="content.html">📈 Content performance</a>
+      </nav>
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="platform-linkedin.html">LinkedIn</a>
+        <a href="platform-instagram.html">Instagram</a>
+        <a href="platform-facebook.html">Facebook</a>
+        <a href="platform-youtube.html">YouTube</a>
+      </nav>
+      <div style="margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px">SOP response bank</div>
+    </aside>
+
+    <main class="main">
+      <div class="top"><h1>💬 Response bank</h1></div>
+      <div class="sub">Pre-approved replies for the team. Click <b>Copy</b>, paste into the platform, and personalise before sending.</div>
+      <div class="note">✏️ Edit these templates any time in <code>responses.json</code> — the dashboard reads the file live. <code>{name}</code> is a placeholder for the person's handle. These also appear as one-click suggestions on matching cases in the Cases tab.</div>
+
+      
+      <section class="cat">
+        <div class="cat-h">
+          <h2>Appreciation / positive</h2>
+          <span class="pill pP4">P4</span>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Thank you</span>
+            <button class="copy" data-text="Thank you so much, {name}! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️" onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Thank you so much, {name}! 🙌 It genuinely means a lot to the Recykal team. We&#39;re committed to making recycling simpler and more transparent — glad to have you with us on the journey. ♻️</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Thanks + invite to follow</span>
+            <button class="copy" data-text="Really appreciate the kind words, {name}! 💚 If you&#39;d like to keep up with what we&#39;re building in the circular economy, do follow along here — we share impact stories and updates every week." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Really appreciate the kind words, {name}! 💚 If you&#39;d like to keep up with what we&#39;re building in the circular economy, do follow along here — we share impact stories and updates every week.</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Thanks for amplifying</span>
+            <button class="copy" data-text="Thank you for sharing this, {name}! Amplifying the circular-economy message helps more businesses recycle responsibly. Grateful for your support. ♻️" onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Thank you for sharing this, {name}! Amplifying the circular-economy message helps more businesses recycle responsibly. Grateful for your support. ♻️</div>
+        </div>
+        
+      </section>
+      
+      <section class="cat">
+        <div class="cat-h">
+          <h2>Query / information request</h2>
+          <span class="pill pP3">P3</span>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">General info</span>
+            <button class="copy" data-text="Hi {name}, thanks for reaching out! We&#39;d be happy to help. Could you share a little more about what you&#39;re looking for? You can also write to us at connect@recykal.com and our team will get back to you quickly." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, thanks for reaching out! We&#39;d be happy to help. Could you share a little more about what you&#39;re looking for? You can also write to us at connect@recykal.com and our team will get back to you quickly.</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">How it works</span>
+            <button class="copy" data-text="Great question, {name}! Recykal connects waste generators, recyclers and brands on one digital platform — covering EPR compliance, scrap trading and recycling traceability. Happy to walk you through the part that&#39;s relevant to you; just let us know." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Great question, {name}! Recykal connects waste generators, recyclers and brands on one digital platform — covering EPR compliance, scrap trading and recycling traceability. Happy to walk you through the part that&#39;s relevant to you; just let us know.</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Move to DM</span>
+            <button class="copy" data-text="Thanks for your interest, {name}! So we can help you properly, we&#39;ve dropped you a DM — or feel free to message us directly and we&#39;ll take it from there. 📩" onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Thanks for your interest, {name}! So we can help you properly, we&#39;ve dropped you a DM — or feel free to message us directly and we&#39;ll take it from there. 📩</div>
+        </div>
+        
+      </section>
+      
+      <section class="cat">
+        <div class="cat-h">
+          <h2>Business / partnership lead</h2>
+          <span class="pill pP3">P3</span>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Partnership enquiry</span>
+            <button class="copy" data-text="Hi {name}, thank you for your interest in partnering with Recykal! We&#39;d love to explore this. Our team will reach out shortly — or you can share your details at connect@recykal.com and we&#39;ll fast-track it. 🤝" onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, thank you for your interest in partnering with Recykal! We&#39;d love to explore this. Our team will reach out shortly — or you can share your details at connect@recykal.com and we&#39;ll fast-track it. 🤝</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">EPR / compliance enquiry</span>
+            <button class="copy" data-text="Hi {name}, happy to help with your EPR/compliance needs. Recykal manages end-to-end EPR fulfilment with full traceability. We&#39;ve noted your query and someone from our team will connect with you — meanwhile, connect@recykal.com reaches us directly." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, happy to help with your EPR/compliance needs. Recykal manages end-to-end EPR fulfilment with full traceability. We&#39;ve noted your query and someone from our team will connect with you — meanwhile, connect@recykal.com reaches us directly.</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Sell scrap / recycler onboarding</span>
+            <button class="copy" data-text="Hi {name}, thanks for reaching out! Whether you generate scrap or recycle it, we can get you onboarded on our marketplace. We&#39;ll DM you the next steps — or write to connect@recykal.com and we&#39;ll help you set up." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, thanks for reaching out! Whether you generate scrap or recycle it, we can get you onboarded on our marketplace. We&#39;ll DM you the next steps — or write to connect@recykal.com and we&#39;ll help you set up.</div>
+        </div>
+        
+      </section>
+      
+      <section class="cat">
+        <div class="cat-h">
+          <h2>Complaint acknowledgement</h2>
+          <span class="pill pP2">P2</span>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">First acknowledgement</span>
+            <button class="copy" data-text="Hi {name}, we&#39;re sorry to hear about this and we truly appreciate you flagging it. 🙏 This isn&#39;t the experience we want for you. Our team is looking into it right away — could you DM us your registered details so we can resolve this quickly?" onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, we&#39;re sorry to hear about this and we truly appreciate you flagging it. 🙏 This isn&#39;t the experience we want for you. Our team is looking into it right away — could you DM us your registered details so we can resolve this quickly?</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Ask to move to DM</span>
+            <button class="copy" data-text="Hi {name}, apologies for the trouble. We&#39;d like to make this right. Please share your contact/order details via DM or at connect@recykal.com, and we&#39;ll personally follow up until it&#39;s sorted." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, apologies for the trouble. We&#39;d like to make this right. Please share your contact/order details via DM or at connect@recykal.com, and we&#39;ll personally follow up until it&#39;s sorted.</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Holding update</span>
+            <button class="copy" data-text="Hi {name}, just to keep you posted — your issue is with our team and being worked on. Thank you for your patience; we&#39;ll update you as soon as we have a resolution. 🙏" onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, just to keep you posted — your issue is with our team and being worked on. Thank you for your patience; we&#39;ll update you as soon as we have a resolution. 🙏</div>
+        </div>
+        
+      </section>
+      
+      <section class="cat">
+        <div class="cat-h">
+          <h2>Payment / settlement issue</h2>
+          <span class="pill pP2">P2</span>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Payment concern</span>
+            <button class="copy" data-text="Hi {name}, we completely understand how important this is, and we&#39;re sorry for the concern. Payments and settlements are something we take seriously. Please DM us your registered details so our finance team can check and resolve this on priority. 🙏" onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, we completely understand how important this is, and we&#39;re sorry for the concern. Payments and settlements are something we take seriously. Please DM us your registered details so our finance team can check and resolve this on priority. 🙏</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Escalated to finance</span>
+            <button class="copy" data-text="Hi {name}, thank you for your patience — we&#39;ve escalated this to our finance team for a priority check. We&#39;ll come back to you with a clear update shortly. If urgent, connect@recykal.com reaches us directly." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, thank you for your patience — we&#39;ve escalated this to our finance team for a priority check. We&#39;ll come back to you with a clear update shortly. If urgent, connect@recykal.com reaches us directly.</div>
+        </div>
+        
+      </section>
+      
+      <section class="cat">
+        <div class="cat-h">
+          <h2>Technical / platform issue</h2>
+          <span class="pill pP2">P2</span>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Technical issue</span>
+            <button class="copy" data-text="Hi {name}, sorry you&#39;re running into this! 🛠️ Our product team would like to take a closer look. Could you DM us a screenshot and the device/browser you&#39;re using? We&#39;ll get it fixed as fast as we can." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, sorry you&#39;re running into this! 🛠️ Our product team would like to take a closer look. Could you DM us a screenshot and the device/browser you&#39;re using? We&#39;ll get it fixed as fast as we can.</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Working on it</span>
+            <button class="copy" data-text="Hi {name}, thanks for reporting this — we&#39;ve logged it with our tech team and they&#39;re on it. We&#39;ll let you know the moment it&#39;s resolved. Really appreciate your patience. 🙏" onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, thanks for reporting this — we&#39;ve logged it with our tech team and they&#39;re on it. We&#39;ll let you know the moment it&#39;s resolved. Really appreciate your patience. 🙏</div>
+        </div>
+        
+      </section>
+      
+      <section class="cat">
+        <div class="cat-h">
+          <h2>Negative / crisis holding reply</h2>
+          <span class="pill pP1">P1</span>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Immediate holding reply</span>
+            <button class="copy" data-text="Hi {name}, we hear you and we take this seriously. 🙏 We don&#39;t want to brush this aside — our senior team is being looped in right now. Please DM us your details so we can address this directly and personally." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, we hear you and we take this seriously. 🙏 We don&#39;t want to brush this aside — our senior team is being looped in right now. Please DM us your details so we can address this directly and personally.</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Safety / serious allegation</span>
+            <button class="copy" data-text="Hi {name}, thank you for raising this — concerns like this are a priority for us. We&#39;ve escalated it internally for an urgent review. Please share any details privately via DM or connect@recykal.com so we can act on it properly." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, thank you for raising this — concerns like this are a priority for us. We&#39;ve escalated it internally for an urgent review. Please share any details privately via DM or connect@recykal.com so we can act on it properly.</div>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Correct misinformation (gentle)</span>
+            <button class="copy" data-text="Hi {name}, thanks for engaging on this. We&#39;d like to share some context that may help clarify things — we&#39;ve sent you a DM. Our aim is always transparency, and we&#39;re happy to answer any questions directly." onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">Hi {name}, thanks for engaging on this. We&#39;d like to share some context that may help clarify things — we&#39;ve sent you a DM. Our aim is always transparency, and we&#39;re happy to answer any questions directly.</div>
+        </div>
+        
+      </section>
+      
+      <section class="cat">
+        <div class="cat-h">
+          <h2>Off-topic / not us</h2>
+          <span class="pill pP4">P4</span>
+        </div>
+        
+        <div class="tpl">
+          <div class="tpl-h">
+            <span class="title">Not Recykal-related (internal note)</span>
+            <button class="copy" data-text="[Internal: likely off-topic / different &#39;Recykal&#39; reference — no public reply needed. Mark the case Closed-no-response if confirmed irrelevant.]" onclick="cp(this)">Copy</button>
+          </div>
+          <div class="tpl-text">[Internal: likely off-topic / different &#39;Recykal&#39; reference — no public reply needed. Mark the case Closed-no-response if confirmed irrelevant.]</div>
+        </div>
+        
+      </section>
+      
+    </main>
+  </div>
+
+  <script>
+    function cp(btn){
+      const t = btn.getAttribute('data-text');
+      navigator.clipboard.writeText(t).then(()=>{
+        const o = btn.textContent; btn.textContent='✓ Copied'; btn.classList.add('ok');
+        setTimeout(()=>{btn.textContent=o; btn.classList.remove('ok');}, 1400);
+      }).catch(()=>{ btn.textContent='Press Ctrl+C'; });
+    }
+  </script>
+<div style="position:fixed;bottom:14px;right:14px;z-index:9999;background:#2e2a22;color:#f7f1e6;font:600 12px Poppins,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only snapshot · live actions run in the app</div></body>
+</html>

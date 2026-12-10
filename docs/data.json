@@ -1,21 +1,32 @@
 {
-  "generated_at": "2026-12-10T05:40:39+00:00",
+  "generated_at": "2026-12-10T12:02:16+00:00",
   "followers": {
-    "instagram": 29675,
+    "instagram": 29685,
     "youtube": 138000,
     "facebook": 2686,
     "linkedin": 0
   },
-  "youtube": {
-    "title": "Recykal",
-    "url": "https://www.youtube.com/channel/UCFGamVylyr4Sq-gRyqUp0Mw",
-    "subs": 138000,
-    "video_count": 131,
-    "view_count": 3890050,
-    "shorts": 66,
-    "longs": 65,
-    "likes": 65863,
-    "comments": 344
+  "stats": {
+    "total": 25,
+    "by_source": {
+      "instagram": 21,
+      "youtube": 4
+    },
+    "by_sentiment": {
+      "neutral": 10,
+      "positive": 15
+    },
+    "by_priority": {
+      "P4": 25
+    }
+  },
+  "new_today": {
+    "total": 25,
+    "by_source": {
+      "instagram": 21,
+      "youtube": 4
+    },
+    "date": "2026-12-10"
   },
   "mentions": [
     {
@@ -49,7 +60,7 @@
       "source": "instagram",
       "actor_name": "recykaldotcom",
       "text": "The Full episode is now LIVE on YouTube! Don’t miss it!",
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "priority": "P4",
       "occurred_at": "2024-08-23T12:42:00+0000",
       "permalink": "https://www.instagram.com/reel/C_A0dT0Omhx/"
@@ -157,8 +168,8 @@
       "source": "instagram",
       "actor_name": "manasapamar",
       "text": "A Memorable Day 😃\nRecykal 7th Anniversary\n#recykal7thanniversary #teamrecykal#recykal",
-      "sentiment": null,
-      "priority": null,
+      "sentiment": "positive",
+      "priority": "P4",
       "occurred_at": "2022-11-29T13:20:46+0000",
       "permalink": "https://www.instagram.com/p/Cli9vtxKOfi/"
     },
@@ -175,7 +186,7 @@
       "source": "instagram",
       "actor_name": "zaidan_akbar",
       "text": "The place where fairy tales comes to life. \n\nThe time where you no longer know whether this is a dream or reality.\n\n#B20 #G20 #indonesia",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "priority": "P4",
       "occurred_at": "2022-11-15T05:36:35+0000",
       "permalink": "https://www.instagram.com/p/Ck-FfpzydcX/"
@@ -193,8 +204,8 @@
       "source": "instagram",
       "actor_name": "upplasticathon2022",
       "text": "Presenting one of our Top 20 Shortlisted Applicants for the UP Plasticathon 2022:\nRecykal\n\n#upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement\n\nGovernment of Uttar Pradesh UP CLIMATE CHANGE AUTHORITY MoEF&CC GIZ India SUP Free UP Environmental Management Centre Pvt Ltd Federal Ministry for the Environment, Nature Conservation, Nuclear Safety and Consumer Protection",
-      "sentiment": null,
-      "priority": null,
+      "sentiment": "positive",
+      "priority": "P4",
       "occurred_at": "2022-11-01T10:26:22+0000",
       "permalink": "https://www.instagram.com/p/Ckajh2vve4z/"
     },
@@ -220,7 +231,7 @@
       "source": "instagram",
       "actor_name": "upplasticathon2022",
       "text": "Congratulations to the Top 10 shortlisted applicants under Theme 2- Sustainable Plastic Management: Development of decentralized and sustainable plastic waste management and monitoring system.\nWe wish you all the very best for the upcoming Pitching Session on 17th October 2022!\n\n#upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement\n\nGovernment of Uttar Pradesh UP CLIMATE CHANGE AUTHORITY MoEF&CC GIZ India German Federal Ministry for the Environment, Nature Conservation and Nuclear Safety (BMU) SUP Free UP Environmental Management Centre Pvt Ltd",
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "priority": "P4",
       "occurred_at": "2022-10-13T11:49:34+0000",
       "permalink": "https://www.instagram.com/p/Cjpx8l4sGr1/"
@@ -229,8 +240,8 @@
       "source": "instagram",
       "actor_name": "mrsbottleand_brush",
       "text": "Newspaper doll..,.....\n.\n.\n.\n.\n.\n.\ncraft#bestoutofwaste #newspaperart #newspapercraft #recycle #reuse #recyclereducereuse #homedecore #decoration #instacrafts #instagood #indianartist #indiancraft #instapic #instagood #instaartwork #instacrafts #basket #pink #reduce #reducewaste #workfromhome #beauty #happiness #pearl #instagramers #instagram #artforsalebyartist",
-      "sentiment": null,
-      "priority": null,
+      "sentiment": "positive",
+      "priority": "P4",
       "occurred_at": "2022-09-21T06:54:11+0000",
       "permalink": "https://www.instagram.com/p/Ciwmp4YMRxC/"
     },
@@ -238,34 +249,10 @@
       "source": "instagram",
       "actor_name": "ncoldpressed",
       "text": "Our juices made some crazy noise at TEDx Hyderabad!🔥\n\nAssociating with TEDx is always an exhilarating, nerve-wracking, and rewarding experience! \n\nOur Team still doesn’t have enough words to describe the crowds and the feedback they received for the juices. IT WAS CRAZY! \n\ntedxhyd recykal_com Can’t wait to be in everyone’s hands once again!\n\n#tedx #tedxhyderabad #tedxhyd #tedtalks #love #ncoldpressedxtedx #ncoldpressedjuices #coldpressedjuices",
-      "sentiment": null,
-      "priority": null,
+      "sentiment": "positive",
+      "priority": "P4",
       "occurred_at": "2022-09-21T05:23:23+0000",
       "permalink": "https://www.instagram.com/reel/CiwbSAThAcr/"
     }
-  ],
-  "stats": {
-    "total": 25,
-    "by_source": {
-      "instagram": 21,
-      "youtube": 4
-    },
-    "by_sentiment": {
-      "neutral": 9,
-      "positive": 12,
-      "unrated": 4
-    },
-    "by_priority": {
-      "?": 4,
-      "P4": 21
-    }
-  },
-  "new_today": {
-    "total": 25,
-    "by_source": {
-      "instagram": 21,
-      "youtube": 4
-    },
-    "date": "2026-12-10"
-  }
+  ]
 }

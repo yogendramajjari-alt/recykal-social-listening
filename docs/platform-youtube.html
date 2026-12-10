@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recykal · YouTube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f4eee2; --bg-side:#efe7d7; --card:#fffdf8; --ink:#2b2620; --ink-soft:#6c6456;
+      --muted2:#a39a86; --line:#e7ddc9; --line-soft:#efe8d9; --accent:#d4571f; --accent-soft:#f7e9dc;
+      --btn:#2e2a22; --yt:#FF0000;
+      --shadow:0 1px 2px rgba(80,60,30,.04),0 10px 30px rgba(120,90,40,.06);
+    }
+    *{box-sizing:border-box} html,body{margin:0}
+    body{font-family:'Poppins',-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    .app{display:grid;grid-template-columns:258px 1fr;min-height:100vh}
+    .side{background:var(--bg-side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+    .brand img{height:30px}
+    .brand-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 9px;margin-top:-10px}
+    .navlabel{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);font-weight:600;padding:0 8px;margin-bottom:-6px}
+    .nav{display:flex;flex-direction:column;gap:2px}
+    .nav a{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;text-decoration:none;color:var(--ink-soft);font-size:13.5px;font-weight:500;border:1px solid transparent}
+    .nav a:hover{background:#f6efe1;color:var(--ink)}
+    .nav a.active{background:var(--accent-soft);color:var(--accent);border-color:#f0d9c6;font-weight:600}
+    .side .foot{margin-top:auto;font-size:11px;color:var(--muted2);padding:0 8px;line-height:1.7}
+
+    .main{padding:30px 38px 70px;max-width:1120px}
+    .hero{display:flex;align-items:center;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+    .hero .back{font-size:12.5px;color:var(--muted2);text-decoration:none}
+    .hero h1{font-size:30px;font-weight:700;margin:4px 0 2px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+    .hero h1 .ytmark{width:40px;height:28px;background:var(--yt);border-radius:7px;display:inline-flex;align-items:center;justify-content:center}
+    .hero h1 .ytmark svg{width:20px;height:20px;fill:#fff}
+    .hero .sub{color:var(--ink-soft);font-size:13px}
+
+    .subcircle{margin-left:auto;width:148px;height:148px;border-radius:50%;background:var(--yt);
+      color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      box-shadow:0 10px 30px rgba(255,0,0,.25);flex-shrink:0}
+    .subcircle .big{font-size:38px;font-weight:800;line-height:1;letter-spacing:-.02em}
+    .subcircle .lbl{font-size:11px;font-weight:600;opacity:.92;margin-top:6px;letter-spacing:.04em}
+    .subcircle .full{font-size:10px;opacity:.8;margin-top:2px}
+
+    .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:28px}
+    .tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+    .tile .lab{font-size:12px;color:var(--ink-soft);font-weight:500}
+    .tile .num{font-size:27px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+    .tile.vids{background:var(--btn)} .tile.vids .lab{color:#c9bfa8} .tile.vids .num{color:#fff}
+    .tile.shorts .num{color:var(--yt)}
+    .na{font-size:10px;color:var(--muted2);font-weight:500}
+
+    .sec{font-size:12.5px;font-weight:700;margin:0 0 14px;display:flex;gap:10px;align-items:center}
+    .seg{display:inline-flex;background:#efe7d7;border-radius:10px;padding:3px;gap:3px;margin-bottom:16px}
+    .seg a{font-size:12.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;padding:6px 14px;border-radius:8px}
+    .seg a.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+
+    table.v{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+    table.v th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+    table.v td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+    table.v tr:last-child td{border-bottom:0}
+    .vt{max-width:380px;color:#39332b;line-height:1.4;font-weight:500}
+    .badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px}
+    .b-short{background:var(--yt);color:#fff} .b-long{background:#eadfcb;color:var(--ink-soft)}
+    .r{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+    .when{color:var(--muted2);white-space:nowrap;font-size:12px}
+    a.open{color:var(--accent);text-decoration:none;font-weight:600;font-size:12px}
+    @media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.main{padding:20px 16px}.subcircle{margin:0}table.v{display:block;overflow-x:auto}}
+  </style>
+  <link rel="stylesheet" href="static/premium.css">
+</head>
+<body>
+
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><img src="static/recykal-logo-black.svg" alt="Recykal"></div>
+      <div class="brand-sub">Social Listening</div>
+      <div class="navlabel">Views</div>
+      <nav class="nav">
+        <a href="index.html">🔔 Mentions</a>
+        <a href="cases.html">🗂️ Cases</a>
+        <a href="leads.html">🤝 Leads</a>
+        <a href="responses.html">💬 Response bank</a>
+        <a href="content.html">📈 Content performance</a>
+      </nav>
+      <div class="navlabel">Platforms</div>
+      <nav class="nav">
+        <a href="platform-linkedin.html">LinkedIn</a>
+        <a href="platform-instagram.html">Instagram</a>
+        <a href="platform-facebook.html">Facebook</a>
+        <a href="platform-youtube.html" class="active">YouTube</a>
+      </nav>
+      <div class="foot">Live from YouTube Data API<br>Refreshes every 24h</div>
+    </aside>
+
+    <main class="main">
+      <div class="hero">
+        <div>
+          <a class="back" href="content.html">← Content performance</a>
+          <h1><span class="ytmark"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></span>Recykal on YouTube</h1>
+          <div class="sub">Channel performance — 131 videos · 3,890,050 total views</div>
+        </div>
+        <div class="subcircle">
+          <div class="big">138K</div>
+          <div class="lbl">SUBSCRIBERS</div>
+          <div class="full">138,000</div>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <div class="tile vids"><div class="lab">Total videos</div><div class="num">131</div></div>
+        <div class="tile shorts"><div class="lab">Shorts</div><div class="num">66</div></div>
+        <div class="tile"><div class="lab">Long videos</div><div class="num">65</div></div>
+        <div class="tile"><div class="lab">Total views</div><div class="num">3.9M</div></div>
+        <div class="tile"><div class="lab">Total likes</div><div class="num">65.9K</div></div>
+        <div class="tile"><div class="lab">Total comments</div><div class="num">344</div></div>
+        <div class="tile"><div class="lab">Shares <span class="na">· not in public API</span></div><div class="num" style="color:var(--muted2)">—</div></div>
+      </div>
+
+      <div class="sec">Videos — title, views, likes &amp; comments <span class="when">· 131 fetched, sorted by views</span></div>
+      <table class="v">
+        <thead><tr>
+          <th>Video</th><th>Type</th><th>Posted</th>
+          <th style="text-align:right">Views</th><th style="text-align:right">Likes</th>
+          <th style="text-align:right">Comments</th><th></th>
+        </tr></thead>
+        <tbody>
+          
+          <tr>
+            <td><div class="vt">Mera Desh, Meri Zimmedari | A Story That Will Change the Way You See Waste</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-03-30</td>
+            <td class="r">2,315,854</td>
+            <td class="r">42,130</td>
+            <td class="r">220</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=k2sYjeeD1nA" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal&#39;s digital Deposit Refund System at Char Dham</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-08-07</td>
+            <td class="r">228,984</td>
+            <td class="r">710</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=A3fJt1wt1LA" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing the Samudra Manthan Typeface! 🌊</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-06-05</td>
+            <td class="r">92,353</td>
+            <td class="r">2,006</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=eA1fh7_i1tY" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Treasure Hunt at Recykal | All work and no play makes life boring</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2022-02-17</td>
+            <td class="r">91,819</td>
+            <td class="r">1,012</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=6oQk201bTI4" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing our Samudra Manthan Typeface Letter D</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-09-12</td>
+            <td class="r">91,354</td>
+            <td class="r">3,257</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=e406eFFPk5c" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Sachin Tendulkar Joins Recykal as Strategic Investor</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2026-11-12</td>
+            <td class="r">82,989</td>
+            <td class="r">19</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=zRvd0M-hfOQ" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">India’s Packaging Waste Journey: From EPR Compliance to Circular Solutions</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-11-20</td>
+            <td class="r">64,717</td>
+            <td class="r">15</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=W8AhxODC9GI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The Untold Story of India’s Waste Pickers | MeraDeshMeriZimmedari</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-06-18</td>
+            <td class="r">59,552</td>
+            <td class="r">465</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=7igaHsmjzfM" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing our Samudra Manthan Typeface Letter C</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-09-11</td>
+            <td class="r">58,878</td>
+            <td class="r">1,819</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=7SOQmmSYuO0" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing our Samudra Manthan Typeface Letter J</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-07-23</td>
+            <td class="r">57,076</td>
+            <td class="r">18</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=j7K0qcS-taw" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What Went Into Making Mera Desh Meri Zimmedari? | BTS Reveal!</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-06-17</td>
+            <td class="r">56,311</td>
+            <td class="r">755</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=XoXb5gZzzX8" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing our Samudra Manthan Typeface Letter I</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-07-22</td>
+            <td class="r">55,330</td>
+            <td class="r">29</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=4I_o2yF1efk" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing our Samudra Manthan Typeface letter B</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-08-30</td>
+            <td class="r">48,082</td>
+            <td class="r">470</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=lgxApwIiRug" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing our Samudra Manthan Typeface letter H</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-06-02</td>
+            <td class="r">47,918</td>
+            <td class="r">57</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=GsoHClzrw-k" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Char Dham&#39;s Plastic Pollution Free Revolution!</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-06-17</td>
+            <td class="r">47,274</td>
+            <td class="r">1,586</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=oFDWwLcx44I" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Mera Desh, Meri Zimmedari | A Plight of a Little Girl</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-03-29</td>
+            <td class="r">46,090</td>
+            <td class="r">217</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=s0VQh5jnngk" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Plastic Waste Management and Sustainability: a Session | Waste Management Business Model | Recykal</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2021-08-31</td>
+            <td class="r">45,498</td>
+            <td class="r">65</td>
+            <td class="r">6</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=1Z3NebzsPBo" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing our Samudra Manthan Typeface letter A</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-08-14</td>
+            <td class="r">34,884</td>
+            <td class="r">357</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=pA81s6aZARw" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Something&#39;s been missing in EPR! 🔍</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-08-16</td>
+            <td class="r">28,674</td>
+            <td class="r">180</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=1pP5yGzyaAI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">A Trusted EPR Partner: Aditya Birla Fashion’s Journey with Recykal</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2026-01-19</td>
+            <td class="r">27,315</td>
+            <td class="r">3</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=VuzTpEqjNss" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal’s Diwali Special Sustainable Gift Box Unboxing!</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-10-31</td>
+            <td class="r">22,619</td>
+            <td class="r">259</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=2vQ80xrj9BQ" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal - Digital Technology for Waste Management &amp; Recycling</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2020-07-06</td>
+            <td class="r">20,612</td>
+            <td class="r">231</td>
+            <td class="r">6</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=B3JqCTWlzV8" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Char Dham Yatra: Success with dDRS!</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-10-28</td>
+            <td class="r">17,659</td>
+            <td class="r">4,534</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=vhrfmv4HMGo" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal&#39;s Digital DRS Project At Char Dham Yatra - English</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-05-23</td>
+            <td class="r">17,414</td>
+            <td class="r">5</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=mOPTFPAG070" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal&#39;s Digital DRS Project At Char Dham Yatra - Hindi</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-05-23</td>
+            <td class="r">17,414</td>
+            <td class="r">7</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=xmbjQNT5ra4" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">E-waste &amp; Plastic waste collection drive at Kompally, Hyderabad</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2019-09-11</td>
+            <td class="r">16,095</td>
+            <td class="r">222</td>
+            <td class="r">19</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=pebijnOHtLo" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap Bechne Ka Smart Tareeka! Sanjeev vs. Sanjay | Recykal.Market</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2026-09-08</td>
+            <td class="r">12,713</td>
+            <td class="r">2</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=VmPulLoFcMA" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Mumbai Sea Beach Garbage</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-08-06</td>
+            <td class="r">10,287</td>
+            <td class="r">816</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=k0z77FpMdyo" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">We are Hiring!</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-05-08</td>
+            <td class="r">10,112</td>
+            <td class="r">64</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=3jnotouPWUQ" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing our Samudra Manthan Typeface Letter G</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-02-15</td>
+            <td class="r">8,955</td>
+            <td class="r">299</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=_dF-GUwX8E8" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Celebrating a year of Impact, Innovation &amp; Inspiration</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-12-31</td>
+            <td class="r">8,698</td>
+            <td class="r">32</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=1HdInPm_kHY" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing our Samudra Manthan Typeface Letter F</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-02-14</td>
+            <td class="r">8,486</td>
+            <td class="r">385</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=bsXmgzNnfzs" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Heart of Himalayas: Turning Plastic Waste into Sustainable Fashion</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-01-09</td>
+            <td class="r">8,434</td>
+            <td class="r">67</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=3BkG5GmZ4Ik" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Can India Achieve What Coca-Cola Did in the USA? 100% rPET Bottles!</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-12-11</td>
+            <td class="r">8,126</td>
+            <td class="r">443</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=ScvQnDpM644" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal at @indiatoday Environment Conclave 2025 | #ewaste #ewastemanagement</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-02-04</td>
+            <td class="r">7,102</td>
+            <td class="r">38</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=aaT9UvkPnQg" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">@SwiggyIndia &#39;s Genuis Move drove Instant Sales</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-02-07</td>
+            <td class="r">6,878</td>
+            <td class="r">292</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=GZTRHsHTLSc" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Tackling Plastic Pollution in the #Himalayas | Recykal at Kedarnath | digital Deposit Refund System</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-01-04</td>
+            <td class="r">5,636</td>
+            <td class="r">64</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=Xj-Rtvr6CzA" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Tackling plastic Pollution in the #Himalayas | Recykal at Kedarnath | digital Deposit Refund System</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-06-18</td>
+            <td class="r">4,842</td>
+            <td class="r">793</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=Z6ukpyZY7BM" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Swachh Kedarnath</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-07-01</td>
+            <td class="r">4,824</td>
+            <td class="r">215</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=UzvEYcJhNHo" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal Office Inauguration</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2022-05-30</td>
+            <td class="r">4,532</td>
+            <td class="r">100</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=2Po7n1aizB4" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal sustainability cloud technology to enable recycling</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2018-10-30</td>
+            <td class="r">4,198</td>
+            <td class="r">69</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=BMJHWQC4UsU" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">digital Deposit Refund System</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-05-16</td>
+            <td class="r">3,969</td>
+            <td class="r">471</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=Qml6CVnW1fo" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Start sliding to work, join Recykal!😉 Check out openings here: https://recykal.com/life-at-recykal/</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2022-08-03</td>
+            <td class="r">3,491</td>
+            <td class="r">55</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=DfGVbfNl9sE" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Char Dham Yatra 2024 Starts May 10th!</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-04-16</td>
+            <td class="r">3,487</td>
+            <td class="r">68</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=oXnFIpBIxaY" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Aaj Ka Plastic Scrap Buyer Kya Dekhta Hai?</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-11-21</td>
+            <td class="r">3,457</td>
+            <td class="r">28</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=OmDpObX4d3w" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal I Digital Waste Management I Kolkata</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2020-10-05</td>
+            <td class="r">3,240</td>
+            <td class="r">69</td>
+            <td class="r">8</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=2CswlUImjwQ" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing our Samudra Manthan Typeface Letter E</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-12-09</td>
+            <td class="r">3,228</td>
+            <td class="r">15</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=xNoIS3hf4WA" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Experiencing Refuel with Recykal - Redeem Fuel for Scrap</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-06-27</td>
+            <td class="r">3,225</td>
+            <td class="r">47</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=K7Jm4d4k9OI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal&#39;s Sustainable Circularity Solutions - Transforming Waste into Resources!</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2023-03-17</td>
+            <td class="r">3,200</td>
+            <td class="r">32</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=xmqj0Wj9wKw" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Introducing Recykal&#39;s Core Values - The foundation of our workspace</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2023-01-31</td>
+            <td class="r">3,137</td>
+            <td class="r">59</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=DNll6rcj4YI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Experiencing Refuel with Recykal - Redeem Fuel for Scrap</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-06-27</td>
+            <td class="r">2,819</td>
+            <td class="r">65</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=TQXytKlMCD4" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">How AEC Plast Streamlined Sourcing with Recykal Marketplace</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-09-30</td>
+            <td class="r">2,522</td>
+            <td class="r">35</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=apHofltGDPI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Experiencing Refuel with Recykal - Redeem Fuel for Scrap</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-06-27</td>
+            <td class="r">2,514</td>
+            <td class="r">105</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=PXVVID6ozHE" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Is it time to reimagine how we handle waste?</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-09-04</td>
+            <td class="r">2,179</td>
+            <td class="r">26</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=pH9e3PDDxdE" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Happy Ganesh Chaturthi! 🙏🏼</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-08-27</td>
+            <td class="r">2,110</td>
+            <td class="r">27</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=TI6ukDrhto8" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What Makes Plastics Different from other recyclables ?</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-10-29</td>
+            <td class="r">2,091</td>
+            <td class="r">14</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=pcL6lCGS6xw" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal raises funding of $22 Million</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2022-01-11</td>
+            <td class="r">1,988</td>
+            <td class="r">28</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=MsF5Ksgk7zM" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The Journey of Unmanaged Plastic</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-10-27</td>
+            <td class="r">1,894</td>
+            <td class="r">17</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=kdEdQvEudug" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">President Droupadi Murmu honors India&#39;s 1st Digital Deposit Refund System with Digital India Award</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-01-09</td>
+            <td class="r">1,730</td>
+            <td class="r">21</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=lofEf3i32E4" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The Hidden Struggles of Plastic Scrap Sellers</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-11-05</td>
+            <td class="r">1,684</td>
+            <td class="r">11</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=gCufC7ElbuM" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The Hidden Struggles of Plastic Scrap Sellers</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-11-03</td>
+            <td class="r">1,635</td>
+            <td class="r">10</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=ocYm-t7UdYA" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">From Household Items to Landfills: India’s Metal Story</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-09-15</td>
+            <td class="r">1,333</td>
+            <td class="r">20</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=EJpaiGbKI-0" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What&#39;s the source of plastic scrap in India?</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-11-01</td>
+            <td class="r">1,304</td>
+            <td class="r">20</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=QfnKgtfnMfo" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Reach your Plastic Neutrality Goals with Recykal | Plastic Neutrality Solutions</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-03-31</td>
+            <td class="r">1,167</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=88vTecw4CFc" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Plastic Pollution in Kedarnath | Digital Deposit Refund System | Sustainability</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2022-09-27</td>
+            <td class="r">1,084</td>
+            <td class="r">28</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=cUSUkxV1rCg" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Delving into India&#39;s Recycling: Gain insights from Shekhar Gupta!</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-01-18</td>
+            <td class="r">992</td>
+            <td class="r">11</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=Ui6TDwO9cYk" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Project Prithvi - An Initiative by UNDP India &amp; HCCB | Why Waste Management is Important | Recykal</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2020-11-30</td>
+            <td class="r">971</td>
+            <td class="r">29</td>
+            <td class="r">4</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=OWMW9U8xRa4" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Circular Economy &amp; Recykal | Sustainability Solutions for Brands</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2022-07-20</td>
+            <td class="r">887</td>
+            <td class="r">6</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=m7KbmVek1fU" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">The Rising Problem of Plastic Waste - A few steps to mitigate this issue</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-03-22</td>
+            <td class="r">879</td>
+            <td class="r">6</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=k-wK2zWWb_A" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">How does Recykal simplify EPR for you?</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2023-07-31</td>
+            <td class="r">868</td>
+            <td class="r">7</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=TwtTzxWRN5M" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">IKEA CEO Jesper Brodin: Davos 2024 Talk on Green Initiatives.</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-01-18</td>
+            <td class="r">866</td>
+            <td class="r">23</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=4OmRXGWcOhI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Unsung Heroes of Waste Management: Combating Plastic Pollution and Ocean-Bound Plastic</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-09-19</td>
+            <td class="r">859</td>
+            <td class="r">30</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=-cu8OgU9BDA" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Sustainable Procurement &amp; Disposal in Metal Recycling #recykal #metalscrap #marketplace #rvsf</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-10-07</td>
+            <td class="r">846</td>
+            <td class="r">15</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=xowK8kG0bx8" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Here&#39;s How a 10 Rupee Note Drive a Massive Change! MUST WATCH</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2023-09-13</td>
+            <td class="r">796</td>
+            <td class="r">23</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=NB-kAJLXZX0" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Samudra Manthan: Typeface for Change</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-06-17</td>
+            <td class="r">760</td>
+            <td class="r">16</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=NGh6LS5IUiw" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Smart Skan&#39;s AI model traces waste back to it&#39;s generator - Find out how!</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2022-12-02</td>
+            <td class="r">718</td>
+            <td class="r">7</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=AL25gDkLx80" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal&#39;s digital Deposit Refund System</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-05-15</td>
+            <td class="r">716</td>
+            <td class="r">22</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=61vp4ksCD8c" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What happens when one of India’s most trusted brands decides to go Plastic-Neutral? Check Out Now!</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2023-07-28</td>
+            <td class="r">668</td>
+            <td class="r">14</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=JM-k00qTT8M" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Bridging the gap in the waste management ecosystem, know more here: www.recykal.com #cleantech</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2022-10-03</td>
+            <td class="r">626</td>
+            <td class="r">8</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=ngByEtx8YY8" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Plastic Pollution and Microplastics The Hidden Risk We Ignore</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2026-01-08</td>
+            <td class="r">621</td>
+            <td class="r">30</td>
+            <td class="r">5</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=BeYoBtrNses" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal - &#39;Best Environmental Entrepreneur&#39; Award at HMTV Business Excellence Awards 2019</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2019-03-14</td>
+            <td class="r">616</td>
+            <td class="r">20</td>
+            <td class="r">3</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=WOGUPwssQfc" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Happy International Women&#39;s Day | Recykal</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2022-03-08</td>
+            <td class="r">607</td>
+            <td class="r">23</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=Ag_zpJDEQyA" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">EPR Targets | Brands in India | Recycling | Sustainable solutions</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2022-09-26</td>
+            <td class="r">560</td>
+            <td class="r">14</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=IlIjOzqg9oc" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal will be at GCPRS - Global Conclave on Plastics Recycling and Sustainability.</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-07-02</td>
+            <td class="r">499</td>
+            <td class="r">11</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=yEiqFD8HykU" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">2023 - A Year of Recognitions</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-03-17</td>
+            <td class="r">486</td>
+            <td class="r">7</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=RBX9SEjLt5M" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Refuel with Recykal - At Select Indian Oil Petrol Bunks</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-07-06</td>
+            <td class="r">478</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=l7HhAGeIgvI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Apna Business, Apne Tarike Se</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-12-02</td>
+            <td class="r">458</td>
+            <td class="r">1</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=CN_MtqztZWg" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">How to organise the waste sector?</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-10-15</td>
+            <td class="r">445</td>
+            <td class="r">6</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=l4TTTN9HbZU" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Deposit Refund System success in #Kedarnath, read more here: https://bit.ly/3p0DfxI</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2022-08-08</td>
+            <td class="r">438</td>
+            <td class="r">15</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=vZ0w3h-zsxE" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal Premier League 2023</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2023-11-17</td>
+            <td class="r">403</td>
+            <td class="r">6</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=wWS-gyCdbu8" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Startup Ecosystem India | Happening Hyderabad | Celebrating Entrepreneurship | Innovate with T-Hub</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2022-07-02</td>
+            <td class="r">398</td>
+            <td class="r">7</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=jVXe2hpKTqE" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">E-Waste EPR Masterclass | Take-Back Obligations &amp; the Shift to Traceable Compliance</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2026-02-09</td>
+            <td class="r">377</td>
+            <td class="r">17</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=XAx-Dz_J5fM" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Refuel with Recykal - At Select Indian Oil Petrol Bunks</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-06-23</td>
+            <td class="r">372</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=yNvn8URddp4" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Scrap Industry Ki dukhti nass kya hai?</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2025-11-25</td>
+            <td class="r">355</td>
+            <td class="r">4</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=lsoMG2g0TJ8" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">NITI Ayog CEO, Amitabh Kant I Recykal</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2019-11-02</td>
+            <td class="r">333</td>
+            <td class="r">3</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=UFq-aWfHrK0" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Standing by our Partners</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2026-02-16</td>
+            <td class="r">312</td>
+            <td class="r">4</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=PjdauasOH0Y" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal&#39;s Information, Education and Communication (IEC) Activities</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-04-17</td>
+            <td class="r">302</td>
+            <td class="r">5</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=tBIHGbTWh6k" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Turning Waste to Gold | Recykal X Google | AI for Sustainability Credits:- @Google</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-11-03</td>
+            <td class="r">299</td>
+            <td class="r">9</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=ItKQyF71rL4" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal - Earth Day 2019 - Protect our Species</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2019-04-22</td>
+            <td class="r">293</td>
+            <td class="r">8</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=e3I20FvaZNo" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal 2022 Recap | Thank You for an Awesome 2022 | 2023, HERE WE COME!</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2023-01-01</td>
+            <td class="r">286</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=C2pVkOtZpKQ" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">How does Smart Centre digitises Material Recovery Facilities?</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2022-12-08</td>
+            <td class="r">285</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=zA5dF9wWOpo" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">International Tiger Day</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-07-31</td>
+            <td class="r">282</td>
+            <td class="r">4</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=3j7K0YsjiU0" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal recognized as the Technology Pioneer in Waste Management by the World Economic Forum</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2022-05-16</td>
+            <td class="r">272</td>
+            <td class="r">9</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=wZGFLQVRMfI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Refuel with Recykal @ COCO Indian Oil Petrol bunk, Opp Lemon Tree Hotel</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-06-17</td>
+            <td class="r">248</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=E5Nb3k2Plfg" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal in Davos 2024: Insights from the 54th Annual Meeting of the World Economic Forum | Day 5</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-01-19</td>
+            <td class="r">247</td>
+            <td class="r">6</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=DWgu65MvWRY" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal&#39;s 4-Level Authentication to Minimize EPR Compliance Risks &amp; Safeguard Your Brand&#39;s Integrity</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-11-16</td>
+            <td class="r">243</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=0hUXh7K3jx8" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal Champions | Earth Day 2020</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2020-04-22</td>
+            <td class="r">219</td>
+            <td class="r">8</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=WAwp6XuEKJg" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Nurturing Young Innovators at Brigade Public School</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-07-22</td>
+            <td class="r">210</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=ZzS0_T72e3g" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Refuel with Recykal - At Select Indian Oil Petrol Bunks</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-06-23</td>
+            <td class="r">204</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=XqoVtmBQg50" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">NITI Ayog CEO, Amitabh Kant I Recykal</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2019-11-02</td>
+            <td class="r">193</td>
+            <td class="r">2</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=EJgPwmAIA9s" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">@Recykal&#39;s 4-Level EPR Authentication System for a hassle free EPR Compliance Process</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-11-21</td>
+            <td class="r">192</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=HqUIfVuLxKI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Refuel with Recykal - At Select Indian Oil Petrol Bunks</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-07-06</td>
+            <td class="r">174</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=LhQ85479JaM" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Davos 2024: Recykal at 54th Annual Meeting of World Economic Forum | #Day4</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-01-24</td>
+            <td class="r">139</td>
+            <td class="r">2</td>
+            <td class="r">1</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=rcV04P3KkNY" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">&#39;R&#39; core principles to unlock a sustainable tomorrow!</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-11-28</td>
+            <td class="r">137</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=pGWw2Og8h2U" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">What is Sustainable Circularity? | Recykal</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-03-20</td>
+            <td class="r">135</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=ucHINUT4lJU" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Refuel with Recykal - At Select Indian Oil Petrol Bunks</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-06-23</td>
+            <td class="r">128</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=7MlHEeTl-Ac" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Refuel with Recykal - At Select Indian Oil Petrol Bunks</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-06-20</td>
+            <td class="r">124</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=yT7vd9pBtws" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Categories of Metal Scraps</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-09-25</td>
+            <td class="r">115</td>
+            <td class="r">6</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=-Da2nAQ8rHY" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Shipment ki jankari na paane se loss ho raha hai? Recykal.Market pe pao scrap ki har pal ki jankari!</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2026-09-18</td>
+            <td class="r">107</td>
+            <td class="r">4</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=cElQ0onzQsI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Challenges Faced in the Metal Recycling Industry</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2025-09-22</td>
+            <td class="r">106</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=XZuvwlfITg4" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Fortune Change The World</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-09-28</td>
+            <td class="r">87</td>
+            <td class="r">2</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=YiUI7jc_10I" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">IndianOil Bleed Blue Offer - Ab Har 6 Pe Hoga Mauka</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-09-01</td>
+            <td class="r">83</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=GcdRUwV72_Y" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Davos 2024: 54th Annual Meeting of World Economic Forum | Recykal at Davos</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-01-15</td>
+            <td class="r">79</td>
+            <td class="r">2</td>
+            <td class="r">2</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=xU2jxDzuBWs" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Navigating the Path to Sustainable Success: Ani Dasgupta&#39;s Wisdom for Startups in India</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2024-01-19</td>
+            <td class="r">76</td>
+            <td class="r">2</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=f_LXme_nNNQ" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Refuel with Recykal - At Select Indian Oil Petrol Bunks</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-07-06</td>
+            <td class="r">75</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=yoWGNLpiAH4" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal Turns 11 | Celebrating 11 Years of Progress, People &amp; Purpose</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2026-12-01</td>
+            <td class="r">73</td>
+            <td class="r">3</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=Tr43Txh4JHs" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">IndianOil Bleed Blue Offer - Ab Har 6 Pe Hoga Mauka(Hindi)</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-08-31</td>
+            <td class="r">69</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=Mb-9kAcKF_k" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Davos 2024: Recykal at 54th Annual Meeting of World Economic Forum | #Day1</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2024-01-18</td>
+            <td class="r">67</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=MPR61ajNDfI" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">IndianOil Bleed Blue Offer - Ab Har 6 Pe Hoga Mauka(Telugu)</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-08-31</td>
+            <td class="r">58</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=1lxXqtX6Oeg" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">IndianOil Bleed Blue Offer - Ab Har 6 Pe Hoga Mauka</div></td>
+            <td><span class="badge b-short">Short</span></td>
+            <td class="when">2023-08-31</td>
+            <td class="r">43</td>
+            <td class="r">1</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=Md61nOuzkKQ" target="_blank">Open ↗</a></td>
+          </tr>
+          
+          <tr>
+            <td><div class="vt">Recykal Live Stream</div></td>
+            <td><span class="badge b-long">Video</span></td>
+            <td class="when">2020-08-29</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td class="r">0</td>
+            <td><a class="open" href="https://www.youtube.com/watch?v=AXDHYux29oE" target="_blank">Open ↗</a></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </main>
+  </div>
+  <script>setTimeout(function(){ void 0; }, 300000);</script>
+<div style="position:fixed;bottom:14px;right:14px;z-index:9999;background:#2e2a22;color:#f7f1e6;font:600 12px Poppins,sans-serif;padding:8px 14px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only snapshot · live actions run in the app</div></body>
+</html>
