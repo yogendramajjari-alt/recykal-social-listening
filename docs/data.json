@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T12:06:00+00:00",
+  "generated_at": "2026-12-10T12:29:14+00:00",
   "followers": {
     "instagram": 29686,
     "youtube": 138000,
@@ -7,254 +7,71 @@
     "linkedin": 0
   },
   "stats": {
-    "total": 25,
+    "total": 5,
     "by_source": {
-      "instagram": 21,
-      "youtube": 4
+      "youtube": 5
     },
     "by_sentiment": {
-      "neutral": 6,
-      "positive": 10,
-      "unrated": 9
+      "neutral": 1,
+      "positive": 4
     },
     "by_priority": {
-      "?": 9,
-      "P4": 16
+      "P3": 1,
+      "P4": 4
     }
   },
   "new_today": {
-    "total": 25,
+    "total": 5,
     "by_source": {
-      "instagram": 21,
-      "youtube": 4
+      "youtube": 5
     },
     "date": "2026-12-10"
   },
   "mentions": [
     {
       "source": "youtube",
-      "actor_name": "@AZLNify",
-      "text": "This type of information can only come from someone who has worked at root level , kudos to recykal team &amp; the guest❤",
+      "actor_name": "iDream Media",
+      "text": "Sachin Tendulkar’s New Innings Against Plastic Pollution! 🏏♻️ #SachinTendulkar #Recykal #CleanIndia\n\nSachin Tendulkar's New Innings Against Plastic Pollution! ♻️ #SachinTendulkar #Recykal #CleanIndia #SachinTendulkar ...",
       "sentiment": "positive",
       "priority": "P4",
-      "occurred_at": "2025-11-25T13:13:19Z",
-      "permalink": "https://www.youtube.com/watch?v=lsoMG2g0TJ8&lc=UgwfzxCHJ9CTZcnDPJV4AaABAg"
+      "occurred_at": "2026-11-19T07:47:10Z",
+      "permalink": "https://www.youtube.com/watch?v=KOGqEDB2xLA"
     },
     {
       "source": "youtube",
-      "actor_name": "@alquainmurzello",
-      "text": "This is soo good!!🔥👏🏻💗 Child actor Treesha Thosar as always has nailed it in her performance!💯 Such a moving and beautiful performance by her🥹❤️... From her debut in Superhit Marathi film &quot;Naal 2&quot; to here, she&#39;s growing both in age &amp; acting too🙌🏻🥰 Well made ad film with a hard hitting message by Team Recykal👍🏻👍🏻",
+      "actor_name": "The Business Decode ",
+      "text": "Sachin Tendulkar&#39;s big investment on sustainable business #recykal #sachintendulkar#wastemanagement\n\nWhat if waste could become wealth? ♻️ Sachin Tendulkar backs Recykal , showing how technology and sustainability can ...",
       "sentiment": "positive",
       "priority": "P4",
-      "occurred_at": "2025-04-24T16:48:34Z",
-      "permalink": "https://www.youtube.com/watch?v=k2sYjeeD1nA&lc=UgwfqHlsOa2W93U47lJ4AaABAg"
+      "occurred_at": "2026-11-15T11:30:24Z",
+      "permalink": "https://www.youtube.com/watch?v=QNgkFflSb_M"
     },
     {
       "source": "youtube",
-      "actor_name": "@mirzeya5",
-      "text": "The plight of India&#39;s waste pickers is truly heart wrenching. Thank you Recykal for putting up this video so people like me can see the error in our ways. Truly heart touching story",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2025-03-30T13:57:34Z",
-      "permalink": "https://www.youtube.com/watch?v=k2sYjeeD1nA&lc=UgzSPcYIyi5j8R091U54AaABAg"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "recykaldotcom",
-      "text": "The Full episode is now LIVE on YouTube! Don’t miss it!",
+      "actor_name": "YK Tv Network",
+      "text": "SachinTendulkar Investment | హైదరాబాద్ Recycle సంస్థలో సచిన్ పెట్టుబడి | Strategic Investment | YKTV\n\nYK TV Network brings you fast, factual, and unbiased journalism from Andhra Pradesh, Telangana, and across India. We report ...",
       "sentiment": "neutral",
-      "priority": "P4",
-      "occurred_at": "2024-08-23T12:42:00+0000",
-      "permalink": "https://www.instagram.com/reel/C_A0dT0Omhx/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "recykaldotcom",
-      "text": "The Full episode is now LIVE on YouTube! Don’t miss it!",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2024-08-23T12:40:15+0000",
-      "permalink": "https://www.instagram.com/reel/C_A0QaAOR9X/"
+      "priority": "P3",
+      "occurred_at": "2026-11-14T06:15:01Z",
+      "permalink": "https://www.youtube.com/watch?v=0Fyu8zvroMs"
     },
     {
       "source": "youtube",
-      "actor_name": "@MooretownRezMan",
-      "text": "Recykal😂😂😂 its spelled recycle ♻️",
-      "sentiment": "neutral",
-      "priority": "P4",
-      "occurred_at": "2023-06-27T19:36:48Z",
-      "permalink": "https://www.youtube.com/watch?v=K7Jm4d4k9OI&lc=Ugxx9UFTHpSHnopndRV4AaABAg"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "headstart_telangana",
-      "text": "Thank you Hyderabad for our latest Startup Saturday: Wishlist, Shopping Carts, & Deconstructing E-Commerce \n\nIt was a pleasure having Mr. Abhay, Mr. Vivek, and Mr. Panneerselvan as the speakers! We had an insightful and candid conversation about e-commerce & beyond!\n\nIt was great listening to the lightning pitches by Ziplip, GotoSpares, Clubin, Homvi Energy, Proxzar AI, Trilot Energy & Segri Tech. Way to go! \n\nAnd for those of you who missed it, catch us at our next Startup Saturday, and together let’s untangle the mystery of startups! Watch out this space for updates on our upcoming events. \n\n#thankyou #startup #iecoomerce #entrepreneur #entrepreneurship #community #ecosystem #talk #panel #discussion #online #deeptech #money #iiith #headstart #hyderabad",
-      "sentiment": "neutral",
-      "priority": "P4",
-      "occurred_at": "2023-02-14T16:41:45+0000",
-      "permalink": "https://www.instagram.com/p/Copl9Jtv-r0/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "sampurnam_2019",
-      "text": "Know how we recycle the old religious material collected from the Collection Drives !!\n.\nFor More Details \nContact : 8850328225\nEmail : sampurnam2019@gmail.com\n.\nFollow us on :\nWebsite : www.sampurnam.org\nInstagram : sampurnam_2019\nFacebook : Sampurnam2019\n. \n#sampurnam #recycling #donation #bhakti #india #temple #devotion #god #krishna #lakshmi #maadurga #ganesha #mahadev #spirituality #scripture #bhaktiyoga #recycling #recycle #upcycling #zerowaste #conversation #idols  #donation #charity #collection #drive #awareness #collection #drive",
-      "sentiment": "neutral",
-      "priority": "P4",
-      "occurred_at": "2023-02-10T05:34:41+0000",
-      "permalink": "https://www.instagram.com/reel/CoeGBPVPk_F/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "headstart_telangana",
-      "text": "#StartupSaturday - February Edition \n\nSpeaker announcement post! 📣 \n\nWe're excited to announce that Mr. Abhay Deshpande, India's e-commerce pioneer is our first speaker for the upcoming panel discussion! 🤩🤩 \n\nHe's a serial entrepreneur and the founder of Recykal, MartJack, and Malamall (arguably India's first e-commerce venture!) \n\nAbhay has 20+ years of hands-on and strategic experience in internet e-commerce and SaaS businesses. He holds the unique distinction of building the largest digital commerce platform in the country without any VC/PE investment and raising $7mn in funding from 75+ global angel investors. 🔥🔥\n\nJoin the panel discussion \"E-Commerce, What’s next: Wishlist, Shopping Carts, & Deconstructing E-Commerce\" on February 11th at CIE - IIIT Hyderabad. Register NOW!!🙇‍♀️\n\nRegister here to attend: https://lnkd.in/gRV-T96M\n\n#experience #digital #india #entrepreneur #investment #building #funding #commerce #ecommerce #community #headstart #network #startup #marketing #panel #discussion #talks #ecosystem #enabler #success #hyderabad #startupindia",
+      "actor_name": "All Star Sports 07",
+      "text": "Sachin Tendulkar&#39;s BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07\n\nSachin Tendulkar's BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07 Sachin tendulkar (The God ...",
       "sentiment": "positive",
       "priority": "P4",
-      "occurred_at": "2023-01-29T13:55:18+0000",
-      "permalink": "https://www.instagram.com/p/CoAGL_uD9vS/"
+      "occurred_at": "2026-11-13T12:57:16Z",
+      "permalink": "https://www.youtube.com/watch?v=OAo8NY1ydgc"
     },
     {
-      "source": "instagram",
-      "actor_name": "tharinigowda",
-      "text": "recykaldotcom ‘s Digital Deposit Refund System has made a difference to the holy trails of “Kedarnath Dham” by collecting 1.63 lakh plastic bottle waste during the peak season. \nBesides this, Recykal’s tech-enabled solutions for the waste management and recycling industry in India connects and bridges the gap between stakeholders, building a digitized waste management ecosystem. To know more about their innovative solutions, follow recykaldotcom \n\n#recykal #recykaldotcom #nationalaward #digitalindia #startup #kedarnathplasticmanagment #digitalindiaawards2022 #uttarakhand #kedarnath #mannkibaat #digitalindiaawards #primeminister #narendramodi #plastic #plasticfree #plasticwaste #travel #government #indiantourism #tourism #chardham #chardhamyatra #bangalore #travel #wanderlust #earth #responsibletravel #sustainability #wef #sustainabiltygoals2030",
+      "source": "youtube",
+      "actor_name": "hmtv Telugu News",
+      "text": "రీసైకల్ సంస్థతో క్రికెట్ దిగ్గజం సచిన్ భాగస్వామ్యం! | Sachin Tendulkar Partners with Recykal\n\nరీసైకల్ సంస్థతో క్రికెట్ దిగ్గజం సచిన్ భాగస్వామ్యం! | Cricket Legend Sachin ...",
       "sentiment": "positive",
       "priority": "P4",
-      "occurred_at": "2023-01-23T12:46:26+0000",
-      "permalink": "https://www.instagram.com/reel/CnwhUnoKfdV/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "circulardesign_india",
-      "text": "Large electronics manufacturers such as Apple are known to hold repair hostage- they plan obsolescence of their products, which customers are forced to replace. It is to much pressure from the Right to Repair movement that Apple has finally given in to providing some repair while still retaining as much control as possible. \n\nThe Ministry of Consumer Affairs (MCA), Govt of India, has set up a committee to come up with a Right to Repair framework. The important sectors for the initial focus of the framework are farming equipment, mobile phones & tablets, consumer durables, automobiles & automobile equipment.\n\nUnder this framework, it would be mandatory for manufacturers to share their product details with customers so that they can either repair them by self or by third parties, rather than only depending on original manufacturers. Check out the site at www.righttorepairindia.in\n\nNow this makes it an interesting challenge for designers and engineers- how might we design for easy repair and maintenance? \n\nVideo credits: Tima Miroshnichenko/ Pexels\n\n----------\n\n#circulardesign #circulardesignindia #makeinindia #righttorepair #repair #electronics #apple #indiangovernment #sustainability #ewaste #circulareconomy #innovation #designstrategy #repair",
-      "sentiment": "neutral",
-      "priority": "P4",
-      "occurred_at": "2023-01-23T12:09:34+0000",
-      "permalink": "https://www.instagram.com/reel/Cnwc0HhBsAS/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "kairo.academy",
-      "text": "On the occassion of Makar Sankranthi & Pongal, I’d like to share some exciting news with you all!\n\nI've recently joined recykaldotcom (Asia's largest Circular Economy Marketplace, backed up by #morganstanley, Circulate Capital & Triton Investment Advisors) as a Sr. #Growth Manager - #Marketing.\n\nI cannot wait to embark on this new journey!\n\n#growthmarketing #circulareconomy #marketing #growth #update #love\n#instagood #photooftheday #fashion #trending #explorepage #viral #tbt #like4like #follow #instadaily #repost #trendingnow #instalike #likeforlike",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2023-01-15T12:23:35+0000",
-      "permalink": "https://www.instagram.com/p/Cnb4j9IPP01/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "gowrishree",
-      "text": "This brilliant campaign has cleared 1.63 Lakh of plastic waste at one of the toughest treks in India! \n\nAnd for this they have won the Digital India Award as well😍\n\nCheckout the reel for more details. \n\nShare it across so that this good work reach as many as possible👏\n\n#recykal #recykaldotcom #uttarakhand #kedarnath #mannkibaat #digitalindiaawards #primeminister #narendramodi #plastic #plasticfree #plasticwaste #travel #government #indiantourism #tourism #chardham #chardhamyatra #bangalore #travel #wanderlust #earth #responsibletravel #trekking #kedarnathtrek #mahadev #uttarkhand #mountains #plasticfreeliving",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2023-01-09T10:53:23+0000",
-      "permalink": "https://www.instagram.com/reel/CnMQr9tscOG/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "aabhishek.deshpande",
-      "text": "",
-      "sentiment": "neutral",
-      "priority": "P4",
-      "occurred_at": "2022-12-31T17:35:34+0000",
-      "permalink": "https://www.instagram.com/reel/Cm10STvoIOL/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "manasapamar",
-      "text": "👯👯\nRecykal 7th Anniversary\n#recykal7thanniversary #recykal #teamrecykal",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2022-11-29T13:29:44+0000",
-      "permalink": "https://www.instagram.com/p/Cli-xWyKTtE/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "manasapamar",
-      "text": "A Memorable Day 😃\nRecykal 7th Anniversary\n#recykal7thanniversary #teamrecykal#recykal",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2022-11-29T13:20:46+0000",
-      "permalink": "https://www.instagram.com/p/Cli9vtxKOfi/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "manasapamar",
-      "text": "Love you Zindagiii ......🥰💃\n#recykal #teamrecykal #recykal7thanniversary#beautifulladies#instareels #instapost",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2022-11-27T03:42:40+0000",
-      "permalink": "https://www.instagram.com/reel/Clcxm11pTRd/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "zaidan_akbar",
-      "text": "The place where fairy tales comes to life. \n\nThe time where you no longer know whether this is a dream or reality.\n\n#B20 #G20 #indonesia",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2022-11-15T05:36:35+0000",
-      "permalink": "https://www.instagram.com/p/Ck-FfpzydcX/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "samssocialmediaclub",
-      "text": "~\n🇮🇳🇮🇳 THE BEST SOCIAL MEDIA JOBS TODAY INDIA! 🇮🇳🇮🇳 \n\nSee a job you like?! Don’t forget to save the post so you don’t lose it! ☺️\n\nAll these jobs and more are listed on our website, link in the bio! 👊",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2022-11-11T07:37:46+0000",
-      "permalink": "https://www.instagram.com/p/Ck0ALwlMV_z/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "upplasticathon2022",
-      "text": "Presenting one of our Top 20 Shortlisted Applicants for the UP Plasticathon 2022:\nRecykal\n\n#upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement\n\nGovernment of Uttar Pradesh UP CLIMATE CHANGE AUTHORITY MoEF&CC GIZ India SUP Free UP Environmental Management Centre Pvt Ltd Federal Ministry for the Environment, Nature Conservation, Nuclear Safety and Consumer Protection",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2022-11-01T10:26:22+0000",
-      "permalink": "https://www.instagram.com/p/Ckajh2vve4z/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "upplasticathon2022",
-      "text": "Get ready for the Pitching Session on 17th October 2022 from 10.30am to 1.30pm IST. All the best to all the shortlisted participants.\n\nThe Jury Members for Theme 1 (Redefine Packaging) are:\n1) Mr. Ashish Tiwari (IFS, Secretary, DoEF&CC, Government of UP)\n2) Mr. Lalit Sharma (Technical Expert, (GIZ) GmbH)\n3) Mr. Nikhil Mahajan (VP, Sales and Marketing, Empowera Technorganics)\n4) Mr. Karan Mehta (Principal, Peak Ventures Partner)\n\nThe Jury Members for Theme 2 (Sustainable Plastic Management) are:\n1) Mr. Mahendra Tanwar (IAS, Vice Chairman, Gorakhpur Development Authority)\n2) Mr. Vivek Jaisree Mohandas (Technical Expert, (GIZ) GmbH)\n3) Mr. Saurabh Shah (Managing Director, Landbell GreenForest Solutions)\n4) Mr. Matteo Chiampo (Director of Operations, SecondMuse)\n\n#upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement\n\nGovernment of Uttar Pradesh  UP CLIMATE CHANGE AUTHORITY MoEF&CC GIZ India German Federal Ministry for the Environment, Nature Conservation and Nuclear Safety (BMU) SUP Free UP Environmental Management Centre Pvt Ltd",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2022-10-16T20:23:57+0000",
-      "permalink": "https://www.instagram.com/p/CjybMq6LEf2/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "nasscomdeeptech",
-      "text": "“At recykal_com we are accelerating sustainability through data.”\n\nThe inspiring Anirudha Jalan discusses more Recykal Foundation, our premier STARTUP SHOWCASE at the #NPC2022 Virtual Summit.\n\n#NPC2022 #IndiaProductified #WorldClassFromIndia #productconclave",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2022-10-14T11:16:00+0000",
-      "permalink": "https://www.instagram.com/p/CjsS5lMjNHs/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "upplasticathon2022",
-      "text": "Congratulations to the Top 10 shortlisted applicants under Theme 2- Sustainable Plastic Management: Development of decentralized and sustainable plastic waste management and monitoring system.\nWe wish you all the very best for the upcoming Pitching Session on 17th October 2022!\n\n#upplasticathon2022 #circulareconomy #SwachhUP #SUP_se_AzadUP #sustainablepackaging #plasticwastemanagement\n\nGovernment of Uttar Pradesh UP CLIMATE CHANGE AUTHORITY MoEF&CC GIZ India German Federal Ministry for the Environment, Nature Conservation and Nuclear Safety (BMU) SUP Free UP Environmental Management Centre Pvt Ltd",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2022-10-13T11:49:34+0000",
-      "permalink": "https://www.instagram.com/p/Cjpx8l4sGr1/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "mrsbottleand_brush",
-      "text": "Newspaper doll..,.....\n.\n.\n.\n.\n.\n.\ncraft#bestoutofwaste #newspaperart #newspapercraft #recycle #reuse #recyclereducereuse #homedecore #decoration #instacrafts #instagood #indianartist #indiancraft #instapic #instagood #instaartwork #instacrafts #basket #pink #reduce #reducewaste #workfromhome #beauty #happiness #pearl #instagramers #instagram #artforsalebyartist",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2022-09-21T06:54:11+0000",
-      "permalink": "https://www.instagram.com/p/Ciwmp4YMRxC/"
-    },
-    {
-      "source": "instagram",
-      "actor_name": "ncoldpressed",
-      "text": "Our juices made some crazy noise at TEDx Hyderabad!🔥\n\nAssociating with TEDx is always an exhilarating, nerve-wracking, and rewarding experience! \n\nOur Team still doesn’t have enough words to describe the crowds and the feedback they received for the juices. IT WAS CRAZY! \n\ntedxhyd recykal_com Can’t wait to be in everyone’s hands once again!\n\n#tedx #tedxhyderabad #tedxhyd #tedtalks #love #ncoldpressedxtedx #ncoldpressedjuices #coldpressedjuices",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2022-09-21T05:23:23+0000",
-      "permalink": "https://www.instagram.com/reel/CiwbSAThAcr/"
+      "occurred_at": "2026-11-12T12:42:11Z",
+      "permalink": "https://www.youtube.com/watch?v=ZwdB0BJvx5E"
     }
   ]
 }
