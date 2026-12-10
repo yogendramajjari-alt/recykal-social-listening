@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T12:58:27+00:00",
+  "generated_at": "2026-12-10T13:12:49+00:00",
   "followers": {
     "instagram": 29689,
     "youtube": 138000,
@@ -17,8 +17,7 @@
       "positive": 5
     },
     "by_priority": {
-      "P3": 1,
-      "P4": 6
+      "P4": 7
     }
   },
   "new_today": {
@@ -71,7 +70,7 @@
       "actor_name": "YK Tv Network",
       "text": "SachinTendulkar Investment | హైదరాబాద్ Recycle సంస్థలో సచిన్ పెట్టుబడి | Strategic Investment | YKTV\n\nYK TV Network brings you fast, factual, and unbiased journalism from Andhra Pradesh, Telangana, and across India. We report ...",
       "sentiment": "neutral",
-      "priority": "P3",
+      "priority": "P4",
       "occurred_at": "2026-11-14T06:15:01Z",
       "permalink": "https://www.youtube.com/watch?v=0Fyu8zvroMs"
     },
