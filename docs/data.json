@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T02:50:08+00:00",
+  "generated_at": "2026-12-11T05:07:47+00:00",
   "followers": {
-    "instagram": 29708,
+    "instagram": 29712,
     "youtube": 138000,
     "facebook": 2692,
     "linkedin": 0
@@ -13,12 +13,13 @@
       "instagram": 1
     },
     "by_sentiment": {
-      "neutral": 2,
-      "positive": 5
+      "neutral": 1,
+      "positive": 5,
+      "unrated": 1
     },
     "by_priority": {
-      "P3": 2,
-      "P4": 5
+      "P3": 3,
+      "P4": 4
     }
   },
   "new_today": {
@@ -34,7 +35,7 @@
       "source": "instagram",
       "actor_name": "Instagram · #Recykal",
       "text": "🚀 THE FUTURE OF METAL TRADING IS HERE! ♻️\n\nStill searching for the right buyers or sellers for your metal business? It's time to think smarter! 🔥\n\nDiscover Recykal.Market – Metal Marketplace, where the metal industry meets digital opportunities.\n\n💡 Why stay traditional when you can explore smarter metal trading?\n\n⚙️ Explore metal marketplace opportunities\n🤝 Connect with buyers and sellers\n♻️ Support a smarter recycling ecosystem\n🌍 Take your metal business towards a digital future\n\n🔥 BUY SMARTER. SELL BETTER. TRADE SMARTER.\n\nDon't just watch the future of metal trading. Be part of it!\n\n👉 Explore now:\nhttps://recykal.market/metal/\n\n📢 Tag someone in the metal or recycling industry who should know about this!\n\n#recykal #recykalmarketplace #metalmarketplace #metaltrading #metalrecycling #scrapmetal #recyclingindustry #circulareconomy #sustainablebusiness #digitalmarketplace #businessgrowth #SmartTrading #metalindustry #sustainabilitymatters",
-      "sentiment": "positive",
+      "sentiment": null,
       "priority": "P3",
       "occurred_at": "2026-12-10T17:00:01+0000",
       "permalink": "https://www.instagram.com/reel/Dgp6mf7hVsv/"
@@ -62,7 +63,7 @@
       "actor_name": "The Business Decode ",
       "text": "Sachin Tendulkar&#39;s big investment on sustainable business #recykal #sachintendulkar#wastemanagement\n\nWhat if waste could become wealth? ♻️ Sachin Tendulkar backs Recykal , showing how technology and sustainability can ...",
       "sentiment": "positive",
-      "priority": "P4",
+      "priority": "P3",
       "occurred_at": "2026-11-15T11:30:24Z",
       "permalink": "https://www.youtube.com/watch?v=QNgkFflSb_M"
     },
@@ -79,7 +80,7 @@
       "source": "youtube",
       "actor_name": "All Star Sports 07",
       "text": "Sachin Tendulkar&#39;s BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07\n\nSachin Tendulkar's BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07 Sachin tendulkar (The God ...",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "priority": "P4",
       "occurred_at": "2026-11-13T12:57:16Z",
       "permalink": "https://www.youtube.com/watch?v=OAo8NY1ydgc"
