@@ -1,51 +1,52 @@
 {
-  "generated_at": "2026-12-10T13:12:49+00:00",
+  "generated_at": "2026-12-11T02:50:08+00:00",
   "followers": {
-    "instagram": 29689,
+    "instagram": 29708,
     "youtube": 138000,
-    "facebook": 2686,
+    "facebook": 2692,
     "linkedin": 0
   },
   "stats": {
     "total": 7,
     "by_source": {
-      "youtube": 5,
-      "instagram": 2
+      "youtube": 6,
+      "instagram": 1
     },
     "by_sentiment": {
       "neutral": 2,
       "positive": 5
     },
     "by_priority": {
-      "P4": 7
+      "P3": 2,
+      "P4": 5
     }
   },
   "new_today": {
     "total": 7,
     "by_source": {
-      "instagram": 2,
-      "youtube": 5
+      "instagram": 1,
+      "youtube": 6
     },
-    "date": "2026-12-10"
+    "date": "2026-12-11"
   },
   "mentions": [
     {
       "source": "instagram",
       "actor_name": "Instagram · #Recykal",
-      "text": "A cricket legend backed a Hyderabad waste company. Recykal reported about ₹1,498 crore gross revenue in FY26 (up 53%), closed a $23M bridge round in June 2026, and added Sachin Tendulkar as a strategic investor on 12 Nov 2026. Gross revenue, not profit. What recycling entrepreneurs can learn from it, in 90 seconds. We're also building in waste management and recycling: recyclers, business owners, entrepreneurs, investors, DM me.\n#Recykal #WasteManagement #Hyderabad #CircularEconomy #StartupIndia\n\nFACT CHECK (checked on web, Dec 2026):\n- Sachin Tendulkar joined as strategic investor, announced 12 Nov 2026, extending the $23M bridge round; amount and valuation undisclosed. (Entrepreneur India, MediaNews4U, Business Connect India)\n- FY26 gross revenue Rs 1,498 crore, +53.2% over Rs 978 crore in FY25; company press release, June 2026. (Indianweb2, Lapaas)\n- $23M bridge round, June 2026 ($17.6M primary, $5.4M secondary); uses: technology, Deposit Return System, international expansion. (Saur Energy, IAMRenew, StartupResearcher)\n- 650+ brands and 30,00,000+ MT channelised: Recykal's own EPR page. 5,000+ aggregators/service providers: company statements.\n- Abhay Deshpande: co-founder and CEO (Business Connect India).",
+      "text": "🚀 THE FUTURE OF METAL TRADING IS HERE! ♻️\n\nStill searching for the right buyers or sellers for your metal business? It's time to think smarter! 🔥\n\nDiscover Recykal.Market – Metal Marketplace, where the metal industry meets digital opportunities.\n\n💡 Why stay traditional when you can explore smarter metal trading?\n\n⚙️ Explore metal marketplace opportunities\n🤝 Connect with buyers and sellers\n♻️ Support a smarter recycling ecosystem\n🌍 Take your metal business towards a digital future\n\n🔥 BUY SMARTER. SELL BETTER. TRADE SMARTER.\n\nDon't just watch the future of metal trading. Be part of it!\n\n👉 Explore now:\nhttps://recykal.market/metal/\n\n📢 Tag someone in the metal or recycling industry who should know about this!\n\n#recykal #recykalmarketplace #metalmarketplace #metaltrading #metalrecycling #scrapmetal #recyclingindustry #circulareconomy #sustainablebusiness #digitalmarketplace #businessgrowth #SmartTrading #metalindustry #sustainabilitymatters",
       "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2026-12-10T01:38:29+0000",
-      "permalink": "https://www.instagram.com/reel/Dgv_VFlSzps/"
+      "priority": "P3",
+      "occurred_at": "2026-12-10T17:00:01+0000",
+      "permalink": "https://www.instagram.com/reel/Dgp6mf7hVsv/"
     },
     {
-      "source": "instagram",
-      "actor_name": "Instagram · #Recykal",
-      "text": "Sachin Tendulkar's Next Big Play Is in Technology! \n\nThe cricket legend is strengthening his presence in India's startup and technology ecosystem.\n\nHis investment journey includes:\n\n JetSynthesys – Digital entertainment, gaming and technology. Sachin is expected to increase his total investment to approximately $5 million, according to company chairman Rajan Navani.\n\nMetasports Interactive – The company behind the cricket strategy game Hitwicket.\n\nRecycle – A technology platform focused on recycling and the circular economy.\n\nTHE BIG PICTURE: The opportunities of tomorrow are not limited to traditional industries. Technology and sustainability are creating entirely new business possibilities.\n\nCan Indian technology companies become global leaders?\n\n#sachintendulkar #JetSynthesys #Recykal #Hitwicket #TechnologyInvestments #Gaming #Sustainability #TheGrowthReporter",
+      "source": "youtube",
+      "actor_name": "PaisaBadi",
+      "text": "చెత్తతో ₹1,498 కోట్ల Business! హైదరాబాద్ Startup Recykal అసలు కథ ♻️ #viral #new #latestnews #shorts\n\nమనకు చెత్తగా కనిపించేది ఒక పెద్ద Business Opportunity కావచ్చా? హైదరాబాద్‌కు ...",
       "sentiment": "positive",
       "priority": "P4",
-      "occurred_at": "2026-12-09T15:04:15+0000",
-      "permalink": "https://www.instagram.com/p/Dgu26aHxdSn/"
+      "occurred_at": "2026-12-10T13:50:07Z",
+      "permalink": "https://www.youtube.com/watch?v=vRbuHbVB7V0"
     },
     {
       "source": "youtube",
@@ -70,7 +71,7 @@
       "actor_name": "YK Tv Network",
       "text": "SachinTendulkar Investment | హైదరాబాద్ Recycle సంస్థలో సచిన్ పెట్టుబడి | Strategic Investment | YKTV\n\nYK TV Network brings you fast, factual, and unbiased journalism from Andhra Pradesh, Telangana, and across India. We report ...",
       "sentiment": "neutral",
-      "priority": "P4",
+      "priority": "P3",
       "occurred_at": "2026-11-14T06:15:01Z",
       "permalink": "https://www.youtube.com/watch?v=0Fyu8zvroMs"
     },
