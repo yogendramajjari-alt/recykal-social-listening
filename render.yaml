@@ -34,3 +34,10 @@ services:
         sync: false
       - key: LINKEDIN_ACCESS_TOKEN
         sync: false
+      - key: RESEND_API_KEY        # sends the login OTP codes (Resend)
+        sync: false
+      # --- editor access (public can view; only these emails can reply) ---
+      - key: EDITORS               # comma-separated allowlist, e.g. a@recykal.com,b@recykal.com
+        sync: false
+      - key: DASH_SECRET           # stable random string so logins survive restarts
+        generateValue: true        # Render generates and keeps a secure value

@@ -24,71 +24,204 @@ app = Flask(__name__)
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.jinja_env.auto_reload = True
 
-# --- access control (for public exposure, e.g. via Cloudflare Tunnel) ----------
-# A passcode gate turns ON automatically whenever dashboard.access_passcode (or the
-# DASH_PASSCODE env var) is set. With no passcode set, the dashboard stays open
-# (local-only use). The session cookie is signed with a persistent secret_key.
+# --- access control: public view + email-OTP login for editors -----------------
+# Anyone can VIEW the dashboard. Replying / editing is limited to an allowlist of
+# "editor" emails who sign in with a one-time 6-digit code emailed to them (Resend).
+# Editors come from the EDITORS env var (comma-separated) or dashboard.editors in
+# config; the session is signed with DASH_SECRET / dashboard.secret_key. Set
+# dashboard.require_login_to_view = true to also gate plain viewing.
+import time as _time
+import random as _random
+
 _cfg_boot = load_config()
 app.secret_key = (_cfg_boot.get("dashboard", {}).get("secret_key")
                   or os.environ.get("DASH_SECRET") or _secrets.token_hex(32))
-app.permanent_session_lifetime = timedelta(days=7)
+app.permanent_session_lifetime = timedelta(days=30)
+
+_OTP = {}               # email -> {"code": str, "exp": float, "tries": int, "sent": float}
+_OTP_TTL = 10 * 60      # a code is valid for 10 minutes
+_OTP_RESEND_GAP = 30    # seconds a user must wait between code requests
+_OTP_MAX_TRIES = 5      # wrong-code attempts before the code is burned
 
 
-def _passcode():
-    cfg = load_config()
-    return os.environ.get("DASH_PASSCODE") or cfg.get("dashboard", {}).get("access_passcode") or ""
+def _editors():
+    """Lowercased set of emails allowed to reply/edit."""
+    raw = os.environ.get("EDITORS") or ""
+    if not raw:
+        raw = ",".join(load_config().get("dashboard", {}).get("editors", []) or [])
+    return {e.strip().lower() for e in raw.split(",") if e.strip()}
 
 
-_OPEN_PATHS = {"/login", "/logout", "/healthz"}
+def _is_editor():
+    e = (session.get("editor") or "").lower()
+    return bool(e) and e in _editors()
+
+
+def _require_login_to_view():
+    return bool(load_config().get("dashboard", {}).get("require_login_to_view"))
+
+
+@app.context_processor
+def _inject_auth():
+    # makes is_editor / editor_email available to every template
+    return {"is_editor": _is_editor(), "editor_email": session.get("editor", "")}
+
+
+_OPEN_PATHS = {"/login", "/verify", "/logout", "/healthz"}
 
 
 @app.before_request
 def _auth_gate():
-    if not _passcode():
-        return  # no passcode configured -> open (local use)
     p = request.path or "/"
     if p in _OPEN_PATHS or p.startswith("/static"):
         return
-    if session.get("authed"):
+    wants_json = (p.startswith("/api")
+                  or request.headers.get("Accept", "").startswith("application/json"))
+    # Any state-changing request requires an editor login.
+    if request.method in ("POST", "PUT", "DELETE", "PATCH"):
+        if not _is_editor():
+            if wants_json:
+                return jsonify({"error": "editor login required"}), 403
+            return redirect(url_for("login", next=p))
         return
-    if p.startswith("/api") or request.headers.get("Accept", "").startswith("application/json"):
-        return jsonify({"error": "unauthorized"}), 401
-    return redirect(url_for("login", next=p))
+    # GET views are public, unless viewing is explicitly gated.
+    if _require_login_to_view() and not _is_editor():
+        if wants_json:
+            return jsonify({"error": "unauthorized"}), 401
+        return redirect(url_for("login", next=p))
+    return
 
 
-_LOGIN_HTML = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+def _send_otp(email, code, cfg):
+    """Email a one-time code via Resend. Returns True on success."""
+    ec = cfg.get("email", {})
+    key = ec.get("resend_api_key")
+    if not key:
+        log("OTP: no resend_api_key configured — cannot send sign-in code.", "ERROR")
+        return False
+    sender = ec.get("from") or "mentions@recykal.com"
+    html_body = (
+        '<div style="font-family:Poppins,Segoe UI,sans-serif;max-width:460px;margin:auto;padding:24px">'
+        '<h2 style="color:#111;font-size:18px;margin:0 0 4px">Recykal &middot; Social Listening</h2>'
+        '<p style="color:#555;font-size:14px;margin:0 0 20px">Your sign-in code to reply from the dashboard:</p>'
+        f'<div style="font-size:34px;font-weight:700;letter-spacing:8px;color:#e8641a;text-align:center;'
+        f'background:#faf6ee;border:1px solid #eadfce;border-radius:12px;padding:18px 0">{code}</div>'
+        '<p style="color:#888;font-size:12.5px;margin:18px 0 0">This code expires in 10 minutes. '
+        "If you didn't request it, you can ignore this email.</p></div>"
+    )
+    try:
+        import requests
+        r = requests.post("https://api.resend.com/emails", timeout=30,
+                          headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                          json={"from": sender, "to": [email],
+                                "subject": f"{code} is your Recykal dashboard code",
+                                "html": html_body,
+                                "text": f"Your Recykal dashboard sign-in code is {code} (valid for 10 minutes)."})
+        if r.status_code in (200, 201):
+            log(f"OTP sent to {email}.")
+            return True
+        log(f"OTP Resend {r.status_code}: {r.text[:200]}", "ERROR")
+    except Exception as e:  # noqa: BLE001
+        log(f"OTP send failed: {e}", "ERROR")
+    return False
+
+
+_LOGIN_SHELL = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Recykal · Social Listening</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#faf8f2;color:#111;
-display:flex;min-height:100vh;align-items:center;justify-content:center}.card{background:#fff;border:1px solid #e7e2d6;
-border-radius:18px;padding:34px 30px;width:340px;box-shadow:0 10px 40px rgba(0,0,0,.06)}h1{font-size:19px;margin:0 0 4px;
-font-weight:700}.sub{color:#6b665a;font-size:13px;margin:0 0 20px}label{font-size:12px;color:#6b665a;font-weight:600}
-input{width:100%;margin-top:6px;padding:11px 13px;border:1px solid #d9d3c6;border-radius:10px;font-family:inherit;font-size:14px}
-button{width:100%;margin-top:16px;padding:11px;background:#111;color:#fff;border:0;border-radius:10px;font-weight:600;
-font-size:14px;cursor:pointer;font-family:inherit}.err{color:#c0392b;font-size:12.5px;margin-top:10px}.dot{color:#1a7f46}</style>
-</head><body><form class="card" method="post">
-<h1>Recykal <span class="dot">·</span> Social Listening</h1><p class="sub">Enter the team passcode to continue.</p>
-<label>Passcode</label><input type="password" name="passcode" autofocus autocomplete="current-password">
-<button type="submit">Sign in</button>{% if error %}<div class="err">{{ error }}</div>{% endif %}</form></body></html>"""
+display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}.card{background:#fff;border:1px solid #e7e2d6;
+border-radius:18px;padding:34px 30px;width:360px;box-shadow:0 10px 40px rgba(0,0,0,.06)}h1{font-size:19px;margin:0 0 4px;
+font-weight:700}.sub{color:#6b665a;font-size:13px;margin:0 0 20px;line-height:1.5}label{font-size:12px;color:#6b665a;font-weight:600}
+input{width:100%;margin-top:6px;padding:12px 13px;border:1px solid #d9d3c6;border-radius:10px;font-family:inherit;font-size:15px}
+input.code{letter-spacing:10px;text-align:center;font-size:22px;font-weight:600}
+button{width:100%;margin-top:16px;padding:12px;background:#e8641a;color:#fff;border:0;border-radius:10px;font-weight:600;
+font-size:14px;cursor:pointer;font-family:inherit}button:hover{background:#cf551296}.err{color:#c0392b;font-size:12.5px;margin-top:12px}
+.ok{color:#1a7f46;font-size:12.5px;margin-top:12px}.dot{color:#1a7f46}a{color:#6b665a;font-size:12.5px}
+.foot{margin-top:18px;text-align:center}.view{display:block;margin-top:14px;text-align:center;font-size:12.5px;color:#8a8475}</style>
+</head><body>%BODY%</body></html>"""
+
+_LOGIN_EMAIL_BODY = """<form class="card" method="post">
+<h1>Recykal <span class="dot">·</span> Social Listening</h1>
+<p class="sub">Sign in to reply from the dashboard. A one-time code will be emailed to you. Editing is limited to approved team members.</p>
+<label>Work email</label><input type="email" name="email" autofocus autocomplete="email" placeholder="you@recykal.com" value="{{ prefill }}">
+<button type="submit">Email me a code</button>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<a class="view" href="/">← Back to the dashboard (view only)</a></form>"""
+
+_LOGIN_CODE_BODY = """<form class="card" method="post">
+<h1>Enter your code</h1>
+<p class="sub">We emailed a 6-digit code to <b>{{ email }}</b>. It expires in 10 minutes.</p>
+<label>6-digit code</label><input class="code" name="code" inputmode="numeric" maxlength="6" autofocus autocomplete="one-time-code" placeholder="••••••">
+<button type="submit">Verify &amp; unlock replies</button>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<div class="foot"><a href="/login{{ nxtq }}">Use a different email / resend code</a></div></form>"""
 
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
     error = ""
+    nxt = request.args.get("next", "")
+    prefill = ""
     if request.method == "POST":
-        if request.form.get("passcode") and request.form.get("passcode") == _passcode():
-            session["authed"] = True
+        email = (request.form.get("email") or "").strip().lower()
+        prefill = email
+        if not email or "@" not in email:
+            error = "Please enter a valid email address."
+        elif email not in _editors():
+            error = "This email isn't on the editor list. Ask an admin to add you, or just view the dashboard."
+        else:
+            rec = _OTP.get(email)
+            now = _time.time()
+            if rec and now - rec.get("sent", 0) < _OTP_RESEND_GAP:
+                error = "A code was just sent — please wait a few seconds before requesting another."
+            else:
+                code = f"{_random.randint(0, 999999):06d}"
+                _OTP[email] = {"code": code, "exp": now + _OTP_TTL, "tries": 0, "sent": now}
+                if _send_otp(email, code, load_config()):
+                    session["otp_email"] = email
+                    return redirect(url_for("verify", next=nxt))
+                error = "Couldn't send the code right now. Please try again shortly."
+    body = render_template_string(_LOGIN_EMAIL_BODY, error=error, prefill=prefill)
+    return _LOGIN_SHELL.replace("%BODY%", body)
+
+
+@app.route("/verify", methods=["GET", "POST"])
+def verify():
+    email = session.get("otp_email")
+    nxt = request.args.get("next", "")
+    if not email:
+        return redirect(url_for("login", next=nxt))
+    error = ""
+    if request.method == "POST":
+        rec = _OTP.get(email)
+        now = _time.time()
+        code = (request.form.get("code") or "").strip()
+        if not rec or now > rec["exp"]:
+            _OTP.pop(email, None)
+            error = "That code expired. Request a new one."
+        elif rec["tries"] >= _OTP_MAX_TRIES:
+            _OTP.pop(email, None)
+            error = "Too many attempts. Request a new code."
+        elif code and code == rec["code"]:
+            _OTP.pop(email, None)
+            session.pop("otp_email", None)
+            session["editor"] = email
             session.permanent = True
-            nxt = request.args.get("next")
-            return redirect(nxt if nxt and nxt.startswith("/") else url_for("index"))
-        error = "Incorrect passcode."
-    return render_template_string(_LOGIN_HTML, error=error)
+            return redirect(nxt if nxt.startswith("/") else url_for("index"))
+        else:
+            rec["tries"] += 1
+            left = _OTP_MAX_TRIES - rec["tries"]
+            error = f"Incorrect code. {left} attempt{'s' if left != 1 else ''} left."
+    nxtq = ("?next=" + nxt) if nxt else ""
+    body = render_template_string(_LOGIN_CODE_BODY, error=error, email=email, nxtq=nxtq)
+    return _LOGIN_SHELL.replace("%BODY%", body)
 
 
 @app.route("/logout")
 def logout():
     session.clear()
-    return redirect(url_for("login"))
+    return redirect(url_for("index"))
 
 
 @app.route("/healthz")
@@ -129,16 +262,19 @@ def index():
     init_db()
     source = request.args.get("source") or None
     mentions = recent_mentions(300, source=source)
-    # attach response-bank reply suggestions to each mention (for the Reply button).
+    # attach response-bank reply suggestions to each mention (for the Reply button),
+    # but ONLY for logged-in editors — so reply text is never baked into the HTML
+    # served to public/view-only visitors (or the static snapshot).
     # Use the actor's name only when it's a real handle (not a placeholder like
     # "Instagram · #Recykal"), otherwise the reply greets with a neutral "there".
-    _placeholders = ("YouTube channel", "Instagram user", "Facebook user",
-                     "Someone", "Someone on LinkedIn", "LinkedIn member")
-    for m in mentions:
-        a = (m.get("actor_name") or "").strip()
-        name = None if (not a or a.startswith("Instagram · #") or a in _placeholders) else a
-        m["suggestions"] = responses_mod.for_case(
-            category=m.get("category"), sentiment=m.get("sentiment"), name=name)
+    if _is_editor():
+        _placeholders = ("YouTube channel", "Instagram user", "Facebook user",
+                         "Someone", "Someone on LinkedIn", "LinkedIn member")
+        for m in mentions:
+            a = (m.get("actor_name") or "").strip()
+            name = None if (not a or a.startswith("Instagram · #") or a in _placeholders) else a
+            m["suggestions"] = responses_mod.for_case(
+                category=m.get("category"), sentiment=m.get("sentiment"), name=name)
 
     sources_status = []
     for name, module in REGISTRY:

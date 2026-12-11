@@ -151,8 +151,9 @@ def _render_pages(platforms):
     import dashboard  # imports the app; poller thread stays off (RUN_POLLER unset)
     app = dashboard.app
     client = app.test_client()
-    with client.session_transaction() as sess:
-        sess["authed"] = True  # bypass the passcode gate for the render
+    # The static snapshot is the PUBLIC, view-only mirror: render with no editor
+    # session so Reply buttons and reply text are never baked into the public files.
+    # (Editors reply from the live app at the hosted URL after an email-OTP login.)
 
     targets = [(r, f) for r, f in ROUTE_FILE.items()]
     targets += [(f"/platform/{n}", f"platform-{n}.html") for n in platforms]

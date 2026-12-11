@@ -80,7 +80,10 @@
   },
   "dashboard": {
     "host": "127.0.0.1",
-    "port": 8660
+    "port": 8660,
+    "editors": [],
+    "require_login_to_view": false,
+    "secret_key": ""
   },
   "sla": {
     "enabled": true,
