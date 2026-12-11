@@ -1,45 +1,33 @@
 {
-  "generated_at": "2026-12-11T05:07:47+00:00",
+  "generated_at": "2026-12-11T19:59:20+00:00",
   "followers": {
-    "instagram": 29712,
+    "instagram": 29733,
     "youtube": 138000,
-    "facebook": 2692,
+    "facebook": 2695,
     "linkedin": 0
   },
   "stats": {
-    "total": 7,
+    "total": 5,
     "by_source": {
-      "youtube": 6,
-      "instagram": 1
+      "youtube": 5
     },
     "by_sentiment": {
       "neutral": 1,
-      "positive": 5,
-      "unrated": 1
+      "positive": 4
     },
     "by_priority": {
-      "P3": 3,
+      "P3": 1,
       "P4": 4
     }
   },
   "new_today": {
-    "total": 7,
+    "total": 5,
     "by_source": {
-      "instagram": 1,
-      "youtube": 6
+      "youtube": 5
     },
     "date": "2026-12-11"
   },
   "mentions": [
-    {
-      "source": "instagram",
-      "actor_name": "Instagram · #Recykal",
-      "text": "🚀 THE FUTURE OF METAL TRADING IS HERE! ♻️\n\nStill searching for the right buyers or sellers for your metal business? It's time to think smarter! 🔥\n\nDiscover Recykal.Market – Metal Marketplace, where the metal industry meets digital opportunities.\n\n💡 Why stay traditional when you can explore smarter metal trading?\n\n⚙️ Explore metal marketplace opportunities\n🤝 Connect with buyers and sellers\n♻️ Support a smarter recycling ecosystem\n🌍 Take your metal business towards a digital future\n\n🔥 BUY SMARTER. SELL BETTER. TRADE SMARTER.\n\nDon't just watch the future of metal trading. Be part of it!\n\n👉 Explore now:\nhttps://recykal.market/metal/\n\n📢 Tag someone in the metal or recycling industry who should know about this!\n\n#recykal #recykalmarketplace #metalmarketplace #metaltrading #metalrecycling #scrapmetal #recyclingindustry #circulareconomy #sustainablebusiness #digitalmarketplace #businessgrowth #SmartTrading #metalindustry #sustainabilitymatters",
-      "sentiment": null,
-      "priority": "P3",
-      "occurred_at": "2026-12-10T17:00:01+0000",
-      "permalink": "https://www.instagram.com/reel/Dgp6mf7hVsv/"
-    },
     {
       "source": "youtube",
       "actor_name": "PaisaBadi",
@@ -63,7 +51,7 @@
       "actor_name": "The Business Decode ",
       "text": "Sachin Tendulkar&#39;s big investment on sustainable business #recykal #sachintendulkar#wastemanagement\n\nWhat if waste could become wealth? ♻️ Sachin Tendulkar backs Recykal , showing how technology and sustainability can ...",
       "sentiment": "positive",
-      "priority": "P3",
+      "priority": "P4",
       "occurred_at": "2026-11-15T11:30:24Z",
       "permalink": "https://www.youtube.com/watch?v=QNgkFflSb_M"
     },
@@ -84,15 +72,6 @@
       "priority": "P4",
       "occurred_at": "2026-11-13T12:57:16Z",
       "permalink": "https://www.youtube.com/watch?v=OAo8NY1ydgc"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "hmtv Telugu News",
-      "text": "రీసైకల్ సంస్థతో క్రికెట్ దిగ్గజం సచిన్ భాగస్వామ్యం! | Sachin Tendulkar Partners with Recykal\n\nరీసైకల్ సంస్థతో క్రికెట్ దిగ్గజం సచిన్ భాగస్వామ్యం! | Cricket Legend Sachin ...",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2026-11-12T12:42:11Z",
-      "permalink": "https://www.youtube.com/watch?v=ZwdB0BJvx5E"
     }
   ]
 }
