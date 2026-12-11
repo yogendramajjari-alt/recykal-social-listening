@@ -2,19 +2,15 @@ services:
   - type: web
     name: recykal-social-listening
     runtime: python
-    plan: starter            # "free" also works (sleeps when idle); starter keeps it awake
+    plan: free               # free: sleeps after ~15 min idle (first visit wakes in ~30-50s).
+                             # To keep it always-on + persist mentions.db, switch to
+                             # "starter" (~$7/mo) and re-add the `disk:` block + DATA_DIR.
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn dashboard:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
-    healthCheckPath: /
-    disk:
-      name: data             # persistent disk so mentions.db survives restarts/redeploys
-      mountPath: /var/data
-      sizeGB: 1
+    healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.6"
-      - key: DATA_DIR
-        value: /var/data
       - key: RUN_POLLER        # run the mention poller inside the web process
         value: "1"
       # --- secrets: set these in the Render dashboard (Environment tab) ---
