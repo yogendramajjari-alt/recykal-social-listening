@@ -1,33 +1,42 @@
 {
-  "generated_at": "2026-12-12T02:42:40+00:00",
+  "generated_at": "2026-12-12T18:46:48+00:00",
   "followers": {
-    "instagram": 29737,
+    "instagram": 29764,
     "youtube": 138000,
-    "facebook": 2696,
+    "facebook": 2698,
     "linkedin": 0
   },
   "stats": {
-    "total": 5,
+    "total": 6,
     "by_source": {
-      "youtube": 5
+      "youtube": 6
     },
     "by_sentiment": {
-      "neutral": 1,
+      "neutral": 2,
       "positive": 4
     },
     "by_priority": {
-      "P3": 1,
+      "P3": 2,
       "P4": 4
     }
   },
   "new_today": {
-    "total": 5,
+    "total": 6,
     "by_source": {
-      "youtube": 5
+      "youtube": 6
     },
     "date": "2026-12-12"
   },
   "mentions": [
+    {
+      "source": "youtube",
+      "actor_name": "Indian Startup News",
+      "text": "Your Trash Is Someone&#39;s ₹1,498 Crore Business\n\nOn 12 November 2026, Sachin Tendulkar joined Hyderabad-based waste management startup Recykal as a strategic investor.",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-12T14:02:40Z",
+      "permalink": "https://www.youtube.com/watch?v=kv-Tf8LxsDI"
+    },
     {
       "source": "youtube",
       "actor_name": "PaisaBadi",
@@ -51,7 +60,7 @@
       "actor_name": "The Business Decode ",
       "text": "Sachin Tendulkar&#39;s big investment on sustainable business #recykal #sachintendulkar#wastemanagement\n\nWhat if waste could become wealth? ♻️ Sachin Tendulkar backs Recykal , showing how technology and sustainability can ...",
       "sentiment": "positive",
-      "priority": "P4",
+      "priority": "P3",
       "occurred_at": "2026-11-15T11:30:24Z",
       "permalink": "https://www.youtube.com/watch?v=QNgkFflSb_M"
     },
@@ -68,7 +77,7 @@
       "source": "youtube",
       "actor_name": "All Star Sports 07",
       "text": "Sachin Tendulkar&#39;s BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07\n\nSachin Tendulkar's BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07 Sachin tendulkar (The God ...",
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "priority": "P4",
       "occurred_at": "2026-11-13T12:57:16Z",
       "permalink": "https://www.youtube.com/watch?v=OAo8NY1ydgc"
