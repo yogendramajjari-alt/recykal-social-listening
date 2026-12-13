@@ -1,31 +1,29 @@
 {
-  "generated_at": "2026-12-13T01:25:23+00:00",
+  "generated_at": "2026-12-13T18:14:24+00:00",
   "followers": {
-    "instagram": 29765,
+    "instagram": 29790,
     "youtube": 138000,
-    "facebook": 2697,
+    "facebook": 2702,
     "linkedin": 0
   },
   "stats": {
-    "total": 13,
+    "total": 11,
     "by_source": {
-      "youtube": 13
+      "youtube": 11
     },
     "by_sentiment": {
-      "neutral": 3,
-      "positive": 8,
-      "unrated": 2
+      "neutral": 2,
+      "positive": 9
     },
     "by_priority": {
-      "?": 2,
       "P3": 2,
       "P4": 9
     }
   },
   "new_today": {
-    "total": 13,
+    "total": 11,
     "by_source": {
-      "youtube": 13
+      "youtube": 11
     },
     "date": "2026-12-13"
   },
@@ -115,8 +113,8 @@
       "source": "youtube",
       "actor_name": "The Videshi",
       "text": "Sachin Tendulkar Invests in Recykal, Extending $23 Million Bridge Round #Shorts #Markets\n\nSachin Tendulkar has joined Hyderabad-based waste-management platform Recykal as a strategic investor, extending its $23 ...",
-      "sentiment": null,
-      "priority": null,
+      "sentiment": "positive",
+      "priority": "P4",
       "occurred_at": "2026-11-14T11:15:14Z",
       "permalink": "https://www.youtube.com/watch?v=ZLVzWZnDLlY"
     },
@@ -128,24 +126,6 @@
       "priority": "P3",
       "occurred_at": "2026-11-14T06:15:01Z",
       "permalink": "https://www.youtube.com/watch?v=0Fyu8zvroMs"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "All Star Sports 07",
-      "text": "Sachin Tendulkar&#39;s BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07\n\nSachin Tendulkar's BIG Business Move! New Investment in Recykal | Cricket News | All Star Sports 07 Sachin tendulkar (The God ...",
-      "sentiment": "neutral",
-      "priority": "P4",
-      "occurred_at": "2026-11-13T12:57:16Z",
-      "permalink": "https://www.youtube.com/watch?v=OAo8NY1ydgc"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "ByteCore Media",
-      "text": "🏏♻️ క్రికెట్ దిగ్గజం సచిన్ కొత్త ఇన్నింగ్స్.. ఈసారి హైదరాబాద్ స్టార్టప్‌లో పెట్టుబడి!\n\nక్రికెట్ దిగ్గజం సచిన్ కొత్త ఇన్నింగ్స్.. ఈసారి హైదరాబాద్ ...",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2026-11-13T03:55:34Z",
-      "permalink": "https://www.youtube.com/watch?v=kSBK7flvdoA"
     }
   ]
 }
