@@ -1,31 +1,33 @@
 {
-  "generated_at": "2026-12-12T18:46:48+00:00",
+  "generated_at": "2026-12-13T01:25:23+00:00",
   "followers": {
-    "instagram": 29764,
+    "instagram": 29765,
     "youtube": 138000,
-    "facebook": 2698,
+    "facebook": 2697,
     "linkedin": 0
   },
   "stats": {
-    "total": 6,
+    "total": 13,
     "by_source": {
-      "youtube": 6
+      "youtube": 13
     },
     "by_sentiment": {
-      "neutral": 2,
-      "positive": 4
+      "neutral": 3,
+      "positive": 8,
+      "unrated": 2
     },
     "by_priority": {
+      "?": 2,
       "P3": 2,
-      "P4": 4
+      "P4": 9
     }
   },
   "new_today": {
-    "total": 6,
+    "total": 13,
     "by_source": {
-      "youtube": 6
+      "youtube": 13
     },
-    "date": "2026-12-12"
+    "date": "2026-12-13"
   },
   "mentions": [
     {
@@ -48,6 +50,42 @@
     },
     {
       "source": "youtube",
+      "actor_name": "Md Musharraf Jamal",
+      "text": "India’s ₹1,498 Crore Recycling Startup!🤯 #shorts #startup\n\nIndia's ₹1498 Crore Recycling Startup!   #shorts #startup That's the opportunity Recykal spotted. Founded by Abhay Deshpande ...",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-01T04:04:05Z",
+      "permalink": "https://www.youtube.com/watch?v=t1T6eoIGwXY"
+    },
+    {
+      "source": "youtube",
+      "actor_name": "EIA PRACTITIONER",
+      "text": "#Recykal dDRS at #MoEFCC #recycling #plastic #waste",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-11-30T07:13:13Z",
+      "permalink": "https://www.youtube.com/watch?v=QiNKOdxVK0k"
+    },
+    {
+      "source": "youtube",
+      "actor_name": "Daniel Alejandro Plaza",
+      "text": "ESCALAMIENTO DINÁMICO DE RECICLORED APRENDIZAJES DEL MODELO DE RECYKAL Y PROPUESTA DE COLOMBIANIZACI",
+      "sentiment": "neutral",
+      "priority": "P3",
+      "occurred_at": "2026-11-30T04:30:08Z",
+      "permalink": "https://www.youtube.com/watch?v=J-A8lmQY1L0"
+    },
+    {
+      "source": "youtube",
+      "actor_name": "Mounani Creations ",
+      "text": "Sachin Tendulkar invests in waste management startup Recykal; says, we can encourage more people&#39;\n\nSachin Tendulkar invests in waste management startup Recykal; says, 'Together, we can encourage more people' #CleanerIndia ...",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-11-21T16:30:04Z",
+      "permalink": "https://www.youtube.com/watch?v=zi02M8N-VQ4"
+    },
+    {
+      "source": "youtube",
       "actor_name": "iDream Media",
       "text": "Sachin Tendulkar’s New Innings Against Plastic Pollution! 🏏♻️ #SachinTendulkar #Recykal #CleanIndia\n\nSachin Tendulkar's New Innings Against Plastic Pollution! ♻️ #SachinTendulkar #Recykal #CleanIndia #SachinTendulkar ...",
       "sentiment": "positive",
@@ -57,12 +95,30 @@
     },
     {
       "source": "youtube",
+      "actor_name": "Followme Green Dinesh",
+      "text": "Sachin Tendulkar பிளாஸ்டிக் குப்பையில் முதலீடு செய்தாரா? 😳 இந்த முடிவு என்னை ஆச்சரியப்படுத்தியது! ♻️\n\nSachin Tendulkar பிளாஸ்டிக் குப்பையில் முதலீடு செய்தாரா? இந்த முடிவு ...",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-11-19T07:19:56Z",
+      "permalink": "https://www.youtube.com/watch?v=V0pMSSsO3Bw"
+    },
+    {
+      "source": "youtube",
       "actor_name": "The Business Decode ",
       "text": "Sachin Tendulkar&#39;s big investment on sustainable business #recykal #sachintendulkar#wastemanagement\n\nWhat if waste could become wealth? ♻️ Sachin Tendulkar backs Recykal , showing how technology and sustainability can ...",
       "sentiment": "positive",
-      "priority": "P3",
+      "priority": "P4",
       "occurred_at": "2026-11-15T11:30:24Z",
       "permalink": "https://www.youtube.com/watch?v=QNgkFflSb_M"
+    },
+    {
+      "source": "youtube",
+      "actor_name": "The Videshi",
+      "text": "Sachin Tendulkar Invests in Recykal, Extending $23 Million Bridge Round #Shorts #Markets\n\nSachin Tendulkar has joined Hyderabad-based waste-management platform Recykal as a strategic investor, extending its $23 ...",
+      "sentiment": null,
+      "priority": null,
+      "occurred_at": "2026-11-14T11:15:14Z",
+      "permalink": "https://www.youtube.com/watch?v=ZLVzWZnDLlY"
     },
     {
       "source": "youtube",
@@ -81,6 +137,15 @@
       "priority": "P4",
       "occurred_at": "2026-11-13T12:57:16Z",
       "permalink": "https://www.youtube.com/watch?v=OAo8NY1ydgc"
+    },
+    {
+      "source": "youtube",
+      "actor_name": "ByteCore Media",
+      "text": "🏏♻️ క్రికెట్ దిగ్గజం సచిన్ కొత్త ఇన్నింగ్స్.. ఈసారి హైదరాబాద్ స్టార్టప్‌లో పెట్టుబడి!\n\nక్రికెట్ దిగ్గజం సచిన్ కొత్త ఇన్నింగ్స్.. ఈసారి హైదరాబాద్ ...",
+      "sentiment": null,
+      "priority": null,
+      "occurred_at": "2026-11-13T03:55:34Z",
+      "permalink": "https://www.youtube.com/watch?v=kSBK7flvdoA"
     }
   ]
 }
