@@ -1,35 +1,78 @@
 {
-  "generated_at": "2026-12-14T01:16:07+00:00",
+  "generated_at": "2026-12-14T19:54:47+00:00",
   "followers": {
-    "instagram": 29799,
+    "instagram": 29808,
     "youtube": 138000,
-    "facebook": 2702,
+    "facebook": 2712,
     "linkedin": 0
   },
   "stats": {
-    "total": 12,
+    "total": 8,
     "by_source": {
-      "youtube": 12
+      "instagram": 5,
+      "youtube": 3
     },
     "by_sentiment": {
-      "neutral": 2,
-      "positive": 9,
-      "unrated": 1
+      "positive": 8
     },
     "by_priority": {
-      "?": 1,
-      "P3": 2,
-      "P4": 9
+      "P4": 8
     }
   },
   "new_today": {
-    "total": 12,
+    "total": 8,
     "by_source": {
-      "youtube": 12
+      "instagram": 5,
+      "youtube": 3
     },
     "date": "2026-12-14"
   },
   "mentions": [
+    {
+      "source": "instagram",
+      "actor_name": "Instagram · #Recykal",
+      "text": "𝗞𝗲𝘆 𝗣𝗮𝗻𝗲𝗹 | 𝟮𝗻𝗱 𝗘𝗱𝗶𝘁𝗶𝗼𝗻 – 𝗘𝗦𝗚 & 𝗖𝗹𝗶𝗺𝗮𝘁𝗲 𝗧𝗲𝗰𝗵 𝗦𝘂𝗺𝗺𝗶𝘁 𝗮𝗻𝗱 𝗔𝘄𝗮𝗿𝗱𝘀 𝟮𝟬𝟮𝟲\n\n𝗣𝗼𝗹𝗶𝗰𝘆, 𝗚𝗼𝘃𝗲𝗿𝗻𝗮𝗻𝗰𝗲 𝗮𝗻𝗱 𝘁𝗵𝗲 𝗙𝘂𝘁𝘂𝗿𝗲 𝗼𝗳 𝗖𝗶𝗿𝗰𝘂𝗹𝗮𝗿 𝗘𝗰𝗼𝗻𝗼𝗺𝘆 ♻️\n\n𝗠𝗼𝗱𝗲𝗿𝗮𝘁𝗼𝗿\n◾𝗦𝗿𝗶𝗸𝗿𝗶𝘀𝗵𝗻𝗮 𝗕𝗮𝗹𝗮𝗰𝗵𝗮𝗻𝗱𝗿𝗮𝗻, 𝗦𝗲𝗻𝗶𝗼𝗿 𝗗𝗶𝗿𝗲𝗰𝘁𝗼𝗿 – 𝗦𝘂𝘀𝘁𝗮𝗶𝗻𝗮𝗯𝗶𝗹𝗶𝘁𝘆 𝗦𝗼𝗹𝘂𝘁𝗶𝗼𝗻𝘀 at recykaldotcom \n\n𝗣𝗮𝗻𝗲𝗹𝗹𝗶𝘀𝘁𝘀\n◾𝗥𝘂𝗱𝗿𝗮𝗸𝘀𝗵 𝗖𝗵𝗮𝘂𝗱𝗵𝗮𝗿𝘆, 𝗛𝗲𝗮𝗱 – 𝗣𝘂𝗿𝗰𝗵𝗮𝘀𝗶𝗻𝗴 𝗜𝗻𝗱𝗶𝗮 & 𝗦𝗿𝗶𝗹𝗮𝗻𝗸𝗮 at continental.india \n\n◾𝗥𝗮𝘁𝗶𝗸𝗮 𝗚𝗼𝘂𝗿𝗶, 𝗕𝘂𝘀𝗶𝗻𝗲𝘀𝘀 𝗦𝘂𝗽𝗽𝗼𝗿𝘁 𝗠𝗮𝗻𝗮𝗴𝗲𝗿 at bayerofficial \n\n◾𝗔𝗱𝗵𝗶𝗿𝗮𝗷 𝗝𝗮𝗺𝗯𝗲𝗸𝗮𝗿, 𝗚𝗹𝗼𝗯𝗮𝗹 𝗟𝗲𝗮𝗱 – 𝗗𝗶𝗴𝗶𝘁𝗮𝗹 𝗮𝗻𝗱 𝗦𝘂𝘀𝘁𝗮𝗶𝗻𝗮𝗯𝗶𝗹𝗶𝘁𝘆 𝗦𝗮𝗹𝗲𝘀 at siemensindia \n\n◾𝗩𝗶𝘃𝗲𝗸 𝗝𝗮𝗶𝘀𝗿𝗲𝗲 𝗠𝗼𝗵𝗮𝗻𝗱𝗮𝘀, 𝗘𝗻𝘃𝗶𝗿𝗼𝗻𝗺𝗲𝗻𝘁𝗮𝗹 𝗣𝗼𝗹𝗶𝗰𝘆 𝗮𝗻𝗱 𝗥𝗲𝘀𝗼𝘂𝗿𝗰𝗲 𝗘𝗳𝗳𝗶𝗰𝗶𝗲𝗻𝗰𝘆 𝗔𝗱𝘃𝗶𝘀𝗼𝗿 at 𝗗𝗲𝘂𝘁𝘀𝗰𝗵𝗲 𝗚𝗲𝘀𝗲𝗹𝗹𝘀𝗰𝗵𝗮𝗳𝘁 𝗳ü𝗿 𝗜𝗻𝘁𝗲𝗿𝗻𝗮𝘁𝗶𝗼𝗻𝗮𝗹𝗲 𝗭𝘂𝘀𝗮𝗺𝗺𝗲𝗻𝗮𝗿𝗯𝗲𝗶𝘁 (𝗚𝗜𝗭) 𝗚𝗺𝗯𝗛\n\n📍 radissondelhi\n📅 𝟭𝟭𝘁𝗵 𝗗𝗲𝗰𝗲𝗺𝗯𝗲𝗿 𝟮𝟬𝟮𝟲\n\n🤝 𝗣𝗥𝗘𝗦𝗘𝗡𝗧𝗜𝗡𝗚 𝗣𝗔𝗥𝗧𝗡𝗘𝗥: recykaldotcom\n\n𝗖𝗢𝗡𝗖𝗘𝗣𝗧𝗨𝗔𝗟𝗜𝗭𝗘𝗗 & 𝗖𝗨𝗥𝗔𝗧𝗘𝗗 𝗕𝗬\nalliancekonnect\n\n#ESGSummit2026 #Recykal #Technology #Sustainability #CircularEconomy #ClimateTech #ESGIndia #AllianceKonnect #SustainableFuture #ClimateAction",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-14T15:43:09+0000",
+      "permalink": "https://www.instagram.com/p/Dg7zV99ljGS/"
+    },
+    {
+      "source": "instagram",
+      "actor_name": "Instagram · #Recykal",
+      "text": "𝗞𝗲𝘆𝗻𝗼𝘁𝗲 𝗣𝗿𝗲𝘀𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻 | 𝟮𝗻𝗱 𝗘𝗱𝗶𝘁𝗶𝗼𝗻 – 𝗘𝗦𝗚 & 𝗖𝗹𝗶𝗺𝗮𝘁𝗲 𝗧𝗲𝗰𝗵 𝗦𝘂𝗺𝗺𝗶𝘁 𝗮𝗻𝗱 𝗔𝘄𝗮𝗿𝗱𝘀 𝟮𝟬𝟮𝟲 \n\n𝗘𝗻𝗮𝗯𝗹𝗶𝗻𝗴 𝗦𝘂𝘀𝘁𝗮𝗶𝗻𝗮𝗯𝗶𝗹𝗶𝘁𝘆 𝗧𝗵𝗿𝗼𝘂𝗴𝗵 𝗧𝗲𝗰𝗵𝗻𝗼𝗹𝗼𝗴𝘆 𝗗𝗶𝘀𝗿𝘂𝗽𝘁𝗶𝗼𝗻\n\n𝗞𝗘𝗬𝗡𝗢𝗧𝗘 𝗦𝗣𝗘𝗔𝗞𝗘𝗥:\n◾𝗦𝗿𝗶𝗸𝗿𝗶𝘀𝗵𝗻𝗮 𝗕𝗮𝗹𝗮𝗰𝗵𝗮𝗻𝗱𝗿𝗮𝗻, \n𝗦𝗲𝗻𝗶𝗼𝗿 𝗗𝗶𝗿𝗲𝗰𝘁𝗼𝗿 – 𝗦𝘂𝘀𝘁𝗮𝗶𝗻𝗮𝗯𝗶𝗹𝗶𝘁𝘆 𝗦𝗼𝗹𝘂𝘁𝗶𝗼𝗻𝘀 | recykaldotcom \n\n📍 radissondelhi \n📅 𝟭𝟭𝘁𝗵 𝗗𝗲𝗰𝗲𝗺𝗯𝗲𝗿 𝟮𝟬𝟮𝟲\n\n🤝 𝗣𝗥𝗘𝗦𝗘𝗡𝗧𝗜𝗡𝗚 𝗣𝗔𝗥𝗧𝗡𝗘𝗥: recykaldotcom \n\n𝗖𝗢𝗡𝗖𝗘𝗣𝗧𝗨𝗔𝗟𝗜𝗭𝗘𝗗 & 𝗖𝗨𝗥𝗔𝗧𝗘𝗗 𝗕𝗬 \nalliancekonnect \n\n#ESGSummit2026 #Recykal #Technology #Sustainability #CircularEconomy #ClimateTech #ESGIndia #AllianceKonnect #SustainableFuture #ClimateAction",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-14T15:00:31+0000",
+      "permalink": "https://www.instagram.com/p/Dg7uduIFlgE/"
+    },
+    {
+      "source": "instagram",
+      "actor_name": "Instagram · #Recykal",
+      "text": "🚀 Sachin Tendulkar Invests in Waste Management Startup Recykal.com! ♻️\n\nCricket legend Sachin Tendulkar has joined the cap table of Hyderabad-based waste management startup Recykal, investing in an extension of the company's recently closed $23 million bridge funding round. The investment amount has not been disclosed.\n\nFounded in 2016, Recykal operates a B2B marketplace for recyclable materials and offers technology-driven solutions for waste management.\n\n📈 Key Highlights:\n\nFounded: 2016\n\nHeadQuarters: Hyderabad, India\n\nRecent funding round: $23 million bridge round\n\nTotal funding raised: Over $60 million\n\nFY26 revenue: ₹1,498 crore\n\nRevenue growth: 53.2% year-on-year\n\nSachin Tendulkar's investment brings a prominent name into India's growing recycling and waste-management technology sector.\n\n♻️ Can technology and investor support help transform India's waste-management ecosystem?\n\n#SachinTendulkar #Recykal #StartupFunding #StartupInvestment #WasteManagement #Recycling #Sustainability #CircularEconomy #IndianStartups #BusinessNews #Entrepreneurship #ClimateTech #CEOIndia",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-14T14:33:51+0000",
+      "permalink": "https://www.instagram.com/p/Dg7raXPhIYa/"
+    },
+    {
+      "source": "instagram",
+      "actor_name": "Instagram · #Recykal",
+      "text": "𝗞𝗲𝘆𝗻𝗼𝘁𝗲 𝗣𝗿𝗲𝘀𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻 | 𝟮𝗻𝗱 𝗘𝗱𝗶𝘁𝗶𝗼𝗻 – 𝗘𝗦𝗚 & 𝗖𝗹𝗶𝗺𝗮𝘁𝗲 𝗧𝗲𝗰𝗵 𝗦𝘂𝗺𝗺𝗶𝘁 𝗮𝗻𝗱 𝗔𝘄𝗮𝗿𝗱𝘀 𝟮𝟬𝟮𝟲 \n\n𝗘𝗻𝗮𝗯𝗹𝗶𝗻𝗴 𝗦𝘂𝘀𝘁𝗮𝗶𝗻𝗮𝗯𝗶𝗹𝗶𝘁𝘆 𝗧𝗵𝗿𝗼𝘂𝗴𝗵 𝗧𝗲𝗰𝗵𝗻𝗼𝗹𝗼𝗴𝘆 𝗗𝗶𝘀𝗿𝘂𝗽𝘁𝗶𝗼𝗻\n\n𝗞𝗲𝘆𝗻𝗼𝘁𝗲 𝗦𝗽𝗲𝗮𝗸𝗲𝗿:\n◾𝗦𝗿𝗶𝗸𝗿𝗶𝘀𝗵𝗻𝗮 𝗕𝗮𝗹𝗮𝗰𝗵𝗮𝗻𝗱𝗿𝗮𝗻, 𝗦𝗲𝗻𝗶𝗼𝗿 𝗗𝗶𝗿𝗲𝗰𝘁𝗼𝗿 – 𝗦𝘂𝘀𝘁𝗮𝗶𝗻𝗮𝗯𝗶𝗹𝗶𝘁𝘆 𝗦𝗼𝗹𝘂𝘁𝗶𝗼𝗻𝘀 | recykaldotcom \n\n📍 radissondelhi \n📅 𝟭𝟭𝘁𝗵 𝗗𝗲𝗰𝗲𝗺𝗯𝗲𝗿 𝟮𝟬𝟮𝟲\n\n🤝 𝗣𝗥𝗘𝗦𝗘𝗡𝗧𝗜𝗡𝗚 𝗣𝗔𝗥𝗧𝗡𝗘𝗥: recykaldotcom \n\n𝗖𝗢𝗡𝗖𝗘𝗣𝗧𝗨𝗔𝗟𝗜𝗭𝗘𝗗 & 𝗖𝗨𝗥𝗔𝗧𝗘𝗗 𝗕𝗬 \nalliancekonnect \n\n#ESGSummit2026 #Recykal #Technology #Sustainability #CircularEconomy #ClimateTech #ESGIndia #AllianceKonnect #SustainableFuture #ClimateAction",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-14T13:09:45+0000",
+      "permalink": "https://www.instagram.com/p/Dg7hyivlrHc/"
+    },
+    {
+      "source": "instagram",
+      "actor_name": "Instagram · #Recykal",
+      "text": "𝗞𝗲𝘆𝗻𝗼𝘁𝗲 𝗣𝗿𝗲𝘀𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻 | 𝟮𝗻𝗱 𝗘𝗱𝗶𝘁𝗶𝗼𝗻 – 𝗘𝗦𝗚 & 𝗖𝗹𝗶𝗺𝗮𝘁𝗲 𝗧𝗲𝗰𝗵 𝗦𝘂𝗺𝗺𝗶𝘁 & 𝗔𝘄𝗮𝗿𝗱𝘀 𝟮𝟬𝟮𝟲\n\n𝗦𝗽𝗲𝗮𝗸𝗲𝗿:\n◾𝗦𝗿𝗶𝗸𝗿𝗶𝘀𝗵𝗻𝗮 𝗕𝗮𝗹𝗮𝗰𝗵𝗮𝗻𝗱𝗿𝗮𝗻, 𝗦𝗲𝗻𝗶𝗼𝗿 𝗗𝗶𝗿𝗲𝗰𝘁𝗼𝗿 – 𝗦𝘂𝘀𝘁𝗮𝗶𝗻𝗮𝗯𝗶𝗹𝗶𝘁𝘆 𝗦𝗼𝗹𝘂𝘁𝗶𝗼𝗻𝘀 at recykaldotcom\n\n📍 radissondelhi \n📅 𝟭𝟭𝘁𝗵 𝗗𝗲𝗰𝗲𝗺𝗯𝗲𝗿 𝟮𝟬𝟮𝟲\n\n🤝 𝗢𝗨𝗥 𝗣𝗔𝗥𝗧𝗡𝗘𝗥𝗦:\n\n◾ 𝗣𝗥𝗘𝗦𝗘𝗡𝗧𝗜𝗡𝗚 𝗣𝗔𝗥𝗧𝗡𝗘𝗥: recykaldotcom\n\n𝗖𝗢𝗡𝗖𝗘𝗣𝗧𝗨𝗔𝗟𝗜𝗭𝗘𝗗 & 𝗖𝗨𝗥𝗔𝗧𝗘𝗗 𝗕𝗬\nalliancekonnect\n\n#ESGSummit2026 #Recykal #Technology #Sustainability #CircularEconomy #ClimateTech #AllianceKonnect",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-14T12:40:00+0000",
+      "permalink": "https://www.instagram.com/p/Dg7eYmCFmNh/"
+    },
     {
       "source": "youtube",
       "actor_name": "Indian Startup News",
@@ -50,93 +93,12 @@
     },
     {
       "source": "youtube",
-      "actor_name": "Md Musharraf Jamal",
-      "text": "India’s ₹1,498 Crore Recycling Startup!🤯 #shorts #startup\n\nIndia's ₹1498 Crore Recycling Startup!   #shorts #startup That's the opportunity Recykal spotted. Founded by Abhay Deshpande ...",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2026-12-01T04:04:05Z",
-      "permalink": "https://www.youtube.com/watch?v=t1T6eoIGwXY"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "EIA PRACTITIONER",
-      "text": "#Recykal dDRS at #MoEFCC #recycling #plastic #waste",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2026-11-30T07:13:13Z",
-      "permalink": "https://www.youtube.com/watch?v=QiNKOdxVK0k"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "Daniel Alejandro Plaza",
-      "text": "ESCALAMIENTO DINÁMICO DE RECICLORED APRENDIZAJES DEL MODELO DE RECYKAL Y PROPUESTA DE COLOMBIANIZACI",
-      "sentiment": "neutral",
-      "priority": "P3",
-      "occurred_at": "2026-11-30T04:30:08Z",
-      "permalink": "https://www.youtube.com/watch?v=J-A8lmQY1L0"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "Mounani Creations ",
-      "text": "Sachin Tendulkar invests in waste management startup Recykal; says, we can encourage more people&#39;\n\nSachin Tendulkar invests in waste management startup Recykal; says, 'Together, we can encourage more people' #CleanerIndia ...",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2026-11-21T16:30:04Z",
-      "permalink": "https://www.youtube.com/watch?v=zi02M8N-VQ4"
-    },
-    {
-      "source": "youtube",
       "actor_name": "iDream Media",
       "text": "Sachin Tendulkar’s New Innings Against Plastic Pollution! 🏏♻️ #SachinTendulkar #Recykal #CleanIndia\n\nSachin Tendulkar's New Innings Against Plastic Pollution! ♻️ #SachinTendulkar #Recykal #CleanIndia #SachinTendulkar ...",
       "sentiment": "positive",
       "priority": "P4",
       "occurred_at": "2026-11-19T07:47:10Z",
       "permalink": "https://www.youtube.com/watch?v=KOGqEDB2xLA"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "Followme Green Dinesh",
-      "text": "Sachin Tendulkar பிளாஸ்டிக் குப்பையில் முதலீடு செய்தாரா? 😳 இந்த முடிவு என்னை ஆச்சரியப்படுத்தியது! ♻️\n\nSachin Tendulkar பிளாஸ்டிக் குப்பையில் முதலீடு செய்தாரா? இந்த முடிவு ...",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2026-11-19T07:19:56Z",
-      "permalink": "https://www.youtube.com/watch?v=V0pMSSsO3Bw"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "The Business Decode ",
-      "text": "Sachin Tendulkar&#39;s big investment on sustainable business #recykal #sachintendulkar#wastemanagement\n\nWhat if waste could become wealth? ♻️ Sachin Tendulkar backs Recykal , showing how technology and sustainability can ...",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2026-11-15T11:30:24Z",
-      "permalink": "https://www.youtube.com/watch?v=QNgkFflSb_M"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "TAMIL TECH BYTES!!!",
-      "text": "#SACHIN TENDULKAR #RECYKAL #2K26!!!",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2026-11-14T12:34:59Z",
-      "permalink": "https://www.youtube.com/watch?v=K47fxcROgUg"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "The Videshi",
-      "text": "Sachin Tendulkar Invests in Recykal, Extending $23 Million Bridge Round #Shorts #Markets\n\nSachin Tendulkar has joined Hyderabad-based waste-management platform Recykal as a strategic investor, extending its $23 ...",
-      "sentiment": "positive",
-      "priority": "P4",
-      "occurred_at": "2026-11-14T11:15:14Z",
-      "permalink": "https://www.youtube.com/watch?v=ZLVzWZnDLlY"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "YK Tv Network",
-      "text": "SachinTendulkar Investment | హైదరాబాద్ Recycle సంస్థలో సచిన్ పెట్టుబడి | Strategic Investment | YKTV\n\nYK TV Network brings you fast, factual, and unbiased journalism from Andhra Pradesh, Telangana, and across India. We report ...",
-      "sentiment": "neutral",
-      "priority": "P3",
-      "occurred_at": "2026-11-14T06:15:01Z",
-      "permalink": "https://www.youtube.com/watch?v=0Fyu8zvroMs"
     }
   ]
 }
