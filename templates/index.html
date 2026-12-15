@@ -250,7 +250,7 @@
           {% if is_editor %}
             <span class="authpill editor" title="You can reply from the dashboard">✓ {{ editor_email }}</span>
             <a class="authlink" href="/logout">Log out</a>
-          {% else %}
+          {% elif not static_build %}
             <a class="authpill login" href="/login">🔑 Log in to reply</a>
           {% endif %}
         </div>
@@ -261,6 +261,8 @@
         <form method="post" action="/run-now"><button class="btn primary" type="submit">⟳ Poll now</button></form>
         <form method="post" action="/test-delivery"><button class="btn ghost" type="submit">Send test to Slack</button></form>
       </div>
+      {% elif static_build %}
+      <div class="viewbar">👁 Live view of Recykal mentions · updates automatically twice a day.</div>
       {% else %}
       <div class="viewbar">👁 View-only. Replying is limited to approved team members — <a href="/login">log in to reply</a>.</div>
       {% endif %}

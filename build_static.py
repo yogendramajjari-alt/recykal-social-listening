@@ -25,6 +25,9 @@ from datetime import datetime, timezone
 
 from common import load_config, log
 
+# mark this as the static/public build so the dashboard hides login prompts
+os.environ["STATIC_BUILD"] = "1"
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(BASE, "docs")
 STATIC_SRC = os.path.join(BASE, "static")
@@ -151,7 +154,7 @@ def _update_history(followers):
 _BANNER = (
     '<div style="position:fixed;bottom:14px;right:14px;z-index:9999;background:#2e2a22;'
     'color:#f7f1e6;font:600 12px Poppins,sans-serif;padding:8px 14px;border-radius:30px;'
-    'box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only snapshot · live actions run in the app</div>'
+    'box-shadow:0 6px 20px rgba(0,0,0,.25)">🔒 Read-only · updates automatically twice a day</div>'
 )
 
 

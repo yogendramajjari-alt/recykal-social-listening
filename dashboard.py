@@ -63,8 +63,11 @@ def _require_login_to_view():
 
 @app.context_processor
 def _inject_auth():
-    # makes is_editor / editor_email available to every template
-    return {"is_editor": _is_editor(), "editor_email": session.get("editor", "")}
+    # makes is_editor / editor_email available to every template.
+    # static_build is set by build_static so the public snapshot hides login prompts
+    # (GitHub Pages has no backend to log in against).
+    return {"is_editor": _is_editor(), "editor_email": session.get("editor", ""),
+            "static_build": os.environ.get("STATIC_BUILD") == "1"}
 
 
 _OPEN_PATHS = {"/login", "/verify", "/logout", "/healthz"}
