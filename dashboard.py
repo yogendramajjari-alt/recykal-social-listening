@@ -252,7 +252,28 @@ def _maybe_start_poller():
     log("Background poller thread started (RUN_POLLER=1).")
 
 
-# start it at import time so it also runs under gunicorn (Render)
+def _seed_from_snapshot():
+    """On a fresh host (e.g. Render's ephemeral disk) the mentions DB starts
+    empty, so seed it from the committed snapshot — the dashboard then shows the
+    full 30-day history immediately, before the background poller has run. Skips
+    if the DB already has rows (so local dev is untouched)."""
+    try:
+        import json as _json
+        import store as _store
+        init_db()
+        if _store.export_snapshot():
+            return  # DB already populated
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "data", "mentions_snapshot.json")
+        with open(path, encoding="utf-8") as f:
+            n = _store.import_snapshot(_json.load(f))
+        log(f"Seeded {n} mention(s) from snapshot on startup.")
+    except Exception as e:  # noqa: BLE001
+        log(f"Snapshot seed skipped: {e}", "WARN")
+
+
+# seed history, then start the poller — both at import time so they run under gunicorn (Render)
+_seed_from_snapshot()
 _maybe_start_poller()
 
 
