@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-15T10:41:07+00:00",
+  "generated_at": "2026-12-15T23:40:26+00:00",
   "followers": {
-    "instagram": 29815,
+    "instagram": 29823,
     "youtube": 138000,
-    "facebook": 2715,
+    "facebook": 2718,
     "linkedin": 0
   },
   "stats": {
-    "total": 16,
+    "total": 15,
     "by_source": {
-      "youtube": 10,
+      "youtube": 9,
       "instagram": 6
     },
     "by_sentiment": {
       "neutral": 3,
       "positive": 8,
-      "unrated": 5
+      "unrated": 4
     },
     "by_priority": {
-      "?": 6,
+      "?": 5,
       "P3": 3,
       "P4": 7
     }
@@ -165,15 +165,6 @@
       "priority": null,
       "occurred_at": "2026-11-19T07:19:56Z",
       "permalink": "https://www.youtube.com/watch?v=V0pMSSsO3Bw"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "The Business Decode ",
-      "text": "Sachin Tendulkar&#39;s big investment on sustainable business #recykal #sachintendulkar#wastemanagement\n\nWhat if waste could become wealth? ♻️ Sachin Tendulkar backs Recykal , showing how technology and sustainability can ...",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2026-11-15T11:30:24Z",
-      "permalink": "https://www.youtube.com/watch?v=QNgkFflSb_M"
     }
   ]
 }
