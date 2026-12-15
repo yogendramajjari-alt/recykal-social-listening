@@ -29,8 +29,27 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.join(BASE, "docs")
 STATIC_SRC = os.path.join(BASE, "static")
 HISTORY = os.path.join(DOCS, "history.json")
+# Accumulating mention history (committed, NOT served by Pages) so each hosted
+# build seeds from prior runs instead of starting from an empty DB.
+SNAPSHOT = os.path.join(BASE, "data", "mentions_snapshot.json")
 MAX_FEED = 80          # mentions kept in data.json
 ENRICH_CAP = 50        # how many to run AI sentiment on per build (cost guard)
+
+
+def _load_snapshot():
+    try:
+        with open(SNAPSHOT, encoding="utf-8") as f:
+            import json as _json
+            return _json.load(f)
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def _save_snapshot(rows):
+    import json as _json
+    os.makedirs(os.path.dirname(SNAPSHOT), exist_ok=True)
+    with open(SNAPSHOT, "w", encoding="utf-8") as f:
+        _json.dump(rows, f, ensure_ascii=False, indent=0)
 
 # server route -> flat static filename
 ROUTE_FILE = {
@@ -52,6 +71,12 @@ def _collect():
     cfg = load_config()
     store.init_db()
     content.init_content_db()
+
+    # Seed from the committed snapshot so history accumulates across hosted builds
+    # (the CI DB starts empty each run). The 30-day display filter still applies.
+    seeded = store.import_snapshot(_load_snapshot())
+    if seeded:
+        log(f"snapshot: seeded {seeded} prior mention(s) before this gather")
 
     # --- live follower / channel numbers --------------------------------------
     try:
@@ -90,6 +115,14 @@ def _collect():
             except Exception:  # noqa: BLE001
                 pass
         store.save_mention(m)
+
+    # Write the accumulated history back out for the next build to seed from.
+    try:
+        snap = store.export_snapshot()
+        _save_snapshot(snap)
+        log(f"snapshot: saved {len(snap)} total mention(s) to {SNAPSHOT}")
+    except Exception as e:  # noqa: BLE001
+        log(f"snapshot save failed: {e}", "WARN")
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

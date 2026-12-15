@@ -106,6 +106,41 @@ def save_mention(m):
         )
 
 
+_SNAP_COLS = ["id", "source", "kind", "actor_name", "actor_headline", "actor_url",
+              "text", "permalink", "occurred_at", "captured_at", "sentiment",
+              "relevant", "why", "priority", "category"]
+
+
+def export_snapshot():
+    """Full mention history (display columns only, no raw blobs) for a committed
+    snapshot so the hosted build can accumulate across runs instead of starting
+    from an empty DB each time."""
+    with _conn() as con:
+        rows = con.execute(
+            f"SELECT {', '.join(_SNAP_COLS)} FROM mentions ORDER BY occurred_at"
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+
+def import_snapshot(rows):
+    """Seed the DB from a snapshot, skipping ids already present. Returns count added."""
+    added = 0
+    placeholders = ", ".join("?" * len(_SNAP_COLS))
+    with _conn() as con:
+        existing = {r[0] for r in con.execute("SELECT id FROM mentions").fetchall()}
+        for m in rows or []:
+            mid = m.get("id")
+            if not mid or mid in existing:
+                continue
+            con.execute(
+                f"INSERT OR IGNORE INTO mentions ({', '.join(_SNAP_COLS)}, raw) "
+                f"VALUES ({placeholders}, '{{}}')",
+                [m.get(c) for c in _SNAP_COLS])
+            existing.add(mid)
+            added += 1
+    return added
+
+
 def mark_delivered(mention_id, slack=False, email=False):
     sets = []
     if slack:
