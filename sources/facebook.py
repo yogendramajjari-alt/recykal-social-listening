@@ -41,10 +41,11 @@ def fetch(cfg):
         "limit": 25,
     }
     resp = requests.get(url, params=params, timeout=40)
-    if resp.status_code in (400, 403):
-        # /tagged needs pages_read_user_content (advanced access). Skip quietly
-        # until the token is upgraded, instead of showing a dashboard error.
-        log("Facebook mentions (/tagged) need pages_read_user_content — skipping until granted.", "WARN")
+    # /tagged needs pages_read_user_content (advanced access). Until App Review
+    # grants it, Graph returns 400/401(code 190)/403 — skip quietly instead of
+    # showing a red error on the dashboard. Everything else is a real failure.
+    if resp.status_code in (400, 401, 403):
+        log("Facebook mentions (/tagged) need pages_read_user_content — skipping until approved.", "WARN")
         return []
     if resp.status_code != 200:
         raise RuntimeError(f"Facebook API {resp.status_code}: {resp.text[:300]}")
