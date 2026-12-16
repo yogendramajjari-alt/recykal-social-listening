@@ -21,6 +21,22 @@ def is_enabled(cfg):
     return bool(fb.get("enabled"))
 
 
+def _page_token(ver, page_id, token):
+    """Exchange a system-user (or user) token for a Page-scoped token, needed for
+    Page content edges. Returns the original token unchanged if the exchange fails."""
+    try:
+        r = requests.get(f"{GRAPH}/{ver}/{page_id}",
+                         params={"fields": "access_token", "access_token": token},
+                         timeout=30)
+        if r.status_code == 200:
+            pt = r.json().get("access_token")
+            if pt:
+                return pt
+    except Exception as e:  # noqa: BLE001
+        log(f"Facebook page-token exchange failed, using configured token: {e}", "WARN")
+    return token
+
+
 def fetch(cfg):
     if cfg["poller"].get("mock_mode", True):
         from mock_data import sample_for
@@ -33,6 +49,12 @@ def fetch(cfg):
     if not token or not page_id:
         log("Facebook enabled but page_id/page_access_token missing — skipping.", "WARN")
         return []
+
+    # Facebook Page content endpoints (/tagged, /posts) require a PAGE-scoped
+    # access token. The configured token may be a system-user token (which works
+    # for Instagram and public Page fields but NOT for Page content). Derive the
+    # Page token from it; fall back to the configured token if derivation fails.
+    token = _page_token(ver, page_id, token)
 
     url = f"{GRAPH}/{ver}/{page_id}/tagged"
     params = {
