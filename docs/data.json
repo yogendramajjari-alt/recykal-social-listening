@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:33:04+00:00",
+  "generated_at": "2026-12-17T10:16:41+00:00",
   "followers": {
     "instagram": 0,
     "youtube": 138000,
@@ -7,28 +7,39 @@
     "linkedin": 0
   },
   "stats": {
-    "total": 15,
+    "total": 16,
     "by_source": {
-      "youtube": 9,
+      "youtube": 10,
       "instagram": 6
     },
     "by_sentiment": {
       "neutral": 3,
-      "positive": 8,
+      "positive": 9,
       "unrated": 4
     },
     "by_priority": {
       "?": 5,
       "P3": 3,
-      "P4": 7
+      "P4": 8
     }
   },
   "new_today": {
-    "total": 0,
-    "by_source": {},
-    "date": "2026-12-16"
+    "total": 1,
+    "by_source": {
+      "youtube": 1
+    },
+    "date": "2026-12-17"
   },
   "mentions": [
+    {
+      "source": "youtube",
+      "actor_name": "Indian Startup News",
+      "text": "Why Did Sachin Invest in a Waste Startup?\n\nshorts #sachintendulkar #Recykal #explore #indianstartups #wastetowealth.",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-17T07:00:23Z",
+      "permalink": "https://www.youtube.com/watch?v=lLPhU2GQEkM"
+    },
     {
       "source": "instagram",
       "actor_name": "Instagram · #Recykal",

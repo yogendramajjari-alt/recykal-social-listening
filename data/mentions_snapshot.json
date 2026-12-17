@@ -831,5 +831,22 @@
 "why": "The post mentions Recykal as a presenting partner and highlights their senior director speaking at an ESG and Climate Tech summit.",
 "priority": "P4",
 "category": "general"
+},
+{
+"id": "yt-lLPhU2GQEkM",
+"source": "youtube",
+"kind": "post_mention",
+"actor_name": "Indian Startup News",
+"actor_headline": "",
+"actor_url": "https://www.youtube.com/channel/UCKOZDQoxCg_Gk6w78uHLawg",
+"text": "Why Did Sachin Invest in a Waste Startup?\n\nshorts #sachintendulkar #Recykal #explore #indianstartups #wastetowealth.",
+"permalink": "https://www.youtube.com/watch?v=lLPhU2GQEkM",
+"occurred_at": "2026-12-17T07:00:23Z",
+"captured_at": "2026-12-17T10:16:32.470339+00:00",
+"sentiment": "positive",
+"relevant": 1,
+"why": "The YouTube Short by Indian",
+"priority": "P4",
+"category": "appreciation"
 }
 ]
