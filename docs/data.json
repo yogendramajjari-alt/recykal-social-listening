@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:54:22+00:00",
+  "generated_at": "2026-12-19T09:31:17+00:00",
   "followers": {
     "instagram": 0,
     "youtube": 138000,
@@ -7,18 +7,18 @@
     "linkedin": 0
   },
   "stats": {
-    "total": 16,
+    "total": 14,
     "by_source": {
-      "youtube": 10,
+      "youtube": 8,
       "instagram": 6
     },
     "by_sentiment": {
       "neutral": 3,
       "positive": 9,
-      "unrated": 4
+      "unrated": 2
     },
     "by_priority": {
-      "?": 5,
+      "?": 3,
       "P3": 3,
       "P4": 8
     }
@@ -26,7 +26,7 @@
   "new_today": {
     "total": 0,
     "by_source": {},
-    "date": "2026-12-18"
+    "date": "2026-12-19"
   },
   "mentions": [
     {
@@ -154,24 +154,6 @@
       "priority": null,
       "occurred_at": "2026-11-20T04:54:54Z",
       "permalink": "https://www.youtube.com/watch?v=KAv_nwG6CVo"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "iDream Media",
-      "text": "Sachin Tendulkar’s New Innings Against Plastic Pollution! 🏏♻️ #SachinTendulkar #Recykal #CleanIndia\n\nSachin Tendulkar's New Innings Against Plastic Pollution! ♻️ #SachinTendulkar #Recykal #CleanIndia #SachinTendulkar ...",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2026-11-19T07:47:10Z",
-      "permalink": "https://www.youtube.com/watch?v=KOGqEDB2xLA"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "Followme Green Dinesh",
-      "text": "Sachin Tendulkar பிளாஸ்டிக் குப்பையில் முதலீடு செய்தாரா? 😳 இந்த முடிவு என்னை ஆச்சரியப்படுத்தியது! ♻️\n\nSachin Tendulkar பிளாஸ்டிக் குப்பையில் முதலீடு செய்தாரா? இந்த முடிவு ...",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2026-11-19T07:19:56Z",
-      "permalink": "https://www.youtube.com/watch?v=V0pMSSsO3Bw"
     }
   ]
 }
