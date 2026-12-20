@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:06:06+00:00",
+  "generated_at": "2026-12-20T09:40:57+00:00",
   "followers": {
     "instagram": 0,
     "youtube": 138000,
@@ -7,18 +7,18 @@
     "linkedin": 0
   },
   "stats": {
-    "total": 14,
+    "total": 13,
     "by_source": {
-      "youtube": 8,
+      "youtube": 7,
       "instagram": 6
     },
     "by_sentiment": {
       "neutral": 3,
       "positive": 9,
-      "unrated": 2
+      "unrated": 1
     },
     "by_priority": {
-      "?": 3,
+      "?": 2,
       "P3": 3,
       "P4": 8
     }
@@ -26,7 +26,7 @@
   "new_today": {
     "total": 0,
     "by_source": {},
-    "date": "2026-12-19"
+    "date": "2026-12-20"
   },
   "mentions": [
     {
@@ -145,15 +145,6 @@
       "priority": null,
       "occurred_at": "2026-11-21T16:30:04Z",
       "permalink": "https://www.youtube.com/watch?v=zi02M8N-VQ4"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "UrbanTFarmsCricket",
-      "text": "GANG OF GLADIATORS vs CLAN OF CHAMPIONS RECYKAL PREMIER LEAGUE 2026  (SUPER KNOCKOUT )",
-      "sentiment": null,
-      "priority": null,
-      "occurred_at": "2026-11-20T04:54:54Z",
-      "permalink": "https://www.youtube.com/watch?v=KAv_nwG6CVo"
     }
   ]
 }
