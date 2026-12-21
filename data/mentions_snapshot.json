@@ -697,6 +697,23 @@
 "category": null
 },
 {
+"id": "yt-NbYL03QVRwk",
+"source": "youtube",
+"kind": "post_mention",
+"actor_name": "InfoQuest",
+"actor_headline": "",
+"actor_url": "https://www.youtube.com/channel/UCguA17TXJoGBA5fqRmg854A",
+"text": "India&#39;s Garbage Dealers Are Quietly Going Digital\n\nIndia's Garbage Dealers Are Quietly Going Digital.",
+"permalink": "https://www.youtube.com/watch?v=NbYL03QVRwk",
+"occurred_at": "2026-12-07T12:30:25Z",
+"captured_at": "2026-12-21T11:00:13.275091+00:00",
+"sentiment": null,
+"relevant": 1,
+"why": null,
+"priority": null,
+"category": null
+},
+{
 "id": "yt-vRbuHbVB7V0",
 "source": "youtube",
 "kind": "post_mention",

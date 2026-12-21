@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:23:49+00:00",
+  "generated_at": "2026-12-21T11:00:52+00:00",
   "followers": {
     "instagram": 0,
     "youtube": 138000,
@@ -7,26 +7,28 @@
     "linkedin": 0
   },
   "stats": {
-    "total": 13,
+    "total": 14,
     "by_source": {
-      "youtube": 7,
+      "youtube": 8,
       "instagram": 6
     },
     "by_sentiment": {
       "neutral": 3,
       "positive": 9,
-      "unrated": 1
+      "unrated": 2
     },
     "by_priority": {
-      "?": 2,
+      "?": 3,
       "P3": 3,
       "P4": 8
     }
   },
   "new_today": {
-    "total": 0,
-    "by_source": {},
-    "date": "2026-12-20"
+    "total": 1,
+    "by_source": {
+      "youtube": 1
+    },
+    "date": "2026-12-21"
   },
   "mentions": [
     {
@@ -109,6 +111,15 @@
       "priority": "P4",
       "occurred_at": "2026-12-10T13:50:07Z",
       "permalink": "https://www.youtube.com/watch?v=vRbuHbVB7V0"
+    },
+    {
+      "source": "youtube",
+      "actor_name": "InfoQuest",
+      "text": "India&#39;s Garbage Dealers Are Quietly Going Digital\n\nIndia's Garbage Dealers Are Quietly Going Digital.",
+      "sentiment": null,
+      "priority": null,
+      "occurred_at": "2026-12-07T12:30:25Z",
+      "permalink": "https://www.youtube.com/watch?v=NbYL03QVRwk"
     },
     {
       "source": "youtube",
