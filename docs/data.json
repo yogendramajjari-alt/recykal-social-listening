@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T15:49:15+00:00",
+  "generated_at": "2026-12-27T10:37:15+00:00",
   "followers": {
     "instagram": 0,
     "youtube": 138000,
@@ -7,28 +7,39 @@
     "linkedin": 0
   },
   "stats": {
-    "total": 13,
+    "total": 14,
     "by_source": {
-      "youtube": 7,
+      "youtube": 8,
       "instagram": 6
     },
     "by_sentiment": {
       "neutral": 3,
-      "positive": 9,
+      "positive": 10,
       "unrated": 1
     },
     "by_priority": {
       "?": 2,
       "P3": 3,
-      "P4": 8
+      "P4": 9
     }
   },
   "new_today": {
-    "total": 0,
-    "by_source": {},
-    "date": "2026-12-26"
+    "total": 1,
+    "by_source": {
+      "youtube": 1
+    },
+    "date": "2026-12-27"
   },
   "mentions": [
+    {
+      "source": "youtube",
+      "actor_name": "2Success line ",
+      "text": "How Recykal Built a ₹1,498 Cr Waste Business\n\nजिस कबाड़ को लोग बेकार समझकर फेंक देते हैं, क्या उसी से ₹1498 करोड़ का ...",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-27T04:44:47Z",
+      "permalink": "https://www.youtube.com/watch?v=nQmMG21muSs"
+    },
     {
       "source": "youtube",
       "actor_name": "Indian Startup News",

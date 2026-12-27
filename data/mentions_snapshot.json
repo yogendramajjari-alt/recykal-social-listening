@@ -865,5 +865,22 @@
 "why": "The YouTube Short by Indian",
 "priority": "P4",
 "category": "appreciation"
+},
+{
+"id": "yt-nQmMG21muSs",
+"source": "youtube",
+"kind": "post_mention",
+"actor_name": "2Success line ",
+"actor_headline": "",
+"actor_url": "https://www.youtube.com/channel/UCfGY0AC0ueu-5VD3vICy7rQ",
+"text": "How Recykal Built a ₹1,498 Cr Waste Business\n\nजिस कबाड़ को लोग बेकार समझकर फेंक देते हैं, क्या उसी से ₹1498 करोड़ का ...",
+"permalink": "https://www.youtube.com/watch?v=nQmMG21muSs",
+"occurred_at": "2026-12-27T04:44:47Z",
+"captured_at": "2026-12-27T10:37:08.351856+00:00",
+"sentiment": "positive",
+"relevant": 1,
+"why": "The user is referencing Recykal's business case study and journey of building a massive waste-management enterprise.",
+"priority": "P4",
+"category": "business"
 }
 ]
