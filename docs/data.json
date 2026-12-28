@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T16:26:03+00:00",
+  "generated_at": "2026-12-28T12:05:28+00:00",
   "followers": {
     "instagram": 0,
     "youtube": 138000,
@@ -7,30 +7,48 @@
     "linkedin": 0
   },
   "stats": {
-    "total": 14,
+    "total": 16,
     "by_source": {
-      "youtube": 8,
+      "youtube": 10,
       "instagram": 6
     },
     "by_sentiment": {
-      "neutral": 3,
-      "positive": 10,
+      "neutral": 4,
+      "positive": 11,
       "unrated": 1
     },
     "by_priority": {
       "?": 2,
       "P3": 3,
-      "P4": 9
+      "P4": 11
     }
   },
   "new_today": {
-    "total": 1,
+    "total": 2,
     "by_source": {
-      "youtube": 1
+      "youtube": 2
     },
-    "date": "2026-12-27"
+    "date": "2026-12-28"
   },
   "mentions": [
+    {
+      "source": "youtube",
+      "actor_name": "Alliance Konnect ",
+      "text": "𝗘𝗻𝗮𝗯𝗹𝗶𝗻𝗴 𝗦𝘂𝘀𝘁𝗮𝗶𝗻𝗮𝗯𝗶𝗹𝗶𝘁𝘆 𝗧𝗵𝗿𝗼𝘂𝗴𝗵 𝗧𝗲𝗰𝗵𝗻𝗼𝗹𝗼𝗴𝘆 𝗗𝗶𝘀𝗿𝘂𝗽𝘁𝗶𝗼𝗻 | 𝗥𝗲𝗰𝘆𝗸𝗮𝗹\n\nWatch the Keynote Presentation by Recykal at the 2nd Edition – ESG ...",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-28T10:35:41Z",
+      "permalink": "https://www.youtube.com/watch?v=8-48bomQg2E"
+    },
+    {
+      "source": "youtube",
+      "actor_name": "Alliance Konnect ",
+      "text": "Opening keynote – Recykal\n\nWatch the Opening Keynote from the 2nd Edition – ESG & ClimateTech Summit ...",
+      "sentiment": "neutral",
+      "priority": "P4",
+      "occurred_at": "2026-12-28T10:16:39Z",
+      "permalink": "https://www.youtube.com/watch?v=MWaSFwInEW0"
+    },
     {
       "source": "youtube",
       "actor_name": "2Success line ",

@@ -882,5 +882,39 @@
 "why": "The user is referencing Recykal's business case study and journey of building a massive waste-management enterprise.",
 "priority": "P4",
 "category": "business"
+},
+{
+"id": "yt-MWaSFwInEW0",
+"source": "youtube",
+"kind": "post_mention",
+"actor_name": "Alliance Konnect ",
+"actor_headline": "",
+"actor_url": "https://www.youtube.com/channel/UCzFKS12TaQQUN4or0r2PhBQ",
+"text": "Opening keynote – Recykal\n\nWatch the Opening Keynote from the 2nd Edition – ESG & ClimateTech Summit ...",
+"permalink": "https://www.youtube.com/watch?v=MWaSFwInEW0",
+"occurred_at": "2026-12-28T10:16:39Z",
+"captured_at": "2026-12-28T12:05:12.613046+00:00",
+"sentiment": "neutral",
+"relevant": 1,
+"why": "The mention refers to Recykal's opening keynote at the ESG & ClimateTech Summit.",
+"priority": "P4",
+"category": "media"
+},
+{
+"id": "yt-8-48bomQg2E",
+"source": "youtube",
+"kind": "post_mention",
+"actor_name": "Alliance Konnect ",
+"actor_headline": "",
+"actor_url": "https://www.youtube.com/channel/UCzFKS12TaQQUN4or0r2PhBQ",
+"text": "𝗘𝗻𝗮𝗯𝗹𝗶𝗻𝗴 𝗦𝘂𝘀𝘁𝗮𝗶𝗻𝗮𝗯𝗶𝗹𝗶𝘁𝘆 𝗧𝗵𝗿𝗼𝘂𝗴𝗵 𝗧𝗲𝗰𝗵𝗻𝗼𝗹𝗼𝗴𝘆 𝗗𝗶𝘀𝗿𝘂𝗽𝘁𝗶𝗼𝗻 | 𝗥𝗲𝗰𝘆𝗸𝗮𝗹\n\nWatch the Keynote Presentation by Recykal at the 2nd Edition – ESG ...",
+"permalink": "https://www.youtube.com/watch?v=8-48bomQg2E",
+"occurred_at": "2026-12-28T10:35:41Z",
+"captured_at": "2026-12-28T12:05:11.950099+00:00",
+"sentiment": "positive",
+"relevant": 1,
+"why": "The user is promoting a keynote presentation by Recykal on sustainability and technology disruption at an ESG event.",
+"priority": "P4",
+"category": "business"
 }
 ]
