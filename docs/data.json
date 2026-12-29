@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:14:31+00:00",
+  "generated_at": "2026-12-29T11:28:14+00:00",
   "followers": {
     "instagram": 0,
     "youtube": 138000,
@@ -24,11 +24,9 @@
     }
   },
   "new_today": {
-    "total": 2,
-    "by_source": {
-      "youtube": 2
-    },
-    "date": "2026-12-28"
+    "total": 0,
+    "by_source": {},
+    "date": "2026-12-29"
   },
   "mentions": [
     {
