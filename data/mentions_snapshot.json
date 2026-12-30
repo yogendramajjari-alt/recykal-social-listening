@@ -916,5 +916,22 @@
 "why": "The user is promoting a keynote presentation by Recykal on sustainability and technology disruption at an ESG event.",
 "priority": "P4",
 "category": "business"
+},
+{
+"id": "yt-XYU-GYUbUes",
+"source": "youtube",
+"kind": "post_mention",
+"actor_name": "Nexera World (Hindi)",
+"actor_headline": "",
+"actor_url": "https://www.youtube.com/channel/UC2pb2RzaJevMi2g_lQWJxoA",
+"text": "India&#39;s Waste Se Business Banaane Wali Company 😳 | Recykal Business Model #Shorts\n\nIndia's Waste Se Business Banaane Wali Company | Recykal Business Model #Shorts What if India's waste could become a ...",
+"permalink": "https://www.youtube.com/watch?v=XYU-GYUbUes",
+"occurred_at": "2026-12-30T05:05:49Z",
+"captured_at": "2026-12-30T11:03:40.374368+00:00",
+"sentiment": "positive",
+"relevant": 1,
+"why": "The YouTube Short discusses Recykal's business model of making money from waste in India.",
+"priority": "P4",
+"category": "general"
 }
 ]
