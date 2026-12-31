@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T21:58:16+00:00",
+  "generated_at": "2026-12-31T11:25:22+00:00",
   "followers": {
     "instagram": 0,
     "youtube": 138000,
@@ -7,28 +7,26 @@
     "linkedin": 0
   },
   "stats": {
-    "total": 15,
+    "total": 14,
     "by_source": {
-      "youtube": 9,
+      "youtube": 8,
       "instagram": 6
     },
     "by_sentiment": {
       "neutral": 2,
-      "positive": 12,
+      "positive": 11,
       "unrated": 1
     },
     "by_priority": {
-      "?": 2,
+      "?": 1,
       "P3": 2,
       "P4": 11
     }
   },
   "new_today": {
-    "total": 1,
-    "by_source": {
-      "youtube": 1
-    },
-    "date": "2026-12-30"
+    "total": 0,
+    "by_source": {},
+    "date": "2026-12-31"
   },
   "mentions": [
     {
@@ -156,15 +154,6 @@
       "priority": null,
       "occurred_at": "2026-12-07T12:30:25Z",
       "permalink": "https://www.youtube.com/watch?v=NbYL03QVRwk"
-    },
-    {
-      "source": "youtube",
-      "actor_name": "Md Musharraf Jamal",
-      "text": "India’s ₹1,498 Crore Recycling Startup!🤯 #shorts #startup\n\nIndia's ₹1498 Crore Recycling Startup!   #shorts #startup That's the opportunity Recykal spotted. Founded by Abhay Deshpande ...",
-      "sentiment": "positive",
-      "priority": null,
-      "occurred_at": "2026-12-01T04:04:05Z",
-      "permalink": "https://www.youtube.com/watch?v=t1T6eoIGwXY"
     }
   ]
 }
