@@ -867,6 +867,23 @@
 "category": "appreciation"
 },
 {
+"id": "yt-cr78WFmofTg",
+"source": "youtube",
+"kind": "post_mention",
+"actor_name": "serrah",
+"actor_headline": "",
+"actor_url": "https://www.youtube.com/channel/UCupnfMfnfMgmWW5lLiHBoIg",
+"text": "जिस कूड़े को दुनिया फेंकती है, उसी से खड़ी कर दी करोड़ों की कंपनी! ♻️ | Business Case Study\n\nFROM WASTE TO WEALTH – Recycling Business Case Study क्या आपने कभी सोचा है कि जिस कूड़े ...",
+"permalink": "https://www.youtube.com/watch?v=cr78WFmofTg",
+"occurred_at": "2026-12-26T15:48:56Z",
+"captured_at": "2027-01-01T11:37:58.329704+00:00",
+"sentiment": "positive",
+"relevant": 1,
+"why": "The user is sharing a business case study about Recykal turning waste into a multi-million-rupee company.",
+"priority": "P4",
+"category": "appreciation"
+},
+{
 "id": "yt-nQmMG21muSs",
 "source": "youtube",
 "kind": "post_mention",
@@ -916,6 +933,23 @@
 "why": "The user is promoting a keynote presentation by Recykal on sustainability and technology disruption at an ESG event.",
 "priority": "P4",
 "category": "business"
+},
+{
+"id": "yt-uc9vYDUCJzY",
+"source": "youtube",
+"kind": "post_mention",
+"actor_name": "Growza ",
+"actor_headline": "",
+"actor_url": "https://www.youtube.com/channel/UCsUzVfTGMCPb5MTIVIzBP-A",
+"text": "कबाड़ से करोड़ों कमाने वाली कंपनी! Recycle #shorts",
+"permalink": "https://www.youtube.com/watch?v=uc9vYDUCJzY",
+"occurred_at": "2026-12-30T03:15:26Z",
+"captured_at": "2027-01-01T11:37:56.117654+00:00",
+"sentiment": "positive",
+"relevant": 1,
+"why": "The user mentioned Recykal in a YouTube short highlighting the company's success in making millions from scrap recycling.",
+"priority": "P4",
+"category": "general"
 },
 {
 "id": "yt-XYU-GYUbUes",

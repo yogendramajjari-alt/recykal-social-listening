@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T17:25:37+00:00",
+  "generated_at": "2027-01-01T11:38:02+00:00",
   "followers": {
     "instagram": 0,
     "youtube": 138000,
@@ -7,26 +7,28 @@
     "linkedin": 0
   },
   "stats": {
-    "total": 14,
+    "total": 16,
     "by_source": {
-      "youtube": 8,
+      "youtube": 10,
       "instagram": 6
     },
     "by_sentiment": {
       "neutral": 2,
-      "positive": 11,
+      "positive": 13,
       "unrated": 1
     },
     "by_priority": {
       "?": 1,
       "P3": 2,
-      "P4": 11
+      "P4": 13
     }
   },
   "new_today": {
-    "total": 0,
-    "by_source": {},
-    "date": "2026-12-31"
+    "total": 2,
+    "by_source": {
+      "youtube": 2
+    },
+    "date": "2027-01-01"
   },
   "mentions": [
     {
@@ -37,6 +39,15 @@
       "priority": "P4",
       "occurred_at": "2026-12-30T05:05:49Z",
       "permalink": "https://www.youtube.com/watch?v=XYU-GYUbUes"
+    },
+    {
+      "source": "youtube",
+      "actor_name": "Growza ",
+      "text": "कबाड़ से करोड़ों कमाने वाली कंपनी! Recycle #shorts",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-30T03:15:26Z",
+      "permalink": "https://www.youtube.com/watch?v=uc9vYDUCJzY"
     },
     {
       "source": "youtube",
@@ -64,6 +75,15 @@
       "priority": "P4",
       "occurred_at": "2026-12-27T04:44:47Z",
       "permalink": "https://www.youtube.com/watch?v=nQmMG21muSs"
+    },
+    {
+      "source": "youtube",
+      "actor_name": "serrah",
+      "text": "जिस कूड़े को दुनिया फेंकती है, उसी से खड़ी कर दी करोड़ों की कंपनी! ♻️ | Business Case Study\n\nFROM WASTE TO WEALTH – Recycling Business Case Study क्या आपने कभी सोचा है कि जिस कूड़े ...",
+      "sentiment": "positive",
+      "priority": "P4",
+      "occurred_at": "2026-12-26T15:48:56Z",
+      "permalink": "https://www.youtube.com/watch?v=cr78WFmofTg"
     },
     {
       "source": "youtube",
